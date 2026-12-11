@@ -53,7 +53,7 @@
       "mainEntity": {"@id": "https://martinuzunov.com/#person"},
       "inLanguage": "en",
       "dateCreated": "2026-12-11T12:00:00+02:00",
-      "dateModified": "2026-12-11T12:50:29+00:00"
+      "dateModified": "2026-12-11T15:14:49+00:00"
     },
     {
       "@type": "Person",
@@ -583,13 +583,10 @@
   <span class="sig hero-sig" data-signature data-sign="manual"></span>
 </header>
 
-<!-- the portrait: put the photo in as <img src="…" alt="Martin Uzunov"> inside the figure; it covers the placeholder -->
+<!-- the portrait: to change the photo, replace brands/martin-uzunov.jpg with another 4:5 picture (960 x 1200 is plenty) -->
 <section class="face" aria-label="Portrait">
   <figure class="portrait rv">
-    <div class="ph" aria-hidden="true">
-      <svg viewBox="0 0 54 54"><circle cx="27" cy="20" r="9"/><path d="M10 46c2.4-9 9-14 17-14s14.6 5 17 14"/></svg>
-      <span data-i18n="ph">Portrait</span><small>4 : 5</small>
-    </div>
+    <img src="brands/martin-uzunov.jpg" alt="Martin Uzunov" width="960" height="1200" loading="lazy" decoding="async">
   </figure>
 </section>
 
@@ -1334,12 +1331,19 @@
   if(!cv||!cv.getContext||!window.Float32Array){if(host)host.dataset.sign='load';return}
   box.appendChild(cv);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LIFE=100, SPLIT=.019, SIZE=10, THIN=.993, MAX=6000, END=500, BLOCK=6, MINW=.6, INK=[36,64,214];
+  const LIFE=100, SPLIT=.019, SIZE=10, THIN=.992, MAX=6000, END=525, BLOCK=6, FINE=.5, INK=[36,64,214];
+  /* THIN is a touch keener than the original's .993 and FINE, the finest a twig is drawn, is counted in the screen's own dots:
+     on any screen the tips go under one dot and come out faint and soft, not as a solid line.
+     END is 25 steps past the original's 500, one more round of splitting, so the crown ends in an extra layer of fine twigs;
+     a tree is still sized by its first 500 steps, so that layer reaches a little past where the tree stood */
   const q=new URLSearchParams(location.search);
   /* pace: the trunk comes in quickly, the crown opens slowly and settles; the next tree starts a beat after the one before */
   const GROW=5600, GAP=700, TREES=4, ease=u=>1-Math.pow(1-u,2.2);
   /* [seed, how far that tree reaches in steps, how far it spreads sideways as a share of that]: found by running the rules offline */
   const SEEDS=[[1994,505,.32],[4041,510,.43],[2219,478,.45],[2242,494,.45],[4081,505,.46],[5213,498,.47],[5523,502,.47],[529,468,.48],[2463,498,.48],[2556,508,.49],[3871,464,.49],[15977,508,.31],[21572,499,.36],[25114,504,.38],[20007,498,.39],[13767,482,.4],[17051,487,.41],[19498,439,.41],[21677,493,.41],[6415,501,.42],[13179,499,.42],[19373,465,.42],[14609,483,.43],[16596,501,.43],[18538,491,.43],[20399,479,.43],[15035,494,.44],[15093,483,.45],[25925,486,.45],[11903,505,.46],[12926,509,.46],[15729,505,.46],[18109,496,.46],[18820,485,.46],[23369,498,.46],[24207,464,.46],[8364,489,.47],[17290,464,.47],[22931,506,.47],[7560,500,.48],[14771,443,.48],[19050,501,.48],[21541,503,.48],[24764,487,.48],[6730,487,.49],[10075,501,.49],[11269,500,.49],[14508,497,.49],[19359,495,.49],[22621,485,.49],[23080,499,.49]];
+  /* the same rules and the same three numbers, from runs whose first split comes within 40 steps and that never fall back
+     to a single point after 60: a wide hero uses these, so its trees fork close to the corner they grow from */
+  const EARLY=[[6415,501,.42],[6730,487,.49],[9544,492,.5],[10075,501,.49],[15093,483,.45],[15181,504,.5],[21541,503,.48],[21572,499,.36],[22621,485,.49],[27135,471,.48],[35584,507,.45],[36493,513,.5],[39129,495,.48],[41780,476,.46],[42111,476,.5],[45750,477,.5],[47015,508,.48],[47069,502,.49],[48967,497,.47],[52348,504,.35],[54838,488,.49],[59843,474,.49],[60968,463,.45],[63780,501,.49],[67270,503,.43],[70122,502,.49],[73141,502,.49],[76963,499,.47],[77710,481,.42],[87501,470,.48],[87920,491,.45],[91426,508,.48],[95914,491,.43],[101711,454,.45],[106988,509,.46],[112196,489,.47],[117215,465,.46],[118917,505,.45],[119748,493,.36],[121714,498,.44],[121936,486,.42],[128834,511,.47],[129775,474,.49],[130710,503,.45],[135318,476,.41],[137163,482,.47],[138797,480,.48],[139623,503,.47],[140599,498,.45],[155025,503,.49],[155962,503,.47],[157555,471,.43],[157895,505,.45],[164468,513,.46],[166877,493,.39],[170765,505,.48],[171608,502,.48],[173471,485,.44],[175033,506,.5],[179121,509,.47],[181032,500,.48],[181296,510,.49],[182266,495,.45],[186119,461,.44],[187040,508,.49],[187440,470,.48],[188168,463,.42],[191993,480,.35],[197062,500,.47],[202471,475,.46],[204219,470,.38],[209251,491,.49],[209376,479,.49]];
   const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
   /* run the rules to the end, exactly as in the original, and keep the trace as stretches of up to BLOCK steps
@@ -1368,10 +1372,11 @@
   const trees=[];
   function choose(){
     const wide=box.clientWidth>=box.clientHeight*.9, n=wide?Math.min(4,Math.max(1,+q.get('trees')||TREES)):1;
-    const asked=(q.get('tree')||'').split(',').map(Number), pool=SEEDS.slice();
+    const asked=(q.get('tree')||'').split(',').map(Number), pool=(wide?EARLY:SEEDS).slice();
     for(let i=0;i<n;i++){
-      let j=pool.findIndex(s=>s[0]===asked[i]); if(j<0) j=Math.floor(Math.random()*pool.length);
-      trees.push({seed:pool.splice(j,1)[0], flip:Math.random()<.5?-1:1, delay:i*GAP, now:0});
+      const seed=SEEDS.concat(EARLY).find(s=>s[0]===asked[i])||pool[Math.floor(Math.random()*pool.length)], j=pool.indexOf(seed);
+      if(j>=0) pool.splice(j,1);
+      trees.push({seed, flip:Math.random()<.5?-1:1, delay:i*GAP, now:0});
     }
   }
 
@@ -1439,7 +1444,7 @@
     for(const t of trees){ if(!t.M||t.now<=0) continue;
       const m=t.M, n=t.upto[Math.min(t.end,(Math.floor(t.now/BLOCK)+1)*BLOCK)];
       gl.uniform4f(U.m,m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr); gl.uniform2f(U.o,m[4]*dpr,m[5]*dpr);
-      gl.uniform3f(U.w,t.now,SIZE*t.k*dpr,MINW*dpr);
+      gl.uniform3f(U.w,t.now,SIZE*t.k*dpr*Math.pow(THIN,t.end-END),FINE);
       gl.bindBuffer(gl.ARRAY_BUFFER,t.buf); gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,0); gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);
       inst(n)}
   }
@@ -1451,7 +1456,7 @@
       const m=t.M, d=t.data; flat.setTransform(m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr,m[4]*dpr,m[5]*dpr);
       for(let i=0;i<d.length;){const b=Math.ceil(Math.abs(d[i+7])/BLOCK); flat.beginPath();
         for(;i<d.length&&Math.ceil(Math.abs(d[i+7])/BLOCK)===b;i+=8){flat.moveTo(d[i],d[i+1]); flat.lineTo(d[i+2],d[i+3])}
-        flat.lineWidth=Math.max(MINW,SIZE*t.k*Math.pow(THIN,END-t.end+(b-.5)*BLOCK))/t.k; flat.stroke()}}
+        flat.lineWidth=Math.max(FINE/dpr,SIZE*t.k*Math.pow(THIN,(b-.5)*BLOCK))/t.k; flat.stroke()}}
   }
 
   /* the signature is written once the first tree is under way */
