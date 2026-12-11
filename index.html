@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Uzunov · Мартин Узунов — Imagine Exceptional</title>
+<meta name="description" content="I'm not the developer you hire by the hour. I'm a researcher who builds his own tools, and a founder who has sat where you sit. I work with very few people at a time, and they get my best.">
+<meta name="author" content="Martin Uzunov">
+<link rel="alternate" hreflang="en" href="https://martinuzunov.com/">
+<link rel="alternate" hreflang="bg" href="https://martinuzunov.com/?lang=bg">
+<link rel="alternate" hreflang="x-default" href="https://martinuzunov.com/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Martin Uzunov">
+<meta property="og:title" content="Martin Uzunov · Мартин Узунов">
+<meta property="og:description" content="I'm a researcher who builds his own tools, and a founder who has sat where you sit.">
+<meta property="og:url" content="https://martinuzunov.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="bg_BG">
+<meta property="profile:first_name" content="Martin">
+<meta property="profile:last_name" content="Uzunov">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Martin Uzunov",
+  "alternateName": ["Мартин Узунов"],
+  "givenName": "Martin",
+  "familyName": "Uzunov",
+  "url": "https://martinuzunov.com/",
+  "description": "A researcher who builds his own tools, and a founder who has sat where you sit.",
+  "address": {"@type": "PostalAddress", "addressLocality": "Sofia", "addressCountry": "BG"},
+  "knowsLanguage": ["en", "bg"],
+  "sameAs": ["https://github.com/MartinUzunuv"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Literata:ital,opsz,wght@0,7..72,300..500;1,7..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&text=UpVideo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flagship-kit.css">
+<script>
+  /* motion that hides things only runs when the page can show them again: no script, or a script that breaks, leaves everything visible */
+  document.documentElement.classList.add('js');
+  addEventListener('error',function(e){if(e instanceof ErrorEvent)document.documentElement.classList.remove('js')});
+</script>
+<style>
+  /* Geist is the product, Newsreader is Martin's own voice. Literata carries it in Bulgarian. */
+  :root{--serif:"Newsreader",Georgia,serif;interpolate-size:allow-keywords}
+  :root:lang(bg){--serif:"Literata",Georgia,serif}
+  html:lang(bg) :is(.letter p,.ch p,.story header p,.weekend header p,.beat p,.weekend .also,.rose .inner>div>p:not(.note),.money p:not(.gain-note),.goes li,.why li p,.close p.last){font-weight:350}
+  body{font-feature-settings:"ss01"}
+  h2.big{font-size:clamp(40px,6vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1}
+
+  /* language switch */
+  .nav ul li.keep{display:block}
+  .lang{display:inline-flex;padding:2px;border-radius:999px;background:rgba(0,0,0,.055)}
+  .lang button{font:inherit;font-size:12px;font-weight:500;border:0;background:transparent;color:#6a6b70;padding:4px 10px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  @media (max-width:720px){.nav ul{gap:12px}}
+  .nav .name,.nav .pill{white-space:nowrap}
+  @media (max-width:440px){.nav .sur{display:none}.nav .pill{font-size:12.5px;padding:7px 12px}.lang button{padding:4px 8px}}
+  /* fingers, not cursors: every control at least ~36-44px tall */
+  @media (pointer:coarse),(max-width:720px){
+    .nav .name{display:inline-block;padding:12px 0}
+    .lang button{min-height:34px}
+    .nav .pill{display:inline-flex;align-items:center;min-height:36px}
+    .more summary{min-height:40px}
+  }
+
+  /* hero: only the signature. Behind it Martin's Random Tree grows in from the edge and reaches the centre */
+  .hero{position:relative;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;
+    padding:64px 20px;background:radial-gradient(60% 55% at 50% 50%, var(--blue-tint) 0%, var(--white) 100%)}
+  /* the trees' canvas, faded as a whole so trees that overlap never darken */
+  .hero .trees{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.36}
+  .hero .trees canvas{position:absolute;inset:0;width:100%;height:100%}
+  /* the name stays in the page for search and screen readers; without script it is the hero */
+  .hero h1{position:relative;z-index:1;font-size:clamp(48px,9vw,120px);font-weight:600;letter-spacing:-.05em;line-height:.95}
+  .js .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hero-sig{position:relative;z-index:1;width:min(960px,86vw)}
+  @media (max-width:720px){.hero-sig{width:90vw}}
+
+  /* a place for Martin's portrait, right under the signature */
+  .face{display:grid;place-items:center;padding:clamp(24px,9vw,120px) 24px 0}
+  .portrait{position:relative;width:min(440px,78vw);aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--mist);
+    box-shadow:0 34px 70px -38px rgba(27,28,32,.35)}
+  .portrait img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+  .portrait .ph{position:absolute;inset:14px;display:grid;place-content:center;justify-items:center;gap:10px;
+    border:1px dashed #cfd0d6;border-radius:18px;color:var(--steel);font-size:14px}
+  .portrait .ph svg{width:54px;height:54px;fill:none;stroke:#c3c4cb;stroke-width:1.4;stroke-linecap:round}
+  .portrait .ph small{font-size:12.5px;color:#b9bac0}
+  .face+.letter{padding-top:clamp(80px,11vw,140px)}
+
+  /* opening letter: lights up word by word */
+  .letter{max-width:980px;margin:0 auto;padding:clamp(110px,16vw,200px) 24px}
+  .letter p{font-family:var(--serif);font-size:clamp(30px,4.2vw,54px);font-weight:400;letter-spacing:-.015em;line-height:1.18}
+  .letter p span{color:#cfd0d6;transition:color .3s linear}
+  .letter p span.on{color:var(--ink)}
+
+  /* the story, drawn as one ink line */
+  .story{padding:0 24px clamp(90px,10vw,140px)}
+  .story header{max-width:1100px;margin:0 auto clamp(56px,8vw,96px)}
+  .story header p{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,24px);color:var(--quiet)}
+  .chapters{position:relative;max-width:1100px;margin:0 auto}
+  .chlist{list-style:none}
+  .ink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+  .ink path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round}
+  .ch{position:relative;z-index:1;display:grid;grid-template-columns:180px 80px 1fr;grid-template-areas:"time mk text";padding-bottom:clamp(84px,14vh,150px)}
+  .ch:last-child{padding-bottom:0}
+  .ch time{grid-area:time;text-align:right;font-size:15px;font-weight:500;color:var(--steel);padding-top:12px;transition:color .5s}
+  .ch .mk{grid-area:mk;justify-self:center;width:13px;height:13px;margin-top:15px;border-radius:50%;background:#fff;border:2px solid var(--blue-soft);transition:background .5s,border-color .5s,box-shadow .5s}
+  .ch .text{grid-area:text;min-width:0}
+  .ch p{font-family:var(--serif);transition:color .7s}
+  .ch .lead{font-size:clamp(23px,2.5vw,33px);line-height:1.32;letter-spacing:-.01em;color:#c3c4cb;max-width:31ch}
+  .ch .btw{margin-top:22px;padding-left:16px;border-left:2px solid var(--blue-soft);font-style:italic;font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:42ch;color:#c3c4cb}
+  .ch .cap{font-family:Geist,system-ui,sans-serif;font-size:15px;line-height:1.45;color:#b9bac0;max-width:44ch}
+  .ch.on time{color:var(--blue)}
+  .ch.on .mk{border-color:var(--blue)}
+  .ch.on.now .mk{background:var(--blue)}
+  .ch.on .lead{color:var(--ink)}
+  .ch.on .btw{color:var(--blue)}
+  .ch.on .cap{color:var(--quiet)}
+  /* each company keeps its own colour: the dot takes it when the pen arrives */
+  .ch.b.on .mk{border-color:var(--brand);background:var(--brand-fill,var(--brand));box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 16%,transparent)}
+  @media (max-width:720px){
+    .ch{grid-template-columns:40px 1fr;grid-template-areas:"mk time" "mk text";padding-bottom:72px}
+    .ch time{text-align:left;padding:0 0 10px}
+    .ch .mk{margin-top:2px;align-self:start}
+  }
+
+  /* logos: grey until the pen reaches them */
+  .brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:0 0 18px;filter:grayscale(1);opacity:.38;transition:filter 1s,opacity 1s}
+  .ch.on .brand{filter:none;opacity:1}
+  .brand img{display:block;height:30px;width:auto}
+  .brand img.stp{height:60px}
+  .brand img.aux{height:40px}
+  .brand img.qoax{height:28px}
+  .brand img.dragon{height:24px}
+  .brand.row{filter:none;opacity:1}
+  .brand.row>*{filter:grayscale(1);opacity:.38;transition:filter .9s,opacity .9s;transition-delay:calc(var(--i)*.18s)}
+  .ch.on .brand.row>*{filter:none;opacity:1}
+  .brand.row img{height:26px}
+  .brand.row img.bb{height:40px}
+  /* July 2023: the logos sit quietly under the words */
+  .brand.row.under{margin:24px 0 0;gap:14px 30px}
+  .brand.row.under img{height:24px}
+  .brand.row.under img.zle{height:32px}
+  /* QOAX: the events, schools and partners, row after row */
+  .qx{display:grid;gap:30px;margin:30px 0 8px;max-width:820px}
+  .qx .qlab{font-family:Geist,system-ui,sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:#c3c4cb;margin:0 0 12px;transition:color .7s}
+  .ch.on .qx .qlab{color:var(--steel)}
+  .qx .brand.row{margin:0;gap:18px 28px}
+  .qx .brand.row>*{transition-delay:calc(var(--r,0)*.3s + var(--i)*.07s)}
+  .qx .brand.row img{height:30px;max-width:160px;object-fit:contain}
+  .qx .brand.row img.sq{height:46px}
+  .qx .brand.row img.m{height:38px}
+  .qx .brand.row img.xw{height:23px}
+  .qx .brand.row>img.inv,.ch.on .qx .brand.row>img.inv{filter:brightness(0)}
+  .qx .qmore{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--quiet);white-space:nowrap}
+  /* Atanasoff48: the cat and its name */
+  .lockup.a48{gap:12px;font-size:23px;font-weight:650;letter-spacing:-.03em;color:#254774}
+  .lockup.a48 img{height:42px}
+  .ch .lead+.cap{margin-top:14px}
+  @media (max-width:720px){
+    .qx .brand.row{gap:14px 20px}
+    .qx .brand.row img{height:24px;max-width:120px}
+    .qx .brand.row img.sq{height:36px}
+    .qx .brand.row img.m{height:29px}
+    .qx .brand.row img.xw{height:18px}
+  }
+  .lockup{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.015em;color:#0B0F19}
+  .lockup img{height:30px}
+  .lockup.uv{gap:8px;font-family:"Sofia Sans Extra Condensed",Geist,sans-serif;font-weight:800;font-size:30px;line-height:1;letter-spacing:0;color:#1d1828}
+  .rec{width:11px;height:11px;border-radius:50%;background:#e2386f;flex:none}
+  .ch.on .rec{animation:rec 1.6s ease-in-out infinite}
+  @keyframes rec{50%{opacity:.25}}
+  .tag{display:inline-block;margin-top:16px;font-family:Geist,system-ui,sans-serif !important;font-size:14px;font-weight:500;color:#b9bac0;padding:5px 12px;border-radius:14px;background:var(--mist)}
+  .ch.on .tag{color:#c42a60;background:#fce9f0}
+
+  /* the longer version, folded away */
+  .more{margin-top:14px}
+  .more summary{display:inline-flex;align-items:center;gap:9px;cursor:pointer;list-style:none;font-size:14px;font-weight:500;color:var(--blue);padding:6px 14px 6px 7px;margin-left:-7px;border-radius:999px;transition:background .2s,color .5s}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary:hover{background:var(--blue-tint)}
+  .ch:not(.on) .more summary{color:#b4b6c0}
+  .more summary i{position:relative;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+  .more summary i::before,.more summary i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .35s}
+  .more summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .more[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+  .more[open] .o,.more:not([open]) .c{display:none}
+  .more::details-content{block-size:0;opacity:0;overflow:hidden;transition:block-size .5s cubic-bezier(.2,.7,.2,1),opacity .5s,content-visibility .5s allow-discrete}
+  .more[open]::details-content{block-size:auto;opacity:1}
+  .more p{padding-top:12px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:42ch;color:#5d5e66}
+  .more .btw{margin-top:20px;padding-top:0}
+
+  /* May 2024: me, and three people with me */
+  .crew{display:block;width:53px;height:16px;margin:22px 0 0;overflow:visible}
+  .crew circle{fill:#d3d4da;transition:fill .6s;transition-delay:calc(var(--i)*120ms)}
+  .ch.on .crew circle{fill:color-mix(in srgb,var(--blue) 38%,#fff)}
+  .ch.on .crew circle.me{fill:var(--blue)}
+
+  /* QuackStack: three people, then almost twenty. Then, on purpose, fewer. */
+  .team{display:block;width:min(100%,322px);height:auto;margin:22px 0 12px;overflow:visible}
+  .team circle{fill:#E59C2D;opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;
+    transition:opacity .45s,transform .5s cubic-bezier(.3,1.5,.5,1),fill .6s;transition-delay:calc(var(--i)*55ms)}
+  .team circle:nth-child(-n+3){opacity:1;transform:none;fill:#d3d4da}
+  .ch.on .team circle{opacity:1;transform:none;fill:#E59C2D}
+  .team.thin circle{opacity:1;transform:none;fill:#f3dfb4;stroke:transparent;stroke-width:1.5;transition:fill .7s,stroke .7s;transition-delay:calc((18 - var(--i))*50ms)}
+  .ch.on .team.thin circle{fill:#fff;stroke:#d5d6dc}
+  .ch.on .team.thin circle.keep{fill:var(--blue);stroke:transparent}
+
+  /* fifteen of the week's 168 hours */
+  .week{display:flex;align-items:center;gap:18px;margin-top:26px}
+  .week svg{width:104px;height:104px;flex:none;overflow:visible}
+  .week .trk{fill:none;stroke:#ececf0;stroke-width:8}
+  .week .ticks line{stroke:#d2d3d9;stroke-width:1.5;stroke-linecap:round}
+  .week .arc{fill:none;stroke:var(--blue);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 168;opacity:0;
+    transition:stroke-dasharray 1.6s cubic-bezier(.3,.7,.2,1) .3s,opacity .2s .3s}
+  .ch.on .week .arc{stroke-dasharray:15 168;opacity:1}
+  .week text{font-family:Geist,system-ui,sans-serif;font-size:30px;font-weight:600;letter-spacing:-.04em;fill:#c3c4cb;transition:fill .7s}
+  .week text .u{font-size:15px;font-weight:500;letter-spacing:0}
+  .ch.on .week text{fill:var(--ink)}
+  .week figcaption{font-size:15px;line-height:1.4;color:var(--quiet);max-width:24ch}
+  .next{margin-top:34px;padding-top:26px;border-top:1px solid var(--hair);max-width:520px}
+  .next .brand{margin-bottom:12px}
+  .next p{font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:#c3c4cb}
+  .ch.on .next p{color:#4a4b52}
+
+  /* one weekend, told in three beats */
+  .weekend{background:var(--blue-tint);padding:clamp(100px,13vw,170px) 24px}
+  .weekend .inner{max-width:1160px;margin:0 auto}
+  .weekend header p{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,24px);color:var(--quiet)}
+  .beats{--gap:clamp(20px,3vw,40px);position:relative;margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+  .beat{--pad:clamp(26px,3vw,38px);position:relative;background:#fff;border-radius:28px;padding:var(--pad);transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+  .js .beat{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),translate .4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms),calc(var(--i,0)*80ms),0s}
+  .js .beat.seen{opacity:1;transform:none}
+  /* a card lifts a little under the pointer; its shadow fades in rather than being repainted */
+  .beat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 34px 60px -34px rgba(36,64,214,.42),0 2px 8px -2px rgba(27,28,32,.06);opacity:0;transition:opacity .4s}
+  @media (hover:hover){.beat:hover{translate:0 -4px}.beat:hover::after{opacity:1}}
+  .beat time{display:block;margin-top:14px;font-size:15px;font-weight:500;color:var(--blue)}
+  .beat p{margin-top:16px;font-family:var(--serif);font-size:clamp(21px,1.9vw,25px);line-height:1.38}
+  /* where each day sits on the line (measured by the script, never seen) */
+  .beat .node{display:block;width:11px;height:11px;margin-top:12px;visibility:hidden}
+
+  /* one line runs through the three days, Friday to Then */
+  .wk-line{display:none;position:absolute;z-index:2;pointer-events:none}
+  .js .wk-line{display:block}
+  .wk-line b{position:absolute;inset:0;border-radius:2px;background:color-mix(in srgb,var(--blue) 42%,#fff);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur,1.5s) linear .3s}
+  .beats.go .wk-line b{transform:none}
+  .beats.col .wk-line b{transform:scaleY(0);transform-origin:50% 0;transition:none}
+  .wk-line .nd{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:1.5px solid var(--blue-soft);
+    transition:border-color .3s,background-color .3s,box-shadow .4s;transition-delay:calc(.3s + var(--f,0)*var(--dur,1.5s))}
+  .beats.col .wk-line .nd{transition-delay:0s}
+  .beats.go:not(.col) .nd,.wk-line .nd.hit{border-color:var(--blue)}
+  .beats.go:not(.col) .nd.last,.wk-line .nd.last.hit{background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 14%,transparent)}
+  .beats.go:not(.col) .nd{animation:ndpop .45s cubic-bezier(.3,1.6,.5,1) calc(.3s + var(--f,0)*var(--dur,1.5s))}
+  .beats.col .wk-line .nd.hit{animation:ndpop .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes ndpop{40%{transform:scale(1.5)}}
+
+  /* the drawings: Friday's project that never worked, Monday's list, the remake that does */
+  .wk-art{display:block;width:168px;height:88px;overflow:visible;fill:none;stroke:#a9aab2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .wk-art .paper{fill:#fff}
+  .wk-art .blue{stroke:var(--blue)}
+  .wk-art .faint{stroke:#d6d7dd}
+  .wk-art .dots circle{fill:#d3d4da;stroke:none}
+  .wk-art .dots.ok circle{fill:var(--blue-soft)}
+  .wk-art .coin circle{fill:var(--blue-tint);stroke:var(--blue)}
+  .wk-art .coin path{stroke:var(--blue);stroke-width:1.4}
+  .wk-art .knot{stroke:#9a9ba1}
+  .wk-art .stuck{fill:#9a9ba1;stroke:none}
+  .wk-art .crack{stroke:#9a9ba1;stroke-width:1.3}
+  .wk-art .row{stroke:#d3d4da;stroke-width:2.4}
+  .wk-art .x{stroke:var(--blue);stroke-width:1.7}
+  .wk-art .glint{stroke:var(--blue-soft);stroke-width:1.4}
+  .wk-art .bar{stroke:var(--blue-soft);stroke-width:3.6}
+  .wk-art .badge{fill:var(--blue);stroke:none}
+  .wk-art .chk{stroke:#fff;stroke-width:2.2}
+  .wk-art .ring{stroke:var(--blue);stroke-width:1.2;opacity:0}
+  .wk-art .pop,.wk-art .ring{transform-box:fill-box;transform-origin:center}
+  .wk-art .d{stroke-dasharray:1 1}
+  /* hidden only while the page can still bring them in; --t is when the line reaches the card */
+  .js .wk-art .d{stroke-dashoffset:1;transition:stroke-dashoffset var(--len,.6s) cubic-bezier(.4,.1,.2,1) calc(var(--t,0s) + var(--at,0s))}
+  .js .wk-art .pop{opacity:0;transform:scale(.3);transition:opacity .2s,transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--t,0s) + var(--at,0s))}
+  .js .wk-art .coin,.js .wk-art .loupe,.js .wk-art .stuck{opacity:0}
+  .beat.seen .wk-art .d{stroke-dashoffset:0}
+  .beat.seen .wk-art .pop{opacity:1;transform:none}
+  .beat.seen .wk-art .coin{animation:drop .6s calc(var(--t,0s) + var(--at,0s)) both}
+  .beat.seen .wk-art .loupe{animation:scan 1.7s cubic-bezier(.5,0,.3,1) calc(var(--t,0s) + .45s) both}
+  .beat.seen .wk-art .stuck{animation:fadein .3s calc(var(--t,0s) + 1.6s) both,stuck 2.4s ease-in-out calc(var(--t,0s) + 1.9s) 3}
+  .beat.seen .wk-art .ring{animation:wkring 2.4s cubic-bezier(.2,.6,.3,1) calc(var(--t,0s) + 1.75s) 2}
+  @keyframes drop{0%{opacity:0;transform:translateY(-34px);animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+    55%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+    75%{transform:translateY(-3.5px);animation-timing-function:cubic-bezier(.5,0,.8,.4)}100%{opacity:1;transform:none}}
+  @keyframes scan{0%{opacity:0;transform:translateY(-44px)}8%,16%{opacity:1;transform:translateY(-44px)}30%,38%{transform:translateY(-33px)}
+    52%,60%{transform:translateY(-22px)}74%,82%{transform:translateY(-11px)}96%,100%{opacity:1;transform:none}}
+  @keyframes stuck{50%{opacity:.2}}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  @keyframes wkring{0%{opacity:.5;transform:none}100%{opacity:0;transform:scale(1.9)}}
+  .weekend cite{display:block;margin-top:36px;font-style:normal;font-size:17px;font-weight:500}
+  .weekend cite span{display:block;font-weight:400;color:var(--quiet)}
+  .weekend .also{margin-top:56px;padding-top:28px;border-top:1px solid var(--blue-soft);font-family:var(--serif);font-size:clamp(20px,1.9vw,24px);line-height:1.45;max-width:46ch}
+  .weekend .also b{font-family:Geist,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;color:var(--blue)}
+  @media (max-width:860px){
+    .beats{grid-template-columns:1fr}
+    /* stacked: the line runs down the cards' left margin, past each day's name */
+    .beat .node{position:absolute;margin:0;left:calc(var(--pad)/2 - 5.5px);top:calc(var(--pad) + 88px + 14px + 5.75px)}
+  }
+
+  /* €12,000 a year, down to €2,000 */
+  .save{margin-top:30px;max-width:600px}
+  .save svg{display:block;width:100%;height:auto}
+  .save rect{fill:var(--blue);stroke:transparent;stroke-width:1.5;transition:fill .5s,stroke .5s;transition-delay:calc((11 - var(--i))*80ms + .3s)}
+  .save.seen rect.gone{fill:#fff;stroke:#b3bff5}
+  .save .key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:15px;color:var(--quiet)}
+  .save .key>span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--blue)}
+  .save .key>span+span::before{background:#fff;box-shadow:inset 0 0 0 1.5px #b3bff5}
+
+  /* my advantage: said plainly, and drawn as a stack of levels */
+  .rose{padding:clamp(100px,13vw,170px) 24px}
+  .rose .inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+  .rose .inner>div>p{margin-top:22px;font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.42;max-width:32ch}
+  .rose .inner>div>.note{margin-top:26px;font-family:Geist,system-ui,sans-serif;font-size:15px;color:var(--quiet);max-width:44ch}
+  .levels{position:relative;width:min(100%,540px);margin:0 auto;display:none}
+  .js .levels{display:block}
+  .levels svg{display:block;width:100%;height:auto;overflow:visible}
+  /* glass levels: a white face over a thin edge, each casting a soft blue shadow on the one below */
+  .lv .edge{fill:#eceef6;stroke:#d7d9e1;stroke-width:1.1;filter:url(#lvShade)}
+  .lv .face{fill:rgba(255,255,255,.8);stroke:#d7d9e1;stroke-width:1.1}
+  .lv.top .face{fill:rgba(244,246,254,.92);stroke:color-mix(in srgb,var(--blue) 50%,#fff)}
+  .lv.top .edge{fill:var(--blue-soft);stroke:color-mix(in srgb,var(--blue) 50%,#fff)}
+  .lv .place{fill:none;stroke:#dcdee6;stroke-width:1}
+  .lv .halo{fill:var(--blue);opacity:.1}
+  .lv .node{fill:var(--blue);stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center}
+  .lv .node.hit{animation:nodehit .7s cubic-bezier(.3,1.6,.5,1)}
+  .lv .lead{fill:none;stroke:#c9cbd3;stroke-width:1}
+  .lv .tick{fill:#fff;stroke:#a9aab2;stroke-width:1.2}
+  /* the work: grey while it wanders, blue when a level finishes it, soft blue once it is lifted and kept in order */
+  .lv .dots circle,.lv>g:first-child circle{fill:#bdbec5;transition:fill .5s;transform-box:fill-box;transform-origin:center}
+  .lv circle.lift,.lv circle.up{fill:#8c9df0}
+  .lv circle.new{animation:dotin .8s cubic-bezier(.2,.7,.2,1) both}
+  .lv .dots circle.done{fill:var(--blue);animation:dotout .7s .35s both}
+  .lv .dots circle.ring,.lv circle.ring{fill:none;stroke:var(--blue);stroke-width:1.1;animation:ringout 1.1s ease-out both}
+  .lv circle.ring{transform-box:fill-box;transform-origin:center}
+  .lv circle.ring.soft{stroke:#8c9df0}
+  .lv circle.ring.big{stroke-width:1.3;animation-name:ringbig}
+  @keyframes dotin{from{opacity:0;transform:scale(.2)}}
+  @keyframes dotout{to{opacity:0;transform:scale(.4)}}
+  @keyframes ringout{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(3)}}
+  @keyframes ringbig{from{opacity:.6;transform:scale(1.2)}to{opacity:0;transform:scale(4.2)}}
+  @keyframes nodehit{40%{transform:scale(1.45)}}
+  .levels .lab{position:absolute;transform:translateY(-50%);max-width:36%;font-size:15px;font-weight:500;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
+  .levels .lab.all{font-weight:400;color:var(--quiet)}
+  /* the levels settle in one by one from the bottom, then the labels */
+  .js .levels .lv{opacity:0;transform:translateY(-18px);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*.16s)}
+  .levels.seen .lv{opacity:1;transform:none}
+  .js .levels .lab{opacity:0;transition:opacity .7s ease 1s}
+  .js .levels .lab.all{transition-delay:.5s}
+  .levels.seen .lab{opacity:1}
+  @media (max-width:860px){.rose .inner{grid-template-columns:1fr}}
+  @media (max-width:520px){.levels .lab{font-size:13px}}
+
+  /* where the money goes */
+  .money{padding:clamp(90px,11vw,150px) 24px;border-top:1px solid var(--hair)}
+  .money .inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:start}
+  .money .intro{margin-top:28px;max-width:30ch}
+  .goes{list-style:none;margin-top:28px;display:grid;gap:24px}
+  .goes li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.45;color:#4a4b52;max-width:40ch}
+  .goes li b{display:block;margin-bottom:2px;font-family:Geist,system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+  .money p.gain{font-size:clamp(27px,3vw,38px);line-height:1.18;letter-spacing:-.015em;max-width:19ch}
+  .money p.gain-note{margin-top:20px;font-family:Geist,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--quiet);max-width:46ch}
+  /* what you pay, and what it brings back */
+  .chart{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
+  .chart .ax{stroke:var(--hair);stroke-width:1.5}
+  .chart .cost,.chart .back{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+  .chart .cost{stroke:#a6a7ae;stroke-width:2.2;transition:stroke-dashoffset 1.1s ease .2s}
+  .chart .back{stroke:var(--blue);stroke-width:3.2;transition:stroke-dashoffset 1.9s cubic-bezier(.5,0,.3,1) .8s}
+  .chart .area{fill:var(--blue-soft);opacity:0;transition:opacity 1s 2.4s}
+  .chart .be{fill:var(--blue);opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .3s 2.1s,transform .5s cubic-bezier(.3,1.6,.5,1) 2.1s}
+  .chart .be-ring{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+  .chart text{font-family:Geist,system-ui,sans-serif;font-size:19px;font-weight:500;opacity:0;transition:opacity .6s}
+  .chart .t-pay{fill:#8d8e95;transition-delay:1.2s}
+  .chart .t-back{fill:var(--blue);transition-delay:2.4s}
+  .chart .t-yours{fill:var(--blue-deep);font-weight:600;transition-delay:2.8s}
+  .gainbox.seen .chart .cost,.gainbox.seen .chart .back{stroke-dashoffset:0}
+  .gainbox.seen .chart .area{opacity:.75}
+  .gainbox.seen .chart .be{opacity:1;transform:none}
+  .gainbox.seen .chart .be-ring{animation:ring 2.6s ease-out 2.6s infinite}
+  .gainbox.seen .chart text{opacity:1}
+  @keyframes ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+  @media (max-width:520px){.chart text{font-size:23px}}
+  @media (max-width:860px){.gainbox{max-width:600px}}
+
+  /* small ink icons that draw themselves */
+  .ic{width:44px;height:44px;flex:none;overflow:visible;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1);transition-delay:calc(var(--k,0) * .16s + .1s)}
+  .ic .sigline{transition-duration:1.7s}
+  .on .ic .d,.seen .ic .d{stroke-dashoffset:0}
+  .ic .fillc,.ic .el,.ic .bub{fill:var(--blue);stroke:none}
+  .ic .fillc{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .4s .9s,transform .5s cubic-bezier(.3,1.6,.5,1) .9s}
+  .on .ic .fillc,.seen .ic .fillc{opacity:1;transform:none}
+  .ic .bar{fill:var(--blue-tint);transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform .8s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(.35s + var(--k) * .16s)}
+  .on .ic .bar{transform:none}
+  .ic .el{opacity:0;transition:opacity .4s 1.1s}
+  .on .ic .el{opacity:1}
+  .ic .tw,.ic .pulse{transform-box:fill-box;transform-origin:center}
+  .on .ic .tw{animation:tw 2.6s ease-in-out 1.4s infinite}
+  .ic .pulse{opacity:0}
+  .on .ic .pulse{animation:ring 2.4s ease-out 1.3s infinite}
+  .ic .bub{opacity:0}
+  .seen .ic .bub{animation:bub 2.4s ease-in infinite;animation-delay:calc(1.1s + var(--k) * .8s)}
+  .seen .ic .tassel{transform-box:view-box;transform-origin:44px 19px;animation:sway 3.2s ease-in-out 1.4s infinite}
+  @keyframes tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.5);opacity:.45}}
+  @keyframes bub{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-15px);opacity:0}}
+  @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+  .money p{font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.42;max-width:36ch}
+  @media (max-width:860px){.money .inner{grid-template-columns:1fr}}
+
+  /* why working with me feels different: each promise lights up as you reach it */
+  .why{padding:clamp(90px,11vw,150px) 24px;border-top:1px solid var(--hair)}
+  .why .inner{max-width:1040px;margin:0 auto}
+  .why h2{max-width:13ch}
+  .why ul{list-style:none;margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--hair)}
+  .why li{display:grid;grid-template-columns:52px minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,3.4vw,48px);align-items:start;padding:clamp(28px,3vw,38px) 0;border-bottom:1px solid var(--hair)}
+  .why li .ic{margin-top:-8px}
+  .why h3{font-size:clamp(21px,2.2vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#c3c4cb;transform:translateX(-10px);transition:color .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .why li p{font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);line-height:1.45;max-width:36ch;color:#c3c4cb;transform:translateY(8px);transition:color .7s .15s,transform .8s cubic-bezier(.2,.7,.2,1) .15s}
+  .why li.on h3{color:var(--ink);transform:none}
+  .why li.on p{color:#4a4b52;transform:none}
+  .why li.motto.on h3{color:var(--blue)}
+  .why .not{margin-top:28px;font-size:15px;color:var(--quiet)}
+  @media (max-width:640px){.why li{grid-template-columns:44px 1fr;grid-template-areas:"ic t" "p p";align-items:center;row-gap:12px}.why li .ic{grid-area:ic;margin:0}.why h3{grid-area:t}.why li p{grid-area:p}}
+
+  /* closing: a signed letter */
+  .close{padding:clamp(110px,14vw,190px) 24px;text-align:center;background:linear-gradient(var(--white),var(--blue-tint))}
+  .close p.last{max-width:22ch;margin:0 auto;font-family:var(--serif);font-size:clamp(30px,4vw,52px);line-height:1.16;letter-spacing:-.015em}
+  .close .sig{width:min(460px,72vw);margin:clamp(36px,5vw,56px) auto 0}
+  .close .motto{margin-top:6px;font-size:17px;font-weight:500;color:var(--quiet)}
+
+  /* ---------- small motions, the same everywhere: short, soft, only transform and opacity ---------- */
+  /* headings and paragraphs rise in once as you reach them, a beat apart */
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--rv,0)*90ms)}
+  .js .rv.in{opacity:1;transform:none}
+  /* nav links: a hairline draws in under them */
+  .nav ul a:not(.pill){position:relative;transition:color .2s}
+  .nav ul a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .nav ul a:not(.pill):hover::after{transform:scaleX(1);transform-origin:0 50%}
+  /* buttons: lift, a soft glow, and a press */
+  .pill,.cta{position:relative;transition:background-color .2s,translate .25s cubic-bezier(.2,.7,.2,1),scale .15s}
+  .js .cta.rv{transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),background-color .2s,translate .25s cubic-bezier(.2,.7,.2,1),scale .15s;
+    transition-delay:calc(var(--rv,0)*90ms),calc(var(--rv,0)*90ms),0s,0s,0s}
+  .pill::after,.cta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 10px 24px -10px rgba(36,64,214,.7);opacity:0;transition:opacity .25s}
+  @media (hover:hover){.pill:hover,.cta:hover{translate:0 -1px}.pill:hover::after,.cta:hover::after{opacity:1}}
+  .pill:active,.cta:active{translate:0 0;scale:.97}
+  .more summary{transition:background .2s,color .5s,scale .15s}
+  .more summary:active{scale:.97}
+  /* the language switch: one white thumb that slides between EN and БГ */
+  .lang{position:relative}
+  .lang::before{content:"";position:absolute;top:2px;bottom:2px;left:0;width:var(--tw,0);transform:translateX(var(--tx,0));border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);opacity:0}
+  .lang.ready::before{opacity:1;transition:transform .4s cubic-bezier(.3,1.25,.45,1),width .4s cubic-bezier(.3,1.25,.45,1)}
+  .lang button{position:relative;z-index:1;transition:color .25s,scale .15s}
+  .lang button:active{scale:.93}
+  .lang.ready button[aria-pressed="true"]{background:transparent;box-shadow:none}
+  /* the chapter dot gives a small pulse when the pen reaches it */
+  .ch.on .mk{animation:mkpop .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes mkpop{0%{transform:scale(.55)}}
+  /* icons lean in under the pointer */
+  .why li .ic,.goes li .ic{transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+  @media (hover:hover){.why li:hover .ic,.goes li:hover .ic{translate:0 -3px}}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* small phones */
+  @media (max-width:380px){
+    .story,.letter{padding-left:18px;padding-right:18px}
+    .ch{grid-template-columns:32px 1fr}
+    .ch .lead{font-size:21px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    /* no motion: everything simply there, every drawing finished */
+    .js .beat,.js .rv{opacity:1;transform:none;transition:none}
+    .ch.on .mk{animation:none}
+    .wk-art *,.wk-line,.wk-line *{animation:none !important;transition:none !important}
+    .js .wk-art .d{stroke-dashoffset:0}
+    .js .wk-art .pop,.js .wk-art .coin,.js .wk-art .loupe,.js .wk-art .stuck{opacity:1;transform:none}
+    .beat,.pill,.cta,.more summary,.lang button,.lang::before,.why li .ic,.goes li .ic,.nav ul a::after{transition:none !important}
+    .beat:hover,.pill:hover,.cta:hover,.why li:hover .ic,.goes li:hover .ic{translate:none !important}
+    .pill:active,.cta:active,.more summary:active,.lang button:active{scale:none !important}
+    .levels .lv,.levels .lab,.ic *,.chart *,.why h3,.why li p,.brand,.brand *,.team circle,.week .arc,.save rect,.more::details-content{transition:none !important}
+    .ch.on .rec,.ic *,.chart *,.levels *{animation:none !important}
+  }
+</style>
+<noscript><style>
+  /* without JavaScript nothing waits for a scroll: show every drawing finished */
+  .ic .d,.chart .cost,.chart .back{stroke-dashoffset:0}
+  .ic .fillc,.ic .el{opacity:1;transform:none}
+  .ic .bar{transform:none}
+  .chart .t-pay,.chart .t-back{opacity:1}
+  .week .arc{stroke-dasharray:15 168;opacity:1}
+  .ch time{color:var(--blue)}
+  .ch .lead{color:var(--ink)}
+  .ch .btw{color:var(--blue)}
+  .ch .cap{color:var(--quiet)}
+  .ch .more summary{color:var(--blue)}
+  .brand,.brand.row>:not(.inv){filter:none;opacity:1}
+  .qx .qlab{color:var(--steel)}
+  .next p{color:#4a4b52}
+  .why h3{color:var(--ink);transform:none}
+  .why li p{color:#4a4b52;transform:none}
+</style></noscript>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="name" href="#top" data-i18n="name">Martin<span class="sur"> Uzunov</span></a>
+  <ul>
+    <li><a href="#story" data-i18n="nav1">Story</a></li>
+    <li><a href="#weekend" data-i18n="nav2">One weekend</a></li>
+    <li><a href="#why" data-i18n="nav3">Why me</a></li>
+    <li class="keep"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="bg" aria-pressed="false" lang="bg">БГ</button></div></li>
+    <li><a class="pill" href="#request" data-i18n="cta">Request an introduction</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="trees" aria-hidden="true"></div>
+  <h1 data-i18n="h1">Martin Uzunov</h1>
+  <span class="sig hero-sig" data-signature data-sign="manual"></span>
+</header>
+
+<!-- the portrait: put the photo in as <img src="…" alt="Martin Uzunov"> inside the figure; it covers the placeholder -->
+<section class="face" aria-label="Portrait">
+  <figure class="portrait rv">
+    <div class="ph" aria-hidden="true">
+      <svg viewBox="0 0 54 54"><circle cx="27" cy="20" r="9"/><path d="M10 46c2.4-9 9-14 17-14s14.6 5 17 14"/></svg>
+      <span data-i18n="ph">Portrait</span><small>4 : 5</small>
+    </div>
+  </figure>
+</section>
+
+<section class="letter" aria-label="In short">
+  <p id="words" data-i18n="letter">I'm not the developer you hire by the hour. I'm a researcher who builds his own tools, and a founder who has sat where you sit. I work with very few people at a time, and they get my best.</p>
+</section>
+
+<section class="story" id="story">
+  <header>
+    <h2 class="big rv" data-i18n="storyH">The story.</h2>
+    <p class="rv" data-i18n="storyS">In my own words.</p>
+  </header>
+  <div class="chapters" id="chapters">
+    <svg class="ink" id="ink" aria-hidden="true"><path id="inkpath"/><circle id="tipglow" r="11" fill="#2440d6" opacity="0"/><circle id="tip" r="4.5" fill="#2440d6" opacity="0"/></svg>
+    <ol class="chlist">
+
+    <li class="ch"><time data-i18n="t0">Since I was young</time><i class="mk"></i><div class="text">
+      <p class="lead" data-i18n="c0">I wanted to build something great. Science, maths, research. That hasn't changed.</p>
+    </div></li>
+
+    <li class="ch b" style="--brand:#7dbfcd"><time data-i18n="t1">December 2022</time><i class="mk"></i><div class="text">
+      <div class="brand"><img class="stp" src="brands/sofia-tech-park.png" alt="Sofia Tech Park"></div>
+      <p class="lead" data-i18n="c1">My first real research project, at the AR/VR Lab in Sofia Tech Park.</p>
+      <details class="more"><summary><i aria-hidden="true"></i><span class="o" data-i18n="more">Read more</span><span class="c" data-i18n="less">Read less</span></summary>
+        <p data-i18n="c1m">The lab had just enough funding for one student to build something real. We reached a proof of concept, and learned that the full product would take years.</p>
+        <p class="btw" data-i18n="c1b">By the way, this summer I called the lab and gave them that full product, free. A thank-you for starting my career.</p></details>
+    </div></li>
+
+    <li class="ch b" style="--brand:#f63034;--brand-fill:linear-gradient(135deg,#fecd5e,#f63034 50%,#8843b4)"><time data-i18n="t2">May 2023</time><i class="mk"></i><div class="text">
+      <div class="brand"><img class="aux" src="brands/auxcode.svg" alt="Auxcode"></div>
+      <p class="lead" data-i18n="c2">Auxcode. Clients from around the world, and I did all of it.</p>
+      <details class="more"><summary><i aria-hidden="true"></i><span class="o" data-i18n="more">Read more</span><span class="c" data-i18n="less">Read less</span></summary>
+        <p data-i18n="c2m">A software company of under fifty people. They gave me clients from around the world, and I took each one through all of it: working out what they needed, the build, the deploy and the maintenance after.</p>
+        <p data-i18n="c2m2">The team there taught me a lot. I took something from every single process, and after a while I was managing a few people of my own.</p>
+        <p data-i18n="c2m3">Then the company went through a restructure. We agreed my place wasn't there any more, and I left in May 2024.</p></details>
+    </div></li>
+
+    <li class="ch"><time data-i18n="t11">July 2023</time><i class="mk"></i><div class="text">
+      <p class="lead" data-i18n="c11">I started teaching. It's still my passion.</p>
+      <p class="cap" data-i18n="c11c">I was a substitute teacher at Telerik Academy, and a teacher at an academy connected to it.</p>
+      <div class="brand row under">
+        <img style="--i:0" src="brands/telerik-academy.svg" alt="Telerik Academy" title="Telerik Academy" loading="lazy">
+        <img class="zle" style="--i:1" src="brands/qoax/zle-si.webp" alt="zle.si" title="zle.si" loading="lazy">
+      </div>
+    </div></li>
+
+    <li class="ch"><time data-i18n="t10">May 2024</time><i class="mk"></i><div class="text">
+      <p class="lead" data-i18n="c10">I gathered a small team of three, and we started doing freelance projects.</p>
+      <svg class="crew" viewBox="0 0 53 16" aria-hidden="true"><circle class="me" cx="8" cy="8" r="6" style="--i:0"/><circle cx="25" cy="8" r="6" style="--i:1"/><circle cx="42" cy="8" r="6" style="--i:2"/></svg>
+    </div></li>
+
+    <li class="ch b" style="--brand:#E59C2D;--brand-fill:linear-gradient(160deg,#F3C836,#E59C2D)"><time data-i18n="t3">Autumn 2024</time><i class="mk"></i><div class="text">
+      <div class="brand"><img src="brands/quackstack.svg" alt="QuackStack"></div>
+      <p class="lead" data-i18n="c3">A large client asked for us, so I founded QuackStack.</p>
+      <svg class="team" viewBox="0 0 322 16" aria-hidden="true"></svg>
+      <p class="cap" data-i18n="c3c">From a team of three to almost twenty people. Over €100,000 in the first year.</p>
+      <div class="qx">
+        <div><p class="qlab" data-i18n="qsC">Clients</p>
+          <div class="brand row">
+            <img class="xw" style="--i:0" src="brands/qoax/st-sofia.webp" alt="Private School St. Sofia" title="Private School St. Sofia" loading="lazy">
+            <img class="xw" style="--i:1" src="brands/mindhub.svg" alt="MindHub" title="MindHub" loading="lazy">
+            <img class="sq" style="--i:2" src="brands/qoax/nsicc.svg" alt="National Student Information and Career Center" title="National Student Information and Career Center" loading="lazy">
+            <img class="m inv" style="--i:3" src="brands/qoax/sensory-theatre.webp" alt="Sensory Theatre Sofia" title="Sensory Theatre Sofia" loading="lazy">
+            <img style="--i:4" src="brands/qoax/chestitka.webp" alt="Chestitka.bg" title="Chestitka.bg" loading="lazy">
+            <span class="qmore" style="--i:5" data-i18n="qxMore">and more…</span>
+          </div></div>
+      </div>
+      <details class="more"><summary><i aria-hidden="true"></i><span class="o" data-i18n="more">Read more</span><span class="c" data-i18n="less">Read less</span></summary>
+        <p data-i18n="c3m">It taught me management, negotiation, contracts and the daily weight of running a business.</p></details>
+    </div></li>
+
+    <li class="ch"><time data-i18n="t4">Then</time><i class="mk"></i><div class="text">
+      <p class="lead" data-i18n="c4">And the hardest lesson. Spread across too much, I started losing control of projects, and people were disappointed. So I scaled down, on purpose. Now I only take on what I can lead myself.</p>
+      <svg class="team thin" viewBox="0 0 322 16" aria-hidden="true"></svg>
+    </div></li>
+
+    <li class="ch b" style="--brand:#F28500"><time data-i18n="t5">July 2026</time><i class="mk"></i><div class="text">
+      <div class="brand"><img class="qoax" src="brands/qoax.svg" alt="QOAX Community"></div>
+      <p class="lead" data-i18n="c5">I co-founded QOAX Community, an NGO for education.</p>
+      <div class="qx">
+        <div><p class="qlab" data-i18n="qxE">Events</p>
+          <div class="brand row">
+            <img class="sq" style="--i:0" src="brands/qoax/atanasoff48.png" alt="Atanasoff48" title="Atanasoff48 · October 2026" loading="lazy">
+            <img class="m" style="--i:1" src="brands/qoax/space-apps.png" alt="NASA Space Apps Challenge Sofia" title="NASA Space Apps Challenge Sofia · November 2026" loading="lazy">
+            <img style="--i:2" src="brands/qoax/sofia-game-jam.png" alt="Sofia Game Jam" title="Sofia Game Jam · November 2026" loading="lazy">
+            <img class="sq" style="--i:3" src="brands/qoax/sugaming.png" alt="SUGAMING Game Jam" title="SUGAMING Game Jam · October 2026" loading="lazy">
+            <img class="m" style="--i:4" src="brands/qoax/hack-tues.webp" alt="Hack TUES" title="Hack TUES" loading="lazy">
+          </div></div>
+        <div><p class="qlab" data-i18n="qxS">Schools</p>
+          <div class="brand row" style="--r:1">
+            <img class="m" style="--i:0" src="brands/qoax/fmi.png" alt="FMI, Sofia University" title="FMI, Sofia University" loading="lazy">
+            <img class="sq" style="--i:1" src="brands/qoax/john-atanasoff.webp" alt="SPGE John Atanasoff" title="SPGE John Atanasoff" loading="lazy">
+            <img class="sq" style="--i:2" src="brands/qoax/tues.png" alt="Technology School Electronic Systems (TUES)" title="Technology School Electronic Systems (TUES)" loading="lazy">
+            <img class="sq" style="--i:3" src="brands/qoax/telecom-school.png" alt="Professional High School of Telecommunications" title="Professional High School of Telecommunications" loading="lazy">
+            <img style="--i:4" src="brands/qoax/popov.png" alt="PGVT A. S. Popov" title="PGVT A. S. Popov" loading="lazy">
+            <span class="qmore" style="--i:5" data-i18n="qxMore">and more…</span>
+          </div></div>
+        <div><p class="qlab" data-i18n="qxP">Partners</p>
+          <div class="brand row" style="--r:2">
+            <img class="sq" style="--i:0" src="brands/qoax/az-moga.png" alt="Аз мога – тук и сега" title="Аз мога – тук и сега" loading="lazy">
+            <img style="--i:1" src="brands/qoax/devhubone.png" alt="DevHubOne" title="DevHubOne" loading="lazy">
+            <img class="m" style="--i:2" src="brands/qoax/upgrade-vision-ai.png" alt="Upgrade Vision AI" title="Upgrade Vision AI" loading="lazy">
+            <img style="--i:3" src="brands/qoax/codbex.svg" alt="Codbex" title="Codbex" loading="lazy">
+            <img style="--i:4" src="brands/qoax/scas.webp" alt="SCAS" title="SCAS" loading="lazy">
+            <img class="sq" style="--i:5" src="brands/qoax/nsicc.svg" alt="National Student Information and Career Center" title="National Student Information and Career Center" loading="lazy">
+          </div></div>
+      </div>
+      <details class="more"><summary><i aria-hidden="true"></i><span class="o" data-i18n="more">Read more</span><span class="c" data-i18n="less">Read less</span></summary>
+        <p data-i18n="c5m">We run events and hackathons. My part is one question: how do we reach and help more people?</p></details>
+    </div></li>
+
+    <li class="ch b" style="--brand:#254774;--brand-fill:radial-gradient(circle at 50% 50%,#cd1666 0 34%,#254774 40%)"><time data-i18n="t9">October 2026</time><i class="mk"></i><div class="text">
+      <div class="brand"><span class="lockup a48"><img src="brands/atanasoff48/cat.png" alt="">Atanasoff48</span></div>
+      <p class="lead" data-i18n="c9">I studied at the John Atanasoff school in Sofia. Now I've founded its yearly hackathon: Atanasoff48.</p>
+      <p class="cap" data-i18n="c9c">The first edition, 2–4 October: 62 participants in 16 teams, and 48 hours to build a project and present it.</p>
+      <p class="tag" data-i18n="c9t">Every year. Next: autumn 2027</p>
+      <div class="qx">
+        <div><p class="qlab" data-i18n="spS">Sponsors</p>
+          <div class="brand row">
+            <img style="--i:0" src="brands/atanasoff48/nemetschek.svg" alt="Nemetschek Bulgaria" title="Nemetschek Bulgaria" loading="lazy">
+            <img style="--i:1" src="brands/atanasoff48/postbank.png" alt="Postbank" title="Postbank" loading="lazy">
+            <img class="m" style="--i:2" src="brands/atanasoff48/centillion.svg" alt="Centillion Electronics" title="Centillion Electronics" loading="lazy">
+            <img class="m" style="--i:3" src="brands/atanasoff48/m2m-services.png" alt="M2M Services" title="M2M Services" loading="lazy">
+          </div></div>
+        <div><p class="qlab" data-i18n="spP">Partners</p>
+          <div class="brand row" style="--r:1">
+            <img class="xw" style="--i:0" src="brands/atanasoff48/ux2dev.svg" alt="UX2DEV" title="UX2DEV" loading="lazy">
+            <img class="sq" style="--i:1" src="brands/qoax/az-moga.png" alt="Аз мога – тук и сега" title="Аз мога – тук и сега" loading="lazy">
+            <img class="xw" style="--i:2" src="brands/qoax.svg" alt="QOAX Community" title="QOAX Community" loading="lazy">
+            <img style="--i:3" src="brands/qoax/devhubone.png" alt="DevHubOne" title="DevHubOne" loading="lazy">
+            <img class="m" style="--i:4" src="brands/qoax/upgrade-vision-ai.png" alt="Upgrade Vision AI" title="Upgrade Vision AI" loading="lazy">
+          </div></div>
+      </div>
+    </div></li>
+
+    <li class="ch b" style="--brand:#e2386f;--brand-fill:radial-gradient(circle at 50% 50%,#e2386f 0 38%,#0B0F19 42%)"><time data-i18n="t6">October 2026</time><i class="mk"></i><div class="text">
+      <div class="brand"><span class="lockup"><img src="brands/upt-mark.svg" alt="">Upcoming Technologies</span><span class="lockup uv"><i class="rec"></i>UpVideo</span></div>
+      <p class="lead" data-i18n="c6">I became co-owner of Upcoming Technologies. Our product, UpVideo, makes AI videos for you.</p>
+      <p class="tag" data-i18n="c6t">Pre-release since 7&nbsp;December</p>
+    </div></li>
+
+    <li class="ch b" style="--brand:#7464f4;--brand-fill:conic-gradient(#e8d830 0 25%,#7b9dfc 0 50%,#7464f4 0 75%,#D6B765 0)"><time data-i18n="t7">November 2026</time><i class="mk"></i><div class="text">
+      <p class="lead" data-i18n="c7">I took on all of the software across Dimitar Kalaydzhiev's companies.</p>
+      <div class="brand row" style="margin:24px 0 0">
+        <img class="bb" style="--i:0" src="brands/buildingbox-row.png" alt="Building Box">
+        <img style="--i:1" src="brands/credia.svg" alt="Credia">
+        <img style="--i:2" src="brands/pelf.png" alt="Pelf">
+        <img style="--i:3" src="brands/integrum.svg" alt="Integrum">
+      </div>
+    </div></li>
+
+    <li class="ch now"><time data-i18n="t8">Now</time><i class="mk"></i><div class="text">
+      <p class="lead" data-i18n="c8">Fifteen hours a week still go to research, whatever else happens.</p>
+      <figure class="week">
+        <svg viewBox="-4 -4 128 128" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50"/><g class="ticks"></g><circle class="arc" cx="60" cy="60" r="50" pathLength="168" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle"><tspan class="num">15</tspan><tspan class="u" dx="1" data-i18n="hr">h</tspan></text></svg>
+        <figcaption data-i18n="ring">of the 168 hours in every week</figcaption>
+      </figure>
+      <div class="next">
+        <div class="brand"><img class="dragon" src="brands/dragon.svg" alt="dragon.business"></div>
+        <p data-i18n="c8n">Next: hosting at one of the lowest prices you'll find. Coming in 2027.</p>
+      </div>
+    </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="weekend" id="weekend">
+  <div class="inner">
+    <header>
+      <h2 class="big rv" data-i18n="wkH">One weekend.</h2>
+      <p class="rv" data-i18n="wkS">Dimitar Kalaydzhiev, in his words.</p>
+    </header>
+    <div class="beats" id="beats">
+      <div class="wk-line" id="wkline" aria-hidden="true"><b></b><i class="nd"></i><i class="nd"></i><i class="nd last"></i></div>
+
+      <div class="beat fri" style="--i:0">
+        <!-- Friday: the money went in, and the project inside is a knot that stops -->
+        <svg class="wk-art" viewBox="0 0 160 84" aria-hidden="true">
+          <g transform="translate(13 74.5)"><g class="coin" style="--at:0s"><circle r="8.5"/><path d="M4.1-3A4.2 4.2 0 1 0 4.1 3M-3.4-.9H2.4M-3.4 1.3H2.1"/></g></g>
+          <g transform="translate(31 74.5)"><g class="coin" style="--at:.13s"><circle r="8.5"/><path d="M4.1-3A4.2 4.2 0 1 0 4.1 3M-3.4-.9H2.4M-3.4 1.3H2.1"/></g></g>
+          <g transform="translate(22 58.6)"><g class="coin" style="--at:.26s"><circle r="8.5"/><path d="M4.1-3A4.2 4.2 0 1 0 4.1 3M-3.4-.9H2.4M-3.4 1.3H2.1"/></g></g>
+          <rect class="d paper" pathLength="1" x="50" y="29" width="102" height="54" rx="7" style="--at:.15s;--len:.7s"/>
+          <path class="d" pathLength="1" d="M50 40H152" style="--at:.45s;--len:.4s"/>
+          <g class="dots"><circle class="pop" cx="57" cy="34.5" r="1.4" style="--at:.55s"/><circle class="pop" cx="62.5" cy="34.5" r="1.4" style="--at:.6s"/><circle class="pop" cx="68" cy="34.5" r="1.4" style="--at:.65s"/></g>
+          <path class="d knot" pathLength="1" d="M59 73H70C78 73 78 56 87 56C96 56 95 70 87 69C79 68 83 51 94 51C106 51 105 74 96 72C89 70 93 58 103 59C114 60 113 76 105 75C98 74 103 63 112 64C121 65 122 52 113 50C103 48 90 66 80 63C72 61 77 52 84 54" style="--at:.6s;--len:1.05s"/>
+          <circle class="stuck" cx="84" cy="54" r="2.2"/>
+          <path class="d crack" pathLength="1" d="M137 29.5L132.5 37l5.5 5-5 8.5 3.5 5.5" style="--at:1.35s;--len:.3s"/>
+        </svg>
+        <span class="node" aria-hidden="true"></span>
+        <time data-i18n="b1t">Friday</time><p data-i18n="b1">“I'd put over €100,000 and a year of work into a project that still didn't work. I gave it to Martin for a code review.”</p>
+      </div>
+
+      <div class="beat mon" style="--i:1">
+        <!-- Monday: a long list, read line by line, every line marked -->
+        <svg class="wk-art" viewBox="0 0 160 84" aria-hidden="true">
+          <rect class="d faint paper" pathLength="1" x="34" y="4" width="78" height="70" rx="6" style="--len:.6s"/>
+          <rect class="d paper" pathLength="1" x="24" y="12" width="80" height="71" rx="6" style="--at:.1s;--len:.6s"/>
+          <path class="d row" pathLength="1" d="M43 24h44" style="--at:.3s;--len:.3s"/>
+          <path class="d row" pathLength="1" d="M43 35h32" style="--at:.36s;--len:.3s"/>
+          <path class="d row" pathLength="1" d="M43 46h48" style="--at:.42s;--len:.3s"/>
+          <path class="d row" pathLength="1" d="M43 57h26" style="--at:.48s;--len:.3s"/>
+          <path class="d row" pathLength="1" d="M43 68h38" style="--at:.54s;--len:.3s"/>
+          <path class="pop x" d="M31.6 21.6l4.8 4.8m0-4.8l-4.8 4.8" style="--at:.6s"/>
+          <path class="pop x" d="M31.6 32.6l4.8 4.8m0-4.8l-4.8 4.8" style="--at:.97s"/>
+          <path class="pop x" d="M31.6 43.6l4.8 4.8m0-4.8l-4.8 4.8" style="--at:1.34s"/>
+          <path class="pop x" d="M31.6 54.6l4.8 4.8m0-4.8l-4.8 4.8" style="--at:1.71s"/>
+          <path class="pop x" d="M31.6 65.6l4.8 4.8m0-4.8l-4.8 4.8" style="--at:2.08s"/>
+          <g class="loupe"><circle class="paper blue" cx="113" cy="68" r="9"/><path class="glint" d="M108.2 65.4a5.6 5.6 0 0 1 3.4-3.2"/><path class="blue" d="M119.4 74.4l6 6"/></g>
+        </svg>
+        <span class="node" aria-hidden="true"></span>
+        <time data-i18n="b2t">Monday</time><p data-i18n="b2">“He handed me a long list of errors that would have cost me a fortune. I was falling apart, because I knew it was true.”</p>
+      </div>
+
+      <div class="beat then" style="--i:2">
+        <!-- Then: the same project, rebuilt clean, every test ticked, and it works -->
+        <svg class="wk-art" viewBox="0 0 160 84" aria-hidden="true">
+          <rect class="d blue paper" pathLength="1" x="8" y="29" width="102" height="54" rx="7" style="--len:.7s"/>
+          <path class="d blue" pathLength="1" d="M8 40H110" style="--at:.3s;--len:.4s"/>
+          <g class="dots ok"><circle class="pop" cx="15" cy="34.5" r="1.4" style="--at:.4s"/><circle class="pop" cx="20.5" cy="34.5" r="1.4" style="--at:.45s"/><circle class="pop" cx="26" cy="34.5" r="1.4" style="--at:.5s"/></g>
+          <path class="d blue" pathLength="1" d="M17 52.2l2.6 2.6 5.2-5.4" style="--at:.55s;--len:.25s"/>
+          <path class="d bar" pathLength="1" d="M33 52.4h52" style="--at:.6s;--len:.4s"/>
+          <path class="d blue" pathLength="1" d="M17 62.2l2.6 2.6 5.2-5.4" style="--at:.72s;--len:.25s"/>
+          <path class="d bar" pathLength="1" d="M33 62.4h40" style="--at:.77s;--len:.4s"/>
+          <path class="d blue" pathLength="1" d="M17 72.2l2.6 2.6 5.2-5.4" style="--at:.89s;--len:.25s"/>
+          <path class="d bar" pathLength="1" d="M33 72.4h46" style="--at:.94s;--len:.4s"/>
+          <g transform="translate(122 37)">
+            <circle class="ring" r="14"/>
+            <circle class="pop badge" r="14" style="--at:1.15s"/>
+            <path class="d chk" pathLength="1" d="M-6 .4l4.2 4.2L6.4-4" style="--at:1.35s;--len:.4s"/>
+          </g>
+        </svg>
+        <span class="node" aria-hidden="true"></span>
+        <time data-i18n="b3t">Then</time><p data-i18n="b3">“He smiled and showed me a full remake. I thought no one could do that in a weekend. My colleagues tested it. It worked perfectly, and it was exactly what I wanted.”</p>
+      </div>
+    </div>
+    <cite class="rv" data-i18n="cite">Dimitar Kalaydzhiev<span>Building Box, Credia, Pelf, Integrum</span></cite>
+    <p class="also rv" data-i18n="also"><b>€12,000 became €2,000.</b> He was also paying €12,000 a year for email. I built an email and drive system into his CRM, made for the way he works. It now costs €2,000 a year.</p>
+    <div class="save rv" id="save">
+      <svg viewBox="0 0 600 40" aria-hidden="true"></svg>
+      <p class="key"><span data-i18n="s1">€2,000 now</span><span data-i18n="s2">€<span class="num">10,000</span> back, every year</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="rose" id="rose">
+  <div class="inner">
+    <div>
+      <h2 class="big rv" data-i18n="roseH">My advantage.</h2>
+      <p class="rv" data-i18n="roseP">A multi-level AI that keeps track of all my work and helps me with it. I built it myself and optimised it for every kind of work around me, so I can focus on what I do best: engineering, long-term planning and science.</p>
+      <p class="note rv" data-i18n="roseN">Also from my research: an AI avatar that renders instantly, at practically no cost, on a par with the best models today. Talks are under way.</p>
+    </div>
+    <!-- the levels: all my work comes in at the bottom, each level takes what it can, and only what I do best reaches the top -->
+    <figure class="levels" id="levels" aria-hidden="true">
+      <svg viewBox="0 0 560 560"><defs><filter id="lvShade" x="-15%" y="-15%" width="130%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="11" flood-color="#2440d6" flood-opacity=".1"/></filter></defs></svg>
+      <span class="lab focus" data-i18n="lvE">Engineering</span>
+      <span class="lab focus" data-i18n="lvP">Long-term planning</span>
+      <span class="lab focus" data-i18n="lvS">Science</span>
+      <span class="lab all" data-i18n="lvW">All my work</span>
+    </figure>
+  </div>
+</section>
+
+<section class="money" id="money">
+  <div class="inner">
+    <div>
+      <h2 class="big rv" data-i18n="moneyH">Yes, I'm expensive.</h2>
+      <p class="intro rv" data-i18n="intro">A large part of what you pay goes into two things.</p>
+      <ul class="goes" id="goes">
+        <li class="rv"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="d" pathLength="1" d="M19 7h10M21 7v12L11 36.5A3 3 0 0 0 13.6 41h20.8a3 3 0 0 0 2.6-4.5L27 19V7"/><path class="d" style="--k:2" pathLength="1" d="M15.5 31h17"/><circle class="bub" style="--k:0" cx="21" cy="36" r="1.6"/><circle class="bub" style="--k:1" cx="27" cy="37" r="1.2"/><circle class="bub" style="--k:2" cx="24" cy="34" r="1"/></svg><span data-i18n="go1"><b>Fifteen hours of research a week.</b> So you also fund the next thing I build.</span></li>
+        <li class="rv"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="d" pathLength="1" d="M4 19l20-9 20 9-20 9z"/><path class="d" style="--k:1" pathLength="1" d="M12 23v9c3.5 2.7 7.5 4 12 4s8.5-1.3 12-4v-9"/><g class="tassel"><path class="d" style="--k:2" pathLength="1" d="M44 19v10"/><circle class="fillc" cx="44" cy="31" r="1.8"/></g></svg><span data-i18n="go2"><b>QOAX's work in education.</b> And people learning to build their own.</span></li>
+      </ul>
+    </div>
+    <div class="gainbox" id="gainbox">
+      <p class="gain rv" data-i18n="gain">And in the end, you make more than you pay.</p>
+      <svg class="chart" viewBox="0 0 520 290" aria-hidden="true">
+        <path class="area"/>
+        <path class="ax" d="M20 272H500"/>
+        <path class="cost" pathLength="1" d="M20 270C60 270 80 182 125 178S440 170 500 164"/>
+        <path class="back" pathLength="1" d="M20 270C150 268 230 246 290 196S430 70 500 34"/>
+        <circle class="be-ring" r="6"/><circle class="be" r="6"/>
+        <text class="t-pay" x="500" y="196" text-anchor="end" data-i18n="cPay">What you pay</text>
+        <text class="t-back" x="482" y="22" text-anchor="end" data-i18n="cBack">What it brings back</text>
+        <text class="t-yours" text-anchor="middle" data-i18n="cYours">Yours</text>
+      </svg>
+      <p class="gain-note rv" data-i18n="gainN">Everything I build is designed to save you as much as possible, and to bring in as much as possible. Like the €12,000 email bill that became €2,000.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="inner">
+    <h2 class="big rv" data-i18n="whyH">Why working with me feels different.</h2>
+    <ul>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="d" pathLength="1" d="M9 21c2.6-6.4 8.4-10 15-10s12.4 3.6 15 10"/><path class="d" style="--k:1" pathLength="1" d="M13 34v-6c0-6.1 4.9-11 11-11s11 4.9 11 11v3"/><path class="d" style="--k:2" pathLength="1" d="M18 39v-11c0-3.3 2.7-6 6-6s6 2.7 6 6v8"/><path class="d" style="--k:3" pathLength="1" d="M24 28v13"/></svg><h3 data-i18n="w1t">Made exactly for you.</h3><p data-i18n="w1">Nothing is a template. Everything is made for your case, and only yours.</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect class="bar" style="--k:0" x="11" y="30" width="6" height="10" rx="1.5"/><rect class="bar" style="--k:1" x="21" y="21" width="6" height="19" rx="1.5"/><rect class="bar" style="--k:2" x="31" y="10" width="6" height="30" rx="1.5"/><path class="d" pathLength="1" d="M7 40h34"/></svg><h3 data-i18n="w2t">I understand business.</h3><p data-i18n="w2">I've founded and run a company myself. I understand what you actually need, whatever your size.</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="d" pathLength="1" cx="24" cy="24" r="13"/><path class="d" style="--k:2" pathLength="1" d="M24 5v9M24 34v9M5 24h9M34 24h9"/><circle class="pulse" cx="24" cy="24" r="3" style="stroke-width:1.5"/><circle class="fillc" cx="24" cy="24" r="3"/></svg><h3 data-i18n="w3t">Optimised to the last detail.</h3><p data-i18n="w3">Every single element is tracked on its own, and its value is measured.</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="d" pathLength="1" cx="24" cy="24" rx="19" ry="7"/><ellipse class="d" style="--k:1" pathLength="1" cx="24" cy="24" rx="19" ry="7" transform="rotate(60 24 24)"/><ellipse class="d" style="--k:2" pathLength="1" cx="24" cy="24" rx="19" ry="7" transform="rotate(120 24 24)"/><circle class="fillc" cx="24" cy="24" r="2.6"/><circle class="el" r="2.3"><animateMotion dur="2.6s" repeatCount="indefinite" path="M5 24a19 7 0 1 0 38 0a19 7 0 1 0 -38 0"/></circle></svg><h3 data-i18n="w4t">Never outdated.</h3><p data-i18n="w4">I'm a researcher, and I use what I create for you. You never get yesterday's technology.</p></li>
+      <li class="motto"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="d" pathLength="1" d="M22 6c1.6 9.6 4.4 12.4 14 14c-9.6 1.6-12.4 4.4-14 14c-1.6-9.6-4.4-12.4-14-14c9.6-1.6 12.4-4.4 14-14z"/><path class="d tw" style="--k:3" pathLength="1" d="M37 30c.6 3.4 1.6 4.4 5 5c-3.4.6-4.4 1.6-5 5c-.6-3.4-1.6-4.4-5-5c3.4-.6 4.4-1.6 5-5z"/></svg><h3 lang="en">Imagine Exceptional.</h3><p data-i18n="w5">Knowing the technology this deeply is what lets me imagine what would be exceptional for you. Then I build it.</p></li>
+      <li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path class="d" pathLength="1" d="M29 6l12 12-13 13-9 3 3-9z"/><path class="d" style="--k:1" pathLength="1" d="M22 25l7-7"/><path class="d sigline" style="--k:3" pathLength="1" d="M4 42c3-4 5.5-5 6.5-2.5s2.5 3 5-.5 4.5-4 6-1.5 3.5 2.5 7-1"/></svg><h3 data-i18n="w6t">Results worth my name.</h3><p data-i18n="w6">I work boldly, and what I hand over has to be worth my name.</p></li>
+    </ul>
+    <p class="not rv" data-i18n="not">Not included: WordPress, AI slop, guesswork.</p>
+  </div>
+</section>
+
+<section class="close" id="request">
+  <p class="last rv" data-i18n="last">My time is limited. The time I give your business is worth it.</p>
+  <span class="sig" data-signature></span>
+  <p class="motto rv" lang="en">Imagine Exceptional.</p>
+  <a class="cta rv" href="#request" data-i18n="cta">Request an introduction</a>
+  <p class="fine rv" data-i18n="fine">I read every request myself.</p>
+</section>
+
+<footer class="foot"><div><span class="sig" data-signature></span><span data-i18n="copy">© 2026 Martin Uzunov</span></div><span data-i18n="signed">Written and signed in Sofia</span></footer>
+
+<script>
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Bulgarian ---------- */
+  const BG={
+    name:'Мартин<span class="sur"> Узунов</span>', nav1:'История', nav2:'Един уикенд', nav3:'Защо аз', cta:'Поискайте среща', h1:'Мартин Узунов', ph:'Портрет',
+    letter:'Не съм програмистът, когото наемате на час. Аз съм изследовател, който сам създава инструментите си, и основател, който е седял на вашето място. Работя с много малко хора наведнъж и те получават най-доброто от мен.',
+    storyH:'Историята.', storyS:'С моите думи.', more:'Прочети още', less:'По-кратко',
+    t0:'Още от малък', c0:'Исках да създам нещо велико. Наука, математика, изследвания. Това не се е променило.',
+    t1:'Декември 2022', c1:'Първият ми истински изследователски проект, в Лабораторията по виртуална и разширена реалност на София Тех Парк.',
+    c1m:'Лабораторията имаше средства точно колкото един студент да създаде нещо истинско. Стигнахме до работещ прототип и разбрахме, че пълният продукт ще отнеме години.',
+    c1b:'Между другото, това лято се обадих в лабораторията и им подарих този пълен продукт, вече завършен. Благодарност, че поставиха началото на кариерата ми.',
+    t2:'Май 2023', c2:'Auxcode. Клиенти от цял свят, а аз правех всичко.',
+    c2m:'Софтуерна компания с под петдесет души. Поверяваха ми клиенти от цял свят и водех всеки от начало до край: какво точно му трябва, разработката, пускането и поддръжката след това.',
+    c2m2:'Екипът там ме научи на много. От всеки отделен процес взех нещо и след време вече ръководех няколко души.',
+    c2m3:'После компанията мина през преструктуриране. Разбрахме се, че мястото ми вече не е там, и напуснах през май 2024.',
+    t11:'Юли 2023', c11:'Започнах да преподавам. И до днес това е моята страст.',
+    c11c:'Бях заместващ преподавател в Telerik Academy и преподавател в академия, свързана с нея.',
+    t10:'Май 2024', c10:'Събрах малък екип от трима и започнахме да правим фрийланс проекти.',
+    t3:'Есен 2024', c3:'Голям клиент поиска да работи с нас и така основах QuackStack.',
+    c3c:'От екип от трима до почти двадесет души. Над 100 000 евро през първата година.',
+    c3m:'Научи ме на управление, преговори, договори и на ежедневната тежест да водиш бизнес.',
+    t4:'После', c4:'И най-трудният урок. Разпилян в твърде много посоки, започнах да губя контрол над проекти и хората бяха разочаровани. Затова съзнателно намалих мащаба. Сега поемам само това, което мога да водя лично.',
+    t5:'Юли 2026', c5:'Съоснових QOAX Community, неправителствена организация за образование.',
+    qxE:'Събития', qxS:'Училища', qxP:'Партньори', qxMore:'и още…', qsC:'Клиенти',
+    t9:'Октомври 2026', c9:'Учих в СПГЕ „Джон Атанасов“. Сега основах ежегодния хакатон на училището: Atanasoff48.',
+    c9c:'Първото издание, 2–4 октомври: 62 участници в 16 отбора и 48 часа да създадат проект и да го представят.',
+    c9t:'Всяка година. Следващото: есен 2027', spS:'Спонсори', spP:'Партньори',
+    c5m:'Организираме събития и хакатони. Моята част е един въпрос: как да достигнем до повече хора и да им помогнем?',
+    t6:'Октомври 2026', c6:'Станах съсобственик на Upcoming Technologies. Нашият продукт UpVideo прави AI видеа вместо вас.',
+    c6t:'Предварителна версия от 7 декември',
+    t7:'Ноември 2026', c7:'Поех целия софтуер на компаниите на Димитър Калайджиев.',
+    t8:'Сега', c8:'Петнадесет часа седмично продължават да отиват за изследвания, каквото и да се случва.',
+    hr:'ч', ring:'от 168-те часа във всяка седмица',
+    c8n:'Следва хостинг на една от най-ниските цени, които ще намерите. Идва през 2027.',
+    wkH:'Един уикенд.', wkS:'Димитър Калайджиев, с неговите думи.',
+    b1t:'Петък', b1:'„Бях вложил над 100 000 евро и година работа в проект, който все още не работеше. Дадох го на Мартин за преглед на кода.“',
+    b2t:'Понеделник', b2:'„Подаде ми дълъг списък с грешки, които щяха да ми струват цяло състояние. Бях съсипан, защото знаех, че е вярно.“',
+    b3t:'После', b3:'„Усмихна се и ми показа изцяло нова версия. Мислех, че никой не може да направи това за един уикенд. Колегите ми я тестваха. Работеше перфектно и беше точно каквото исках.“',
+    cite:'Димитър Калайджиев<span>Building Box, Credia, Pelf, Integrum</span>',
+    also:'<b>12 000 евро станаха 2 000.</b> Той плащаше и 12 000 евро годишно за имейл. Вградих система за имейл и файлове в неговата CRM, направена за начина, по който работи. Сега струва 2 000 евро годишно.',
+    s1:'2 000 евро сега', s2:'<span class="num">10 000</span> евро обратно, всяка година',
+    roseH:'Моето предимство.',
+    roseP:'Многослоен AI, който следи цялата ми работа и ми помага с нея. Създадох го сам и го оптимизирах за всякаква работа около мен, за да мога да се съсредоточа върху това, което правя най-добре: инженерство, дългосрочно планиране и наука.',
+    roseN:'Също от изследванията ми: AI аватар, който се генерира мигновено, на практика без разходи, на нивото на най-добрите модели днес. В момента се водят разговори.',
+    lvE:'Инженерство', lvP:'Дългосрочно планиране', lvS:'Наука', lvW:'Цялата ми работа',
+    moneyH:'Да, скъп съм.',
+    intro:'Голяма част от това, което плащате, отива за две неща.',
+    go1:'<b>Петнадесет часа изследвания седмично.</b> Така финансирате и следващото нещо, което ще създам.',
+    go2:'<b>Образователната работа на QOAX.</b> И хора, които се учат да създават свое.',
+    gain:'А накрая печелите повече, отколкото плащате.',
+    cPay:'Колко плащате', cBack:'Колко ви носи', cYours:'За вас',
+    gainN:'Всичко, което създавам, е направено да ви спести колкото се може повече и да ви донесе колкото се може повече. Като сметката от 12 000 евро за имейл, която стана 2 000.',
+    whyH:'Защо работата с мен е различна.',
+    w1t:'Направено точно за вас.', w1:'Нищо не е шаблон. Всичко е направено за вашия случай и само за него.',
+    w2t:'Разбирам бизнеса.', w2:'Основал съм и съм ръководил собствена компания. Разбирам от какво наистина имате нужда, независимо от мащаба ви.',
+    w3t:'Оптимизирано до последния детайл.', w3:'Всеки отделен елемент се проследява самостоятелно и стойността му се измерва.',
+    w4t:'Винаги най-новото.', w4:'Аз съм изследовател и за вас използвам това, което създавам. Никога не получавате вчерашни технологии.',
+    w5:'Познавам технологиите толкова добре, че мога да си представя кое би било изключително за вас. После го създавам.',
+    w6t:'Резултати, достойни за името ми.', w6:'Работя смело и това, което предавам, трябва да е достойно за името ми.',
+    not:'Не включва: WordPress, бездушен AI, догадки.',
+    last:'Времето ми е ограничено. Времето, което отделям за вашия бизнес, си струва.',
+    fine:'Чета всяко запитване лично.', copy:'© 2026 Мартин Узунов', signed:'Написано и подписано в София'
+  };
+  const TITLE={en:document.title,bg:'Мартин Узунов · Martin Uzunov'};
+  /* search engines: each language version names itself as the canonical page and carries its own description */
+  const descTag=document.querySelector('meta[name="description"]');
+  const DESC={en:descTag?descTag.content:'',bg:BG.letter};
+  function seo(l){
+    let c=document.querySelector('link[rel="canonical"]');
+    if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}
+    c.href='https://martinuzunov.com/'+(l==='bg'?'?lang=bg':'');
+    if(descTag) descTag.content=DESC[l];
+  }
+  const nodes=[...document.querySelectorAll('[data-i18n]')], EN={};
+  nodes.forEach(n=>{EN[n.dataset.i18n]=n.innerHTML});
+  const langBtns=[...document.querySelectorAll('.lang button')];
+
+  /* ---------- small drawings ---------- */
+  document.querySelectorAll('svg.team').forEach(s=>{let h='';const thin=s.classList.contains('thin');
+    for(let i=0;i<19;i++)h+=`<circle cx="${8+i*17}" cy="8" r="6" style="--i:${i}"${thin&&i<4?' class="keep"':''}/>`;s.innerHTML=h});
+  (function(){let t='';for(let i=0;i<7;i++){const a=i/7*2*Math.PI-Math.PI/2;
+    t+=`<line x1="${(60+57*Math.cos(a)).toFixed(2)}" y1="${(60+57*Math.sin(a)).toFixed(2)}" x2="${(60+62*Math.cos(a)).toFixed(2)}" y2="${(60+62*Math.sin(a)).toFixed(2)}"/>`}
+    document.querySelector('.week .ticks').innerHTML=t})();
+  (function(){let r='';for(let i=0;i<12;i++)r+=`<rect x="${i*50+1}" y="1" width="46" height="38" rx="8" style="--i:${i}"${i>=2?' class="gone"':''}/>`;
+    document.querySelector('#save svg').innerHTML=r})();
+
+  /* ---------- numbers that count, in step with their drawings ---------- */
+  const fmtN=v=>{const s=Math.round(v).toLocaleString('en-US');return document.documentElement.lang==='bg'?s.replace(/,/g,' '):s};
+  function countTo(el,to,dur,delay){
+    if(!el) return; cancelAnimationFrame(el._raf); clearTimeout(el._tm);
+    const from=el._v==null?to:el._v;
+    if(reduce||from===to){el._v=to;el.textContent=fmtN(to);return}
+    el._tm=setTimeout(()=>{const t0=performance.now();
+      const f=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el._v=from+(to-from)*e;el.textContent=fmtN(el._v);if(k<1)el._raf=requestAnimationFrame(f)};
+      el._raf=requestAnimationFrame(f)},delay);
+  }
+  /* the 15 research hours fill in with their ring */
+  const ringNum=document.querySelector('.week .num'); let ringOn=null;
+  ringNum._v=reduce?15:0;
+  function ring(on){if(on===ringOn)return;ringOn=on;countTo(ringNum,on?15:0,1500,300)}
+  /* the €10,000 back counts up one bar at a time */
+  let saveDone=false;
+  const saveNum=()=>document.querySelector('#save .num');
+  function syncSave(){const n=saveNum();if(n){n._v=(saveDone||reduce)?10000:0;n.textContent=fmtN(n._v)}}
+
+  /* ---------- the language switch: one thumb slides to the chosen side ---------- */
+  const langBox=document.querySelector('.lang');
+  function thumb(){const b=langBox.querySelector('[aria-pressed="true"]');if(!b||!b.offsetWidth)return;
+    langBox.style.setProperty('--tx',b.offsetLeft+'px');langBox.style.setProperty('--tw',b.offsetWidth+'px');
+    if(!langBox.classList.contains('ready')){void langBox.offsetWidth;requestAnimationFrame(()=>langBox.classList.add('ready'))}}
+
+  /* ---------- opening letter: words light up as you read ---------- */
+  const p=document.getElementById('words'); let spans=[];
+  function splitLetter(){p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');spans=[...p.children];if(reduce)spans.forEach(x=>x.classList.add('on'))}
+  function letter(){
+    const r=p.getBoundingClientRect(), prog=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+    const k=Math.round(prog*spans.length); spans.forEach((x,i)=>x.classList.toggle('on',reduce||i<k));
+  }
+
+  /* ---------- the story: one ink line, drawn as you scroll, never lifting the pen ---------- */
+  const wrap=document.getElementById('chapters'), svg=document.getElementById('ink'), path=document.getElementById('inkpath');
+  const tip=document.getElementById('tip'), glow=document.getElementById('tipglow');
+  const chs=[...wrap.querySelectorAll('.ch')];
+  let samples=[], total=0, marks=[];
+  function build(){
+    const wr=wrap.getBoundingClientRect();
+    svg.setAttribute('viewBox',`0 0 ${wr.width} ${wr.height}`);
+    marks=chs.map(c=>{const m=c.querySelector('.mk').getBoundingClientRect();return{x:m.left+m.width/2-wr.left,y:m.top+m.height/2-wr.top}});
+    // one swing between two dots, the same for every gap however long: the pen meets and leaves
+    // every dot at the same angle and swings out the same width, so no dot bends the line its own way
+    const hx=innerWidth<720?12:34, hy=hx*2.6, lead=innerWidth<720?34:70;
+    const swing=(a,b,s)=>{const k=Math.min(1,(b.y-a.y)*.45/hy);return[a,{x:a.x+s*hx*k,y:a.y+hy*k},{x:b.x+s*hx*k,y:b.y-hy*k},b]};
+    // the pen is already moving as it comes in: the second half of one more swing
+    const [a,b,c,e]=swing({x:marks[0].x,y:marks[0].y-2*lead},marks[0],-1);
+    let d=`M${(a.x+3*b.x+3*c.x+e.x)/8} ${(a.y+3*b.y+3*c.y+e.y)/8} C${(b.x+2*c.x+e.x)/4} ${(b.y+2*c.y+e.y)/4} ${(c.x+e.x)/2} ${(c.y+e.y)/2} ${e.x} ${e.y}`;
+    for(let i=0;i<marks.length-1;i++){const [,p,q,r]=swing(marks[i],marks[i+1],i%2?-1:1);
+      d+=` C${p.x} ${p.y} ${q.x} ${q.y} ${r.x} ${r.y}`}
+    path.setAttribute('d',d);
+    total=path.getTotalLength(); path.style.strokeDasharray=total;
+    samples=[]; for(let l=0;l<=total;l+=5) samples.push([l,path.getPointAtLength(l).y]);
+    samples.push([total,path.getPointAtLength(total).y]);
+    story();
+    buildWeekend();
+  }
+  function story(){
+    if(!total) return;
+    const target=reduce?Infinity:innerHeight*.62-wrap.getBoundingClientRect().top;
+    let L=0; for(const [l,y] of samples){if(y<=target)L=l;else break}
+    path.style.strokeDashoffset=total-L;
+    const pt=path.getPointAtLength(L), live=L>0&&L<total;
+    tip.setAttribute('cx',pt.x); tip.setAttribute('cy',pt.y); glow.setAttribute('cx',pt.x); glow.setAttribute('cy',pt.y);
+    tip.setAttribute('opacity',live?1:0); glow.setAttribute('opacity',live?.14:0);
+    chs.forEach((c,i)=>c.classList.toggle('on',marks[i].y<=target+1));
+    ring(chs[chs.length-1].classList.contains('on'));
+  }
+  // the line follows the page while a chapter unfolds
+  function follow(ms){const t0=performance.now();(function f(){build();if(performance.now()-t0<ms)requestAnimationFrame(f)})()}
+  document.querySelectorAll('.more').forEach(d=>d.addEventListener('toggle',()=>follow(reduce?50:700)));
+  wrap.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',build)});
+
+  /* ---------- seen once: the weekend, the savings, the levels ---------- */
+  function once(el,cls,th){if(reduce){el.classList.add(cls);return}
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){el.classList.add(cls);o.disconnect()}}),{threshold:th}).observe(el)}
+
+  /* ---------- one weekend: a line runs Friday → Monday → Then, each drawing starts as the line reaches it ----------
+     Side by side the line draws itself once, left to right. Stacked on a phone it runs down the cards' margin and follows the scroll. */
+  const beatsEl=document.getElementById('beats'), wkLine=document.getElementById('wkline'), wkStroke=wkLine.firstElementChild;
+  const beatEls=[...beatsEl.querySelectorAll('.beat')], nds=[...wkLine.querySelectorAll('.nd')];
+  const WK_DUR=1.5, WK_START=.3;
+  let wkCol=false, wkTop=0, wkLen=1, wkF=[0,0,0];
+  function buildWeekend(){
+    // offsets ignore transforms, so a card still rising in doesn't bend the line
+    const pts=beatEls.map(c=>{const n=c.querySelector('.node');return{x:c.offsetLeft+n.offsetLeft+n.offsetWidth/2,y:c.offsetTop+n.offsetTop+n.offsetHeight/2}});
+    wkCol=Math.abs(pts[2].y-pts[0].y)>4;
+    beatsEl.classList.toggle('col',wkCol);
+    const s=wkLine.style;
+    if(!wkCol){
+      const c=beatEls[2], end=c.offsetLeft+c.offsetWidth-parseFloat(getComputedStyle(c).paddingRight);
+      wkLen=Math.max(1,end-pts[0].x); wkTop=pts[0].y;
+      s.left=pts[0].x+'px'; s.top=(pts[0].y-.75)+'px'; s.width=wkLen+'px'; s.height='1.5px';
+      wkF=pts.map(p=>(p.x-pts[0].x)/wkLen);
+      nds.forEach((n,i)=>{n.style.left=(pts[i].x-pts[0].x)+'px';n.style.top='.75px';n.classList.remove('hit')});
+      wkStroke.style.transform='';
+      if(beatEls.some(c=>c.classList.contains('seen'))) beatsEl.classList.add('go');
+    }else{
+      wkLen=Math.max(1,pts[2].y-pts[0].y); wkTop=pts[0].y;
+      s.left=(pts[0].x-.75)+'px'; s.top=pts[0].y+'px'; s.width='1.5px'; s.height=wkLen+'px';
+      wkF=pts.map(p=>(p.y-pts[0].y)/wkLen);
+      nds.forEach((n,i)=>{n.style.left='.75px';n.style.top=(pts[i].y-pts[0].y)+'px'});
+    }
+    wkLine.style.setProperty('--dur',WK_DUR+'s');
+    nds.forEach((n,i)=>n.style.setProperty('--f',wkF[i].toFixed(3)));
+    // each drawing starts when the line arrives at its card
+    beatEls.forEach((c,i)=>c.style.setProperty('--t',(wkCol?.15:WK_START+wkF[i]*WK_DUR+.05).toFixed(2)+'s'));
+    weekendScroll();
+  }
+  function weekendScroll(){
+    if(!wkCol) return;
+    const top=beatsEl.getBoundingClientRect().top+wkTop;
+    const p=reduce?1:Math.min(1,Math.max(0,(innerHeight*.62-top)/wkLen));
+    wkStroke.style.transform=`scaleY(${p})`;
+    nds.forEach((n,i)=>n.classList.toggle('hit',p>0&&p>=wkF[i]-.001));
+  }
+  if(reduce){beatEls.forEach(c=>c.classList.add('seen'));beatsEl.classList.add('go')}
+  else{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');if(!wkCol)beatsEl.classList.add('go');io.unobserve(e.target)}}),{threshold:.3});
+    beatEls.forEach(c=>io.observe(c));
+  }
+
+  /* ---------- the savings: bars turn white from the right, and the money back counts with them ---------- */
+  (function(){
+    const el=document.getElementById('save');
+    const go=()=>{el.classList.add('seen');if(saveDone)return;saveDone=true;
+      if(reduce){syncSave();return}
+      // in step with the bars: each one starts .3s + 80ms apart and takes .5s to turn
+      for(let k=0;k<10;k++)setTimeout(()=>{const n=saveNum();if(n){n._v=(k+1)*1000;n.textContent=fmtN(n._v)}},300+k*80+250)};
+    if(reduce){go();return}
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){go();o.disconnect()}}),{threshold:.6}).observe(el);
+  })();
+
+  /* ---------- everything else rises in once as you reach it, a beat apart ---------- */
+  (function(){
+    const els=[...document.querySelectorAll('.rv')];
+    els.forEach(el=>{let k=0,s=el.previousElementSibling;while(s){if(s.classList.contains('rv'))k++;s=s.previousElementSibling}if(k)el.style.setProperty('--rv',k)});
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.1});
+    els.forEach(e=>io.observe(e));
+  })();
+  /* ---------- my advantage: a stack of levels, seen from above at an angle ----------
+     All my work lands on the bottom level and wanders there. Each level finishes what it can (a dot turns blue and goes)
+     and lifts the rest up through the glass into the next level's tidy places. Only a little reaches the top,
+     where it joins engineering, long-term planning or science. Quiet: one small event at a time. */
+  (function(){
+    const fig=document.getElementById('levels'); if(!fig) return;
+    const NS='http://www.w3.org/2000/svg', svg=fig.querySelector('svg');
+    const W=560, H=560, CX=214, MID=262, T=7;
+    const S=[236,180,126,76];                       // each level's size on its own plane
+    const P=(u,v)=>[(u-v)*.866,(u+v)*.5];          // a point on a level -> the drawing
+    let gap=92, gapTo=92;
+    const yOf=k=>MID+(1.5-k)*gap;
+    const el=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const a in at)e.setAttribute(a,at[a]);if(par)par.appendChild(e);return e};
+    const f=n=>n.toFixed(1), pt=(u,v)=>P(u,v).map(f).join(' ');
+    // a rounded square on the level's plane: the projection keeps lines and curves, so the corners stay exact
+    function plate(s,r){const h=s/2,k=.5523*r;
+      return `M${pt(-h+r,-h)}L${pt(h-r,-h)}C${pt(h-r+k,-h)} ${pt(h,-h+r-k)} ${pt(h,-h+r)}L${pt(h,h-r)}C${pt(h,h-r+k)} ${pt(h-r+k,h)} ${pt(h-r,h)}`+
+             `L${pt(-h+r,h)}C${pt(-h+r-k,h)} ${pt(-h,h-r+k)} ${pt(-h,h-r)}L${pt(-h,-h+r)}C${pt(-h,-h+r-k)} ${pt(-h+r-k,-h)} ${pt(-h+r,-h)}Z`}
+    const grid=(a)=>{const o=[];for(const u of a)for(const v of a)o.push([u,v]);return o};
+    const SLOTS=[null,grid([-46,0,46]),grid([-24,24]),[[0,-24],[0,0],[0,24]]];
+    const LX=CX+128, KX=CX+100, LAB_DY=[-50,0,50];
+
+    const stack=el('g',{},svg), lv=[];
+    for(let k=0;k<4;k++){
+      const g=el('g',{class:'lv'+(k===3?' top':''),style:`--k:${k}`},stack);
+      const under=el('g',{},g), base=el('g',{},g);
+      const d=plate(S[k],k===3?14:18);
+      el('path',{class:'edge',d,transform:`translate(0 ${T})`},base);
+      el('path',{class:'face',d},base);
+      if(k===1||k===2) SLOTS[k].forEach(([u,v])=>{const [x,y]=P(u,v);el('ellipse',{class:'place',cx:f(x),cy:f(y),rx:7.5,ry:4.3},base)});
+      const nodes=[];
+      if(k===3){
+        SLOTS[3].forEach(([u,v],i)=>{const [x,y]=P(u,v),ly=LAB_DY[i];
+          el('path',{class:'lead',d:`M${f(x)} ${f(y)}L${KX-CX} ${ly}H${LX-CX-10}`},base)});
+        SLOTS[3].forEach(([u,v])=>{const [x,y]=P(u,v);el('ellipse',{class:'halo',cx:f(x),cy:f(y),rx:11,ry:6.4},base);
+          nodes.push({x,y,c:el('circle',{class:'node',cx:f(x),cy:f(y),r:5},base)})});
+      }
+      if(k===0){const [x,y]=P(92,-30);   // all my work: a lead from the bottom level's right side down to its label
+        el('path',{class:'lead',d:`M${f(x)} ${f(y)}V${f(y+58)}H${LX-CX-10}`},base);
+        el('circle',{class:'tick',cx:f(x),cy:f(y),r:2.8},base)}
+      const dots=el('g',{class:'dots'},g);
+      lv.push({g,under,base,dots,nodes,used:new Set()});
+    }
+    const labs=[...fig.querySelectorAll('.lab')];
+    const place=(e,x,y)=>{e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%'};
+    function layout(){
+      lv.forEach((l,k)=>l.base.setAttribute('transform',`translate(${CX} ${f(yOf(k))})`));
+      labs.slice(0,3).forEach((e,i)=>place(e,LX,yOf(3)+LAB_DY[i]));
+      place(labs[3],LX,yOf(0)+P(92,-30)[1]+58);
+    }
+    layout();
+
+    /* the dots */
+    const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+    const R0=S[0]/2-18;
+    const dots=[];
+    function spawn(fresh){
+      const d={k:0,u:rnd(-R0,R0),v:rnd(-R0,R0),vu:0,vv:0,mode:'wander',next:0,c:el('circle',{r:f(rnd(2.7,3.9)),class:fresh?'new':''},lv[0].dots)};
+      d.tu=d.u;d.tv=d.v; dots.push(d); return d}
+    function seat(k,slot){const [u,v]=SLOTS[k][slot], d={k,u,v,tu:u,tv:v,mode:'slot',slot,c:el('circle',{r:3.2,class:'up'},lv[k].dots)};
+      lv[k].used.add(slot); dots.push(d)}
+    for(let i=0;i<20;i++) spawn(false);
+    [0,4,6,8].forEach(s=>seat(1,s)); seat(2,1); seat(2,2);
+
+    function freeSlots(k){return SLOTS[k].map((_,i)=>i).filter(i=>!lv[k].used.has(i))}
+    function ring(par,x,y,cls){const r=el('circle',{class:'ring '+(cls||''),cx:f(x),cy:f(y),r:4},par);setTimeout(()=>r.remove(),1300)}
+    function finish(d){                      // this level handled it
+      d.mode='gone'; if(d.slot!=null&&d.k>0) lv[d.k].used.delete(d.slot);
+      d.c.classList.add('done'); const [x,y]=at(d); ring(lv[d.k].dots,x,y);
+      setTimeout(()=>{d.c.remove()},1300); dots.splice(dots.indexOf(d),1);
+    }
+    function lift(d){                        // too big for this level: it goes up one
+      const k=d.k+1, slot=k===3?Math.floor(Math.random()*3):pick(freeSlots(k));
+      if(d.slot!=null&&d.k>0) lv[d.k].used.delete(d.slot);
+      if(k<3) lv[k].used.add(slot);
+      d.slot=slot; d.tu=SLOTS[k][slot][0]; d.tv=SLOTS[k][slot][1]; d.mode='glide'; d.c.classList.remove('new'); d.c.classList.add('lift');
+    }
+    function at(d){const [x,y]=P(d.u,d.v);
+      if(d.mode==='rise'){const e=d.t<.5?2*d.t*d.t:1-Math.pow(-2*d.t+2,2)/2;return[CX+x,yOf(d.k)+y-e*gap]}
+      return[CX+x,yOf(d.k)+y]}
+
+    let acc=[0,0,0], spawns=[], clock=0;
+    function step(dt){
+      clock+=dt;
+      for(const d of dots.slice()){
+        if(d.mode==='wander'){
+          if(clock>d.next||Math.hypot(d.tu-d.u,d.tv-d.v)<3){d.tu=rnd(-R0,R0);d.tv=rnd(-R0,R0);d.next=clock+rnd(4,8)}
+          const du=d.tu-d.u,dv=d.tv-d.v,m=Math.hypot(du,dv)||1,sp=7;
+          d.vu+=(du/m*sp-d.vu)*Math.min(1,dt*1.2); d.vv+=(dv/m*sp-d.vv)*Math.min(1,dt*1.2);
+          d.u+=d.vu*dt; d.v+=d.vv*dt;
+        }else if(d.mode==='slot'||d.mode==='glide'){
+          const kk=1-Math.exp(-dt*(d.mode==='glide'?2.6:3)); d.u+=(d.tu-d.u)*kk; d.v+=(d.tv-d.v)*kk;
+          if(d.mode==='glide'&&Math.hypot(d.tu-d.u,d.tv-d.v)<.6){d.u=d.tu;d.v=d.tv;d.mode='rise';d.t=0;lv[d.k+1].under.appendChild(d.c)}
+        }else if(d.mode==='rise'){
+          d.t=Math.min(1,d.t+dt/1.25);
+          if(d.t>=1){d.k++; d.t=0;
+            if(d.k===3){const n=lv[3].nodes[d.slot]; ring(lv[3].base,n.x,n.y,'big'); n.c.classList.remove('hit'); void n.c.getBoundingClientRect(); n.c.classList.add('hit');
+              d.c.remove(); dots.splice(dots.indexOf(d),1); continue}
+            d.mode='slot'; d.c.classList.replace('lift','up'); lv[d.k].dots.appendChild(d.c); const [x,y]=at(d); ring(lv[d.k].dots,x,y,'soft')}
+        }
+        const [x,y]=at(d); d.c.setAttribute('cx',f(x)); d.c.setAttribute('cy',f(y));
+      }
+      // one small event at a time, slower the higher it is
+      acc[0]+=dt; acc[1]+=dt; acc[2]+=dt;
+      if(acc[0]>1.7){acc[0]=rnd(-.4,.2);
+        const c=dots.filter(d=>d.k===0&&d.mode==='wander');
+        if(c.length){const d=pick(c); if(freeSlots(1).length&&Math.random()<.42) lift(d); else finish(d); spawns.push(clock+rnd(.6,1.4))}}
+      if(acc[1]>3.1){acc[1]=rnd(-.6,.3);
+        const c=dots.filter(d=>d.k===1&&d.mode==='slot');
+        if(c.length>=3){const d=pick(c); if(freeSlots(2).length&&Math.random()<.5) lift(d); else finish(d)}}
+      if(acc[2]>4.6){acc[2]=rnd(-.8,.4);
+        const c=dots.filter(d=>d.k===2&&d.mode==='slot');
+        if(c.length){const d=pick(c); if(Math.random()<.72) lift(d); else finish(d)}}
+      spawns=spawns.filter(t=>{if(clock>=t){spawn(true);return false}return true});
+    }
+
+    /* the stack opens up a little under the pointer */
+    if(!reduce&&matchMedia('(hover:hover)').matches){
+      fig.addEventListener('pointerenter',()=>{gapTo=106});
+      fig.addEventListener('pointerleave',()=>{gapTo=92});
+    }
+    let run=false, last=0, raf=0;
+    function frame(now){
+      const dt=Math.min(.05,(now-last)/1000||0); last=now;
+      if(Math.abs(gapTo-gap)>.05){gap+=(gapTo-gap)*Math.min(1,dt*7);layout()}
+      step(dt); raf=run?requestAnimationFrame(frame):0;
+    }
+    step(0);
+    if(reduce){fig.classList.add('seen');return}
+    let started=false;
+    new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){fig.classList.add('seen');
+        if(!run){run=true;last=performance.now();
+          // the levels settle in first, then the work starts moving
+          setTimeout(()=>{if(run&&!raf)raf=requestAnimationFrame(frame)},started?0:1300); started=true}}
+      else{run=false;cancelAnimationFrame(raf);raf=0}
+    }),{threshold:.25}).observe(fig);
+  })();
+  document.querySelectorAll('.why li').forEach(li=>once(li,'on',.6));
+  once(document.getElementById('goes'),'seen',.5);
+  once(document.getElementById('gainbox'),'seen',.45);
+  if(reduce) document.querySelectorAll('svg').forEach(s=>s.pauseAnimations&&s.pauseAnimations());
+
+  /* the chart: where the two lines cross, and the share that is yours */
+  (function(){
+    const svg=document.querySelector('.chart'), c=svg.querySelector('.cost'), b=svg.querySelector('.back');
+    const pts=(p,n)=>{const L=p.getTotalLength(),a=[];for(let i=0;i<=n;i++)a.push(p.getPointAtLength(L*i/n));return a};
+    const cp=pts(c,160), bp=pts(b,160);
+    const yAt=(arr,x)=>{for(let i=1;i<arr.length;i++)if(arr[i].x>=x){const p=arr[i-1],q=arr[i];return p.y+(q.y-p.y)*(x-p.x)/((q.x-p.x)||1)}return arr[arr.length-1].y};
+    const k=bp.findIndex(p=>p.x>140&&p.y<yAt(cp,p.x)), be=bp[k];
+    svg.querySelectorAll('.be,.be-ring').forEach(e=>{e.setAttribute('cx',be.x.toFixed(1));e.setAttribute('cy',be.y.toFixed(1))});
+    const top=bp.slice(k), bot=[]; for(let x=top[top.length-1].x;x>be.x;x-=6) bot.push({x,y:yAt(cp,x)});
+    svg.querySelector('.area').setAttribute('d','M'+top.concat(bot).map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L')+'Z');
+    const tx=430, t=svg.querySelector('.t-yours'); t.setAttribute('x',tx); t.setAttribute('y',((yAt(cp,tx)+yAt(bp,tx))/2+12).toFixed(1));
+  })();
+
+  /* ---------- language ---------- */
+  function setLang(l){
+    document.documentElement.lang=l;
+    nodes.forEach(n=>{const k=n.dataset.i18n;n.innerHTML=(l==='bg'&&BG[k]!=null)?BG[k]:EN[k]});
+    document.title=TITLE[l];
+    seo(l);
+    langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    try{localStorage.setItem('mu-lang',l)}catch(e){}
+    splitLetter(); letter(); syncSave(); thumb();
+    if(document.fonts) document.fonts.ready.then(()=>{build();thumb()}); build();
+  }
+  langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  let start=new URLSearchParams(location.search).get('lang');
+  if(!start){try{start=localStorage.getItem('mu-lang')}catch(e){}}
+  if(start==='bg'||start==='en') setLang(start); else {seo('en'); splitLetter(); syncSave(); thumb()}
+
+  if(!reduce) addEventListener('scroll',()=>{letter();story();weekendScroll()},{passive:true});
+  let lastW=innerWidth,lastH=innerHeight;
+  addEventListener('resize',()=>{const w=innerWidth,h=innerHeight;
+    if(w!==lastW||(w>=720&&h!==lastH)){build();thumb()} else {letter();story();weekendScroll()}
+    lastW=w;lastH=h});
+  addEventListener('load',build);
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();thumb()});
+  build(); letter();
+})();
+</script>
+<script>
+/* ---------- hero: Martin's Random Tree (github.com/MartinUzunuv/Random-Tree), grown in from the edges toward the signature.
+   The rules are the original's: a point moves at an angle that bends a little every step and leaves its trace;
+   now and then a new point splits off at the same angle, with a bend of its own; a point dies after a while,
+   unless it is the last one; too many points and they all die; and the ink thins as the tree grows.
+   Only the seeds are chosen: from runs that grow long and lean toward the centre, so a tree always reaches the signature.
+   Each tree is worked out once, after the page has finished loading, and handed to the graphics card as a list of
+   short stretches. From then on a frame costs the page almost nothing: it sends one number per tree, how far the
+   tree has grown, and the card works out which stretches exist yet and how thick each has become. A stretch
+   thickens as it ages, the way a tree's wood does, so the tips are always fine and the trunk fills out last.
+   A wide hero grows several trees, one after another; a phone grows one, from the bottom.
+   Without a graphics card to draw on, the finished trees are drawn once and faded in. ---------- */
+(function(){
+  const box=document.querySelector('.hero .trees'), host=document.querySelector('.hero-sig');
+  const cv=box&&document.createElement('canvas');
+  if(!cv||!cv.getContext||!window.Float32Array){if(host)host.dataset.sign='load';return}
+  box.appendChild(cv);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LIFE=100, SPLIT=.019, SIZE=10, THIN=.993, MAX=6000, END=500, BLOCK=6, MINW=.6, INK=[36,64,214];
+  const q=new URLSearchParams(location.search);
+  /* pace: the trunk comes in quickly, the crown opens slowly and settles; the next tree starts a beat after the one before */
+  const GROW=5600, GAP=700, TREES=4, ease=u=>1-Math.pow(1-u,2.2);
+  /* [seed, how far that tree reaches in steps, how far it spreads sideways as a share of that]: found by running the rules offline */
+  const SEEDS=[[1994,505,.32],[4041,510,.43],[2219,478,.45],[2242,494,.45],[4081,505,.46],[5213,498,.47],[5523,502,.47],[529,468,.48],[2463,498,.48],[2556,508,.49],[3871,464,.49],[15977,508,.31],[21572,499,.36],[25114,504,.38],[20007,498,.39],[13767,482,.4],[17051,487,.41],[19498,439,.41],[21677,493,.41],[6415,501,.42],[13179,499,.42],[19373,465,.42],[14609,483,.43],[16596,501,.43],[18538,491,.43],[20399,479,.43],[15035,494,.44],[15093,483,.45],[25925,486,.45],[11903,505,.46],[12926,509,.46],[15729,505,.46],[18109,496,.46],[18820,485,.46],[23369,498,.46],[24207,464,.46],[8364,489,.47],[17290,464,.47],[22931,506,.47],[7560,500,.48],[14771,443,.48],[19050,501,.48],[21541,503,.48],[24764,487,.48],[6730,487,.49],[10075,501,.49],[11269,500,.49],[14508,497,.49],[19359,495,.49],[22621,485,.49],[23080,499,.49]];
+  const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+  /* run the rules to the end, exactly as in the original, and keep the trace as stretches of up to BLOCK steps
+     (a point bends so gently that a straight stretch is true to its path). A stretch is eight numbers:
+     where it starts and ends, which way the path heads at each end, and the step at which each end was laid down,
+     the last one negative when the point stops there. upto[n] is how many stretches exist after step n. */
+  function work(seed){
+    const r=rng(seed[0]), out=[], upto=[0];
+    const newPt=(x,y,a,n)=>{const da=r()*.04-.02; return {x,y,a,t:0,da,bx:x,by:y,ba:a+da/2,bn:n}};
+    let pts=[newPt(0,0,0,0)], far=0, arriveAt=END, end=0;
+    for(let n=1;n<=END;n++){
+      for(let i=0;i<pts.length;i++){const p=pts[i]; p.t++; p.a+=p.da; p.x+=Math.cos(p.a); p.y+=Math.sin(p.a);
+        if(r()<SPLIT) pts.push(newPt(p.x,p.y,p.a,n-1));
+        if(p.x>far) far=p.x}
+      if(far>=seed[1]*.42&&arriveAt===END) arriveAt=n;
+      const alive=pts.filter(p=>p.t<=LIFE), keep=alive.length?null:pts[pts.length-1], next=keep?[keep]:alive;
+      const stop=n===END||next.length>MAX, close=stop||n%BLOCK===0;
+      for(const p of pts){const dies=p.t>LIFE&&p!==keep;
+        if(close||dies){const an=p.a+p.da/2; out.push(p.bx,p.by,p.x,p.y,p.ba,an,p.bn,dies||stop?-n:n); p.bx=p.x; p.by=p.y; p.ba=an; p.bn=n}}
+      upto[n]=out.length/8; end=n; pts=next; if(stop) break;
+    }
+    return {data:new Float32Array(out),upto,arriveAt:Math.min(arriveAt,end),end};
+  }
+
+  /* a different set on every visit; ?tree=4081,13179 shows the same trees again, ?trees=3 changes how many */
+  const trees=[];
+  function choose(){
+    const wide=box.clientWidth>=box.clientHeight*.9, n=wide?Math.min(4,Math.max(1,+q.get('trees')||TREES)):1;
+    const asked=(q.get('tree')||'').split(',').map(Number), pool=SEEDS.slice();
+    for(let i=0;i<n;i++){
+      let j=pool.findIndex(s=>s[0]===asked[i]); if(j<0) j=Math.floor(Math.random()*pool.length);
+      trees.push({seed:pool.splice(j,1)[0], flip:Math.random()<.5?-1:1, delay:i*GAP, now:0});
+    }
+  }
+
+  /* where each tree stands in a wide hero, for one to four trees: its root on the edge and the point its farthest tip
+     reaches (both as shares of the hero), then the room it has to either side (as a share of the hero's height).
+     A tall hero has one tree, from the bottom. */
+  const WIDE=[
+    [[0,.5,.6,.5,.47]],
+    [[0,.58,.47,.49,.35],[1,.42,.53,.51,.35]],
+    [[0,.57,.42,.5,.32],[1,.43,.58,.5,.32],[.5,1,.5,.46,.22]],
+    [[0,1,.42,.56,.36],[1,0,.58,.44,.36],[1,1,.58,.56,.36],[0,0,.42,.44,.36]]
+  ];
+  const places=(n,W,H)=>W<H*.9?[[.5,1,.5,.4,W*.62]]:WIDE[n-1].map(p=>[p[0],p[1],p[2],p[3],p[4]*H]);
+
+  /* one canvas over the whole hero; soft lowers its sharpness on a computer that turns out to be slow */
+  let W=0, H=0, dpr=1, soft=1;
+  function fit(again){
+    const w=box.clientWidth, h=box.clientHeight, sharp=Math.min(2,devicePixelRatio||1);
+    const d=Math.min(Math.max(Math.min(1,sharp),sharp*soft),Math.sqrt(8e6/(w*h||1)));
+    if(!w||!h||(!again&&w===W&&h===H&&d===dpr)) return false;
+    W=w; H=h; dpr=d; cv.width=Math.round(w*d); cv.height=Math.round(h*d);
+    const P=places(trees.length,W,H);
+    trees.forEach((t,i)=>{const p=P[i]; if(!p){t.M=null;return}
+      const x0=p[0]*W, y0=p[1]*H, dx=p[2]*W-x0, dy=p[3]*H-y0, len=Math.hypot(dx,dy), c=dx/len, s=dy/len;
+      const k=t.k=Math.min(len/t.seed[1],p[4]/(t.seed[1]*t.seed[2])), r0=SIZE*k/2; /* the trunk's end sits just past the edge */
+      t.M=[k*c,k*s,-t.flip*k*s,t.flip*k*c,x0-c*r0,y0-s*r0]});
+    return true;
+  }
+
+  /* the graphics card's part. Every stretch is a four-cornered strip. Its ends lean with the path, so neighbouring
+     stretches meet edge to edge with nothing doubled and nothing missing; where a point stops, or has only got part
+     of the way along, the end is rounded. The edge is softened by how much of each pixel the ink covers. */
+  const VS='attribute vec2 c;attribute vec4 p,g;uniform vec4 m;uniform vec2 o,res;uniform vec3 w;varying vec3 v;'+
+    'void main(){float t1=abs(g.w),f=clamp((w.x-g.z)/(t1-g.z),0.,1.),e=c.x*f;'+   /* f: how much of the stretch exists yet */
+    'float r=.5*max(w.z,w.y*pow('+THIN+','+END+'.-w.x+mix(g.z,t1,e)));'+          /* half width, by the age of this end */
+    'float an=mix(g.x,g.y,e),cap=c.x*max(step(f,.9999),step(g.w,0.));mat2 l=mat2(m.xy,m.zw);'+
+    'vec2 u=normalize(l*vec2(cos(an),sin(an))),s=l*mix(p.xy,p.zw,e)+o+vec2(-u.y,u.x)*c.y*(r+1.)+u*cap*(r+1.);'+
+    'v=vec3(c.y*(r+1.),mix(-length(l*(p.zw-p.xy))*f,cap*(r+1.),c.x),r);'+
+    'gl_Position=f>0.?vec4(s.x/res.x*2.-1.,1.-s.y/res.y*2.,0.,1.):vec4(2.,2.,0.,1.);}';
+  const FS='precision mediump float;uniform vec3 ink;varying vec3 v;'+
+    'void main(){float d=length(vec2(v.x,max(v.y,0.))),a=clamp(min(d+.5,v.z)-max(d-.5,-v.z),0.,1.);gl_FragColor=vec4(ink*a,a);}';
+  let gl=null, inst=null, U=null, flat=null;
+  function setup(){
+    const opt={alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true};
+    let x=cv.getContext('webgl2',opt), e=x;
+    if(!x){x=cv.getContext('webgl',opt); e=x&&x.getExtension('ANGLE_instanced_arrays'); if(!e) return false}
+    const sh=(type,src)=>{const s=x.createShader(type); x.shaderSource(s,src); x.compileShader(s); return s};
+    const pr=x.createProgram(); x.attachShader(pr,sh(x.VERTEX_SHADER,VS)); x.attachShader(pr,sh(x.FRAGMENT_SHADER,FS));
+    ['c','p','g'].forEach((n,i)=>x.bindAttribLocation(pr,i,n)); x.linkProgram(pr);
+    if(!x.getProgramParameter(pr,x.LINK_STATUS)) return false;
+    x.useProgram(pr); U={}; for(const n of ['m','o','res','w','ink']) U[n]=x.getUniformLocation(pr,n);
+    x.uniform3f(U.ink,INK[0]/255,INK[1]/255,INK[2]/255);
+    x.bindBuffer(x.ARRAY_BUFFER,x.createBuffer()); x.bufferData(x.ARRAY_BUFFER,new Float32Array([0,-1,0,1,1,-1,1,1]),x.STATIC_DRAW);
+    x.enableVertexAttribArray(0); x.vertexAttribPointer(0,2,x.FLOAT,false,0,0);
+    for(const t of trees){t.buf=x.createBuffer(); x.bindBuffer(x.ARRAY_BUFFER,t.buf); x.bufferData(x.ARRAY_BUFFER,t.data,x.STATIC_DRAW)}
+    for(const i of [1,2]){x.enableVertexAttribArray(i); e===x?x.vertexAttribDivisor(i,1):e.vertexAttribDivisorANGLE(i,1)}
+    x.enable(x.BLEND); x.blendFunc(x.ONE,x.ONE_MINUS_SRC_ALPHA); x.clearColor(0,0,0,0);
+    gl=x; inst=e===x?(n=>x.drawArraysInstanced(x.TRIANGLE_STRIP,0,4,n)):(n=>e.drawArraysInstancedANGLE(x.TRIANGLE_STRIP,0,4,n));
+    return true;
+  }
+  /* every tree as far as it has grown: t.now counts steps, and may stand between two */
+  function draw(){
+    if(!gl) return still();
+    gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(U.res,cv.width,cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+    for(const t of trees){ if(!t.M||t.now<=0) continue;
+      const m=t.M, n=t.upto[Math.min(t.end,(Math.floor(t.now/BLOCK)+1)*BLOCK)];
+      gl.uniform4f(U.m,m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr); gl.uniform2f(U.o,m[4]*dpr,m[5]*dpr);
+      gl.uniform3f(U.w,t.now,SIZE*t.k*dpr,MINW*dpr);
+      gl.bindBuffer(gl.ARRAY_BUFFER,t.buf); gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,0); gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);
+      inst(n)}
+  }
+  /* no graphics card: the finished trees, drawn the plain way, one stroke for the stretches of each BLOCK steps */
+  function still(){
+    flat=flat||cv.getContext('2d'); if(!flat) return;
+    flat.setTransform(1,0,0,1,0,0); flat.clearRect(0,0,cv.width,cv.height); flat.lineCap='round'; flat.strokeStyle='rgb('+INK+')';
+    for(const t of trees){ if(!t.M) continue;
+      const m=t.M, d=t.data; flat.setTransform(m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr,m[4]*dpr,m[5]*dpr);
+      for(let i=0;i<d.length;){const b=Math.ceil(Math.abs(d[i+7])/BLOCK); flat.beginPath();
+        for(;i<d.length&&Math.ceil(Math.abs(d[i+7])/BLOCK)===b;i+=8){flat.moveTo(d[i],d[i+1]); flat.lineTo(d[i+2],d[i+3])}
+        flat.lineWidth=Math.max(MINW,SIZE*t.k*Math.pow(THIN,END-t.end+(b-.5)*BLOCK))/t.k; flat.stroke()}}
+  }
+
+  /* the signature is written once the first tree is under way */
+  let signed=false;
+  function arrive(){if(signed)return; signed=true; setTimeout(()=>{window.MartinSignature&&MartinSignature.sign(host)},60)}
+  const whole=()=>{for(const t of trees) t.now=t.end; draw()};
+
+  /* growth follows the clock, not the frames, so a slow computer shows fewer frames of the same movement.
+     If most frames come late, the canvas is made less sharp, which is the one thing here that costs the card work. */
+  let growing=false;
+  function grow(){
+    const t0=performance.now(); let last=t0, seen=0, late=0; growing=true;
+    const frame=t=>{
+      if(!gl) return;
+      const dt=t-last; last=t;
+      if(dt<200){seen++; if(dt>24) late++}   /* a longer wait means the tab was away, not that the computer is slow */
+      if(seen>=40){if(late>seen/2&&soft>.5&&dpr>1){soft*=.7; fit()} seen=late=0}
+      let busy=false;
+      for(const tr of trees){
+        const u=(t-t0-tr.delay)/GROW; tr.now=u<=0?0:u>=1?tr.end:tr.end*ease(u);
+        if(u<1) busy=true;
+        if(tr===trees[0]&&tr.now>=tr.arriveAt) arrive();
+      }
+      draw();
+      if(busy) requestAnimationFrame(frame); else growing=false;
+    };
+    requestAnimationFrame(frame);
+  }
+  const quiet=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:500}):setTimeout(r,50));
+  async function start(){
+    try{choose(); for(const t of trees){await quiet(); Object.assign(t,work(t.seed))} fit()}catch(e){arrive(); return}
+    let card=false; try{card=setup()}catch(e){}
+    if(!card){gl=null; whole(); cv.animate&&cv.animate({opacity:[0,1]},{duration:1600,easing:'ease'}); arrive()}
+    else if(reduce||scrollY>innerHeight){whole(); arrive()}
+    else grow();
+    addEventListener('resize',()=>{if(fit()&&!growing) draw()});
+    /* a graphics card can drop what it was given, when the computer sleeps for instance: hand it over again */
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault(); gl=null; growing=false; arrive()});
+    cv.addEventListener('webglcontextrestored',()=>{try{if(setup()){fit(true); whole()}}catch(e){}});
+  }
+
+  /* wait until the page has finished loading and the browser has a quiet moment, so the trees never compete with it */
+  const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
+  const fonts=document.fonts?document.fonts.ready:Promise.resolve();
+  const seen=()=>new Promise(r=>{if(!document.hidden)return r();
+    const h=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',h);r()}};
+    document.addEventListener('visibilitychange',h)});
+  Promise.race([Promise.all([loaded,fonts]),new Promise(r=>setTimeout(r,5000))]).then(seen).then(start);
+})();
+</script>
+<script src="signature.js"></script>
+</body>
+</html>
