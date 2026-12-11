@@ -18,19 +18,74 @@
 <meta property="og:locale:alternate" content="bg_BG">
 <meta property="profile:first_name" content="Martin">
 <meta property="profile:last_name" content="Uzunov">
+<meta property="og:image" content="https://martinuzunov.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Martin Uzunov · Мартин Узунов — Imagine Exceptional.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Martin Uzunov · Мартин Узунов">
+<meta name="twitter:description" content="I'm a researcher who builds his own tools, and a founder who has sat where you sit.">
+<meta name="twitter:image" content="https://martinuzunov.com/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Martin Uzunov",
-  "alternateName": ["Мартин Узунов"],
-  "givenName": "Martin",
-  "familyName": "Uzunov",
-  "url": "https://martinuzunov.com/",
-  "description": "A researcher who builds his own tools, and a founder who has sat where you sit.",
-  "address": {"@type": "PostalAddress", "addressLocality": "Sofia", "addressCountry": "BG"},
-  "knowsLanguage": ["en", "bg"],
-  "sameAs": ["https://github.com/MartinUzunuv"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://martinuzunov.com/#website",
+      "url": "https://martinuzunov.com/",
+      "name": "Martin Uzunov",
+      "alternateName": ["Мартин Узунов", "martinuzunov.com"],
+      "inLanguage": ["en", "bg"],
+      "publisher": {"@id": "https://martinuzunov.com/#person"}
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://martinuzunov.com/#profile",
+      "url": "https://martinuzunov.com/",
+      "name": "Martin Uzunov · Мартин Узунов",
+      "isPartOf": {"@id": "https://martinuzunov.com/#website"},
+      "mainEntity": {"@id": "https://martinuzunov.com/#person"},
+      "inLanguage": "en",
+      "dateModified": "2026-12-11"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://martinuzunov.com/#person",
+      "name": "Martin Uzunov",
+      "alternateName": ["Мартин Узунов"],
+      "givenName": "Martin",
+      "familyName": "Uzunov",
+      "url": "https://martinuzunov.com/",
+      "jobTitle": "Software developer and researcher",
+      "description": "A researcher who builds his own tools, and a founder who has sat where you sit. He researches, invents and builds software for a few businesses at a time.",
+      "address": {"@type": "PostalAddress", "addressLocality": "Sofia", "addressCountry": "BG"},
+      "nationality": {"@type": "Country", "name": "Bulgaria"},
+      "knowsLanguage": ["en", "bg"],
+      "knowsAbout": ["Software development", "Software architecture", "Web development", "Artificial intelligence", "Research", "Teaching"],
+      "sameAs": ["https://github.com/MartinUzunuv"]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://martinuzunov.com/#quackstack",
+      "name": "QuackStack",
+      "foundingDate": "2024",
+      "founder": {"@id": "https://martinuzunov.com/#person"}
+    },
+    {
+      "@type": "NGO",
+      "@id": "https://martinuzunov.com/#qoax",
+      "name": "QOAX Community",
+      "description": "An NGO for education that runs events and hackathons.",
+      "foundingDate": "2026",
+      "founder": {"@id": "https://martinuzunov.com/#person"}
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,0 +1,28 @@
+# Martin Uzunov (Мартин Узунов)
+
+> Martin Uzunov is a software developer and researcher from Sofia, Bulgaria. He researches, invents and builds software for a few businesses at a time, with tools he built himself. Motto: "Imagine Exceptional."
+
+Official website: https://martinuzunov.com/ (English) and https://martinuzunov.com/?lang=bg (Bulgarian).
+The name is written "Martin Uzunov" in Latin and "Мартин Узунов" in Cyrillic.
+
+## About
+
+- Puts fifteen hours of every week into research, and uses what it produces in his clients' work.
+- Works alone or with a small team he leads himself, and with Rose, an AI he built to keep track of his work and help with it.
+- Has founded and run a company, so he knows the client's side: management, negotiation and contracts.
+
+## Timeline
+
+- December 2022: first research project, at the AR/VR Lab of Sofia Tech Park.
+- May 2023 to May 2024: Auxcode, taking international clients from the first conversation to deploy and maintenance, later managing a few people.
+- July 2023: started teaching, as a substitute teacher at Telerik Academy and a teacher at an academy connected to it. Teaching is still his passion.
+- Autumn 2024: founded QuackStack, which grew from three people to almost twenty.
+- July 2026: co-founded QOAX Community, an NGO for education that runs events and hackathons.
+- October 2026: founded Atanasoff48, the yearly hackathon of the John Atanasoff school in Sofia, where he studied.
+- October 2026: became co-owner of Upcoming Technologies, maker of UpVideo.
+- November 2026: took on all of the software across Dimitar Kalaydzhiev's companies (Building Box, Credia, Pelf, Integrum).
+
+## Links
+
+- Website: https://martinuzunov.com/
+- GitHub: https://github.com/MartinUzunuv
