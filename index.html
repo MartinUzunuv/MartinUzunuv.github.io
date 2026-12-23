@@ -53,7 +53,7 @@
       "mainEntity": {"@id": "https://martinuzunov.com/#person"},
       "inLanguage": "en",
       "dateCreated": "2026-12-11T12:00:00+02:00",
-      "dateModified": "2026-12-14T22:17:27+00:00"
+      "dateModified": "2026-12-23T06:00:00+02:00"
     },
     {
       "@type": "Person",
@@ -76,6 +76,7 @@
       "@id": "https://martinuzunov.com/#quackstack",
       "name": "QuackStack",
       "foundingDate": "2024",
+      "brand": {"@type": "Brand", "name": "Dragon Business", "alternateName": "dragon.business", "url": "https://dragon.business/"},
       "founder": {"@id": "https://martinuzunov.com/#person"}
     },
     {
@@ -199,7 +200,6 @@
   .brand img.stp{height:60px}
   .brand img.aux{height:40px}
   .brand img.qoax{height:28px}
-  .brand img.dragon{height:24px}
   .brand.row{filter:none;opacity:1}
   .brand.row>*{filter:grayscale(1);opacity:.38;transition:filter .9s,opacity .9s;transition-delay:calc(var(--i)*.18s)}
   .ch.on .brand.row>*{filter:none;opacity:1}
@@ -234,6 +234,11 @@
   }
   .lockup{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:-.015em;color:#0B0F19}
   .lockup img{height:30px}
+  .lockup.dragon{gap:.5em;font-size:22px;font-weight:650;letter-spacing:-.04em;color:#0b0e14;text-decoration:none}
+  .lockup.dragon img{height:23px}
+  .lockup.dragon span span{font-weight:500;color:#6b7280}
+  .lockup.dragon svg{width:13px;height:13px;margin-left:-2px;fill:none;stroke:#9a9ca5;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s,stroke .25s}
+  @media (hover:hover){.lockup.dragon:hover svg{transform:translate(2px,-2px);stroke:var(--blue)}}
   .lockup.uv{gap:8px;font-family:"Sofia Sans Extra Condensed",Geist,sans-serif;font-weight:800;font-size:30px;line-height:1;letter-spacing:0;color:#1d1828}
   .rec{width:11px;height:11px;border-radius:50%;background:#e2386f;flex:none}
   .ch.on .rec{animation:rec 1.6s ease-in-out infinite}
@@ -757,6 +762,12 @@
       </div>
     </div></li>
 
+    <li class="ch b" style="--brand:#0b0e14;--brand-fill:radial-gradient(ellipse 17% 40% at 50% 50%,#fff 0 92%,transparent 100%) #0b0e14"><time data-i18n="t12">December 2026</time><i class="mk"></i><div class="text">
+      <div class="brand"><a class="lockup dragon" href="https://dragon.business/en" data-en="https://dragon.business/en" data-bg="https://dragon.business/"><img src="brands/dragon-mark.svg" alt=""><span>dragon<span>.business</span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></div>
+      <p class="lead" data-i18n="c12">We released Dragon Business: mail, calendar, chat and drive for companies.</p>
+      <p class="cap" data-i18n="c12c">On the company's own domain, with its own logo, on a server of its own in the European Union.</p>
+    </div></li>
+
     <li class="ch now"><time data-i18n="t8">Now</time><i class="mk"></i><div class="text">
       <p class="lead" data-i18n="c8">Fifteen hours a week still go to research, whatever else happens.</p>
       <figure class="week">
@@ -764,8 +775,7 @@
         <figcaption data-i18n="ring">of the 168 hours in every week</figcaption>
       </figure>
       <div class="next">
-        <div class="brand"><img class="dragon" src="brands/dragon.svg" alt="dragon.business"></div>
-        <p data-i18n="c8n">Next: hosting at one of the lowest prices you'll find. Coming in 2027.</p>
+        <p data-i18n="c8n">New things are coming in 2027.</p>
       </div>
     </div></li>
     </ol>
@@ -959,9 +969,11 @@
     t6:'Октомври 2026', c6:'Станах съсобственик на Upcoming Technologies. Нашият продукт UpVideo прави AI видеа вместо вас.',
     c6t:'Предварителна версия от 7 декември',
     t7:'Ноември 2026', c7:'Поех целия софтуер на компаниите на Димитър Калайджиев.',
+    t12:'Декември 2026', c12:'Пуснахме Dragon Business: поща, календар, чат и диск за фирми.',
+    c12c:'На домейна на фирмата, с нейното лого и на отделен сървър в Европейския съюз.',
     t8:'Сега', c8:'Петнадесет часа седмично продължават да отиват за изследвания, каквото и да се случва.',
     hr:'ч', ring:'от 168-те часа във всяка седмица',
-    c8n:'Следва хостинг на една от най-ниските цени, които ще намерите. Идва през 2027.',
+    c8n:'През 2027 идват нови неща.',
     wkH:'Един уикенд.', wkS:'Димитър Калайджиев, с неговите думи.',
     b1t:'Петък', b1:'„Бях вложил над 100 000 евро и година работа в проект, който все още не работеше. Дадох го на Мартин за преглед на кода.“',
     b2t:'Понеделник', b2:'„Подаде ми дълъг списък с грешки, които щяха да ми струват цяло състояние. Бях съсипан, защото знаех, че е вярно.“',
@@ -1278,6 +1290,7 @@
     document.title=TITLE[l];
     seo(l);
     langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    document.querySelectorAll('a[data-en]').forEach(a=>{a.href=a.dataset[l]});
     try{localStorage.setItem('mu-lang',l)}catch(e){}
     splitLetter(); letter(); syncSave(); thumb();
     if(document.fonts) document.fonts.ready.then(()=>{build();thumb()}); build();

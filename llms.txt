@@ -21,6 +21,7 @@ The name is written "Martin Uzunov" in Latin and "Мартин Узунов" in 
 - October 2026: founded Atanasoff48, the yearly hackathon of the John Atanasoff school in Sofia, where he studied.
 - October 2026: became co-owner of Upcoming Technologies, maker of UpVideo.
 - November 2026: took on all of the software across Dimitar Kalaydzhiev's companies (Building Box, Credia, Pelf, Integrum).
+- December 2026: released Dragon Business (https://dragon.business/) with QuackStack: mail, calendar, chat and drive for companies.
 
 ## Links
 
