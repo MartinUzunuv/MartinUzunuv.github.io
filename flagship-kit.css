@@ -34,6 +34,12 @@ a{color:inherit}
   transition:-webkit-mask-position 2.4s cubic-bezier(.55,.08,.35,1),mask-position 2.4s cubic-bezier(.55,.08,.35,1)}
 .sig.ready svg{opacity:1}
 .sig.signed svg{-webkit-mask-position:0 0;mask-position:0 0}
+/* the hero's is written with the first paint, by the style alone: no script, no font, no waiting. It starts where the pen
+   already touches the M (at 100% the first quarter of the movement shows nothing) */
+.hero-sig svg{opacity:1;transition:none;-webkit-mask-position:0 0;mask-position:0 0;animation:write 1.9s cubic-bezier(.3,.12,.35,1) backwards}
+@keyframes write{from{-webkit-mask-position:82% 0;mask-position:82% 0}}
+html:not(.js) .hero-sig{display:none}
+@media (prefers-reduced-motion:reduce){.hero-sig svg{animation:none}}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:10;height:52px;display:flex;align-items:center;
@@ -103,6 +109,12 @@ a{color:inherit}
 .foot{padding:40px clamp(20px,4vw,48px) 28px;font-size:12px;color:var(--steel);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
   border-top:1px solid var(--hair);background:var(--mist)}
 .foot .sig{width:150px;color:var(--blue);margin-bottom:6px}
+/* the Game of Life behind it (life.js). The engraving above ends in dark ink, and the footer goes on in that ink:
+   the cells, the signature and the words are the light ones here */
+.foot{--ink-deep:#0c1f8f;position:relative;margin-top:-1px;overflow:hidden;min-height:clamp(220px,23vw,320px);border-top:0;color:#c3cdfa;background:linear-gradient(var(--ink-deep),#081566)}
+.foot>*{position:relative}
+.foot .sig{color:#fff}
+.foot .life{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:rgba(176,192,255,.2)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .cta:hover,.pill:hover{background:var(--blue-deep)}

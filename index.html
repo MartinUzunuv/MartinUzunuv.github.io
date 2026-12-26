@@ -92,9 +92,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Literata:ital,opsz,wght@0,7..72,300..500;1,7..72,300..500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&text=UpVideo&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="flagship-kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Literata:ital,opsz,wght@0,7..72,300..500;1,7..72,300..500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&text=UpVideo&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Literata:ital,opsz,wght@0,7..72,300..500;1,7..72,300..500&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&text=UpVideo&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="flagship-kit.css?v=837e941e">
 <script>
   /* motion that hides things only runs when the page can show them again: no script, or a script that breaks, leaves everything visible */
   document.documentElement.classList.add('js');
@@ -510,6 +511,9 @@
   .vista{background:var(--blue-tint);overflow:hidden}
   .vista img{display:block;width:100%;height:auto;aspect-ratio:2000/714;min-height:170px;max-height:600px;object-fit:cover;object-position:64% 100%;
     mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+  /* its foot sinks into the dark ink of the footer */
+  .vista{position:relative}
+  .vista::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(rgba(12,31,143,0),rgba(12,31,143,.55) 62%,#0c1f8f);pointer-events:none}
   .close p.last{max-width:22ch;margin:0 auto;text-wrap:balance;font-family:var(--serif);font-size:clamp(30px,4vw,52px);line-height:1.16;letter-spacing:-.015em}
   .close .sig{width:min(460px,72vw);margin:clamp(36px,5vw,56px) auto 0}
   .close .motto{margin-top:6px;font-size:17px;font-weight:500;color:var(--quiet)}
@@ -602,8 +606,196 @@
 <header class="hero" id="top">
   <div class="trees" aria-hidden="true"></div>
   <h1 data-i18n="h1">Martin Uzunov</h1>
-  <span class="sig hero-sig" data-signature data-sign="manual"></span>
+  <span class="sig hero-sig" data-signature><svg role="img" aria-label="Signature of Martin Uzunov" viewBox="-22 -130.8 573.8 227"><path id="mu-sig" fill="currentColor" d="M6.5 1.9Q4.1 1.9 4.1 -.5Q4.1 -7 18.7 -25.1Q33.2 -43.2 49.1 -56.3Q54.8 -68.4 54.8 -75.1Q54.8 -83.2 46.8 -83.2Q39.2 -83.2 29 -75.6Q18.7 -68 11.6 -58.7Q4.6 -49.4 4.6 -44.2Q4.6 -40.3 9 -40.3Q15.4 -40.3 22.9 -46.8Q30.4 -53.3 34.1 -59.4Q35.4 -61.6 36.2 -61.6Q37.1 -61.6 37.1 -60.7Q37.1 -59.9 36.6 -59.3Q32.5 -53.2 23.6 -45.2Q14.8 -37.3 7.4 -37.3Q0.1 -37.3 0.1 -42.7Q0.1 -47.4 5.2 -54.8Q10.2 -62.3 17.5 -69.2Q24.7 -76.1 33.8 -81.1Q42.8 -86 49.9 -86Q59.2 -86 59.2 -76.9Q59.2 -70.9 54.8 -60.7Q66.7 -69.5 73.9 -69.5Q78.2 -69.5 78.2 -64.9Q78.2 -60.4 70.2 -47.2Q62.2 -34.1 54.1 -23.5L46.1 -12.8Q46.1 -12.6 46.2 -12.6Q50.8 -15.7 62.2 -26.3Q73.7 -36.8 83.3 -44.5Q93 -52.2 97.7 -52.2Q100.4 -52.2 100.4 -49.4Q100.4 -46.7 93.2 -37.1Q86 -27.5 78.8 -17.4Q71.6 -7.3 71.6 -3.5Q71.6 0.4 74.9 0.4Q78.6 0.4 84.6 -3.4Q90.6 -7.2 93 -9.5Q95.4 -11.8 96 -11.8Q96.6 -11.8 96.6 -11.3Q96.6 -9.8 92.6 -6.4Q88.6 -2.9 82.5 0.2Q76.4 3.4 72.1 3.4Q66.4 3.4 66.4 -1.4Q66.4 -6.1 70.4 -13Q74.4 -19.8 79.2 -25.7Q92.9 -42 94.4 -47.3Q94.4 -48.6 93.2 -48.6Q90.4 -48.6 75.5 -35.6Q60.6 -22.7 53.6 -16Q46.7 -9.2 44.3 -6.8Q41.9 -4.4 40.6 -3Q39.2 -1.6 37.9 -.4Q35.4 1.9 34.6 1.9Q34.4 1.9 34.3 1.8Q33.2 1.3 33.2 0.1Q33.2 -2.9 40.9 -12.5Q54.5 -29.3 64 -44.4Q73.6 -59.5 73.6 -64.6Q73.6 -66.5 71.2 -66.5Q65.3 -66.5 52.7 -55.9Q43.6 -37.2 27.7 -17.6Q11.9 1.9 6.5 1.9ZM9.1 -1.2Q12.2 -1.2 24.8 -17.6Q37.4 -34 46.1 -50.2Q32.4 -37.6 20.1 -22.3Q7.8 -7 7.8 -2.5Q7.8 -1.2 9.1 -1.2ZM121.1 -14.4Q120.4 -14.4 120.4 -14.9Q120.4 -15.5 121.2 -16.2Q125.2 -19.4 125.2 -22.1Q125.2 -23.8 122.2 -24Q116.8 -23.9 109.3 -16.2Q101.8 -8.5 101.8 -4.7Q101.8 -3.4 103.3 -3.4Q104.8 -3.4 107.3 -5.4Q109.6 -6.8 115.8 -12.6Q117.2 -14 118.6 -14Q120.2 -14 120.2 -12.5Q120.2 -11.9 119.9 -11.5Q119.5 -11.2 118.6 -10Q117.6 -8.9 116.9 -7.9Q114.7 -4.8 114.7 -3.8Q114.7 -1.4 116.6 -1.4Q119.2 -1.4 126.1 -6.1Q133.1 -10.7 138.8 -15.4L144.6 -19.9Q145.4 -20.5 146.2 -20.5Q146.9 -20.5 146.9 -19.7V-19.4Q137.6 -11.6 127.4 -4.8Q117.1 2 113.9 2Q110 2 110 -2Q110 -3 110.4 -3.8Q110.8 -4.7 110.8 -5Q110.8 -5.4 110.5 -5.5Q110.2 -5.5 105.9 -2.3Q101.6 1 98.5 1Q95.3 1 95.3 -2.4Q95.3 -5.8 99.8 -11.5Q104.3 -17.2 111.8 -21.8Q119.4 -26.5 126.6 -26.5Q128.3 -26.5 129.4 -25.7Q130.6 -24.8 130.6 -23.1Q130.6 -21.4 127.1 -17.9Q123.6 -14.4 121.1 -14.4ZM171.2 -19.9Q172.1 -20.5 172.8 -20.5Q173.5 -20.5 173.5 -19.7V-19.4Q164.5 -12.2 155.8 -5.9Q147 0.4 142.9 0.4Q139.9 0.4 139.9 -2.9Q139.9 -6.1 142.8 -9.4Q145.7 -12.6 148.5 -15Q151.3 -17.4 151.3 -18.2Q151.3 -19 150.4 -20Q149.5 -21 148.9 -21.4Q146.9 -19.3 140 -13.9L139.6 -15.7Q147.1 -21.7 148.3 -23.8V-24.8Q148.3 -27.8 148.9 -28.9Q149.5 -30 151.8 -31.9Q154.1 -33.8 154.9 -33.8Q155.8 -33.8 156.4 -33.2Q157.1 -32.6 157.1 -32Q157.1 -31.4 156.7 -30.7Q156.2 -29.9 155.8 -29.3Q155.4 -28.8 154.7 -28Q154 -27.2 153.8 -26.9Q153.6 -26.6 153.4 -25.9Q153.2 -25.2 152.6 -24.7Q152 -24.2 152 -23.5Q152 -22.8 153 -20.3Q154 -17.9 154 -16.7Q154 -15.6 149.5 -11.3Q145.1 -7.1 145.1 -4.4Q145.1 -3 146.4 -3Q148.1 -3 152.6 -6L154.1 -7Q161.9 -12.4 168.7 -17.9ZM235.9 -50.9 218.8 -51.7Q208.2 -51.7 197.8 -50.9L198.4 -48.5Q198.4 -47.2 190.6 -38.5Q182.8 -29.8 175 -19.5Q167.2 -9.2 167.2 -4.3Q167.2 -2.4 168.5 -2.4Q169.9 -2.4 174.8 -5.8Q184 -11.8 191.5 -17.9L194.2 -20Q195 -20.6 195.6 -20.6Q196.2 -20.6 196.2 -19.9V-19.6Q196.7 -19.6 189.8 -14.3Q182.9 -9 175 -3.7Q167.2 1.6 165.1 1.6Q161.6 1.6 161.6 -1.6Q161.6 -6.1 166.7 -14.2Q171.8 -22.2 177.9 -29.3Q184 -36.5 189.4 -42.8Q194.9 -49.2 195.4 -50.6Q182.2 -49.4 175.1 -47.8L172.7 -47.3Q171.7 -47.2 171.7 -45.5Q171.7 -44.8 170 -44.8Q168.4 -44.8 165.9 -45.5Q163.4 -46.3 163.4 -47.8Q163.4 -49.2 165.8 -49.7Q183.6 -52.8 191 -53.5Q198.5 -54.1 200.9 -54.3Q203.4 -54.5 208.6 -54.6Q213.8 -54.7 215.6 -54.7Q221 -55 228.3 -55Q235.6 -55 237.1 -54.4Q238.7 -53.8 238.7 -52.1Q238.7 -50.9 235.9 -50.9ZM206.8 -36.2Q208 -36.2 208.6 -35.5Q209.3 -34.8 209.3 -33.5Q209.3 -32.2 207.5 -30.1Q205.7 -28.1 204.4 -28.1Q203 -28.1 202.4 -28.9Q201.8 -29.6 201.8 -30.7Q201.8 -31.7 203.8 -34Q205.7 -36.2 206.8 -36.2ZM216.7 -20Q217.7 -20.6 218.2 -20.6Q218.8 -20.6 218.8 -19.9V-19.6Q219.2 -19.6 212.3 -14.3Q205.4 -9 197.6 -3.7Q189.7 1.6 187.7 1.6Q184.2 1.6 184.2 -1.3Q184.2 -4.8 190.2 -14.5Q196.2 -24.1 199 -24.1Q201 -24.1 201 -22.6Q201 -21 195.5 -14Q190 -7.1 190 -4.1Q190 -2.4 191.2 -2.4Q192.5 -2.4 197.5 -5.8Q206.5 -11.8 214.1 -17.9ZM265.2 -19.6Q239.9 1.6 233.9 1.6Q230.4 1.6 230.4 -1.3Q230.4 -4.2 233 -8.2Q235.6 -12.1 238.1 -15.2Q240.7 -18.2 240.7 -18.8Q240.7 -19.4 240.4 -19.4Q229.2 -12 227.1 -10.3Q225 -8.6 220.3 -4.8Q215.5 -1 214.1 0Q212.6 1 211 1Q209.3 1 209.3 -.5Q209.3 -2.2 216 -11Q222.5 -19.9 222.5 -21Q222.5 -21.2 222.1 -21.2Q221.6 -21.2 211.7 -13.9L211.2 -15.7Q219.7 -22.6 222.7 -24.5Q225.7 -26.4 227.6 -26.4Q229.4 -26.4 229.4 -24.6Q229.4 -23.4 222.7 -14.8Q215.9 -6.2 215.9 -5.6Q215.9 -4.9 216.3 -4.9Q216.7 -4.9 230 -14.6Q243.2 -24.2 246.1 -24.2Q247 -24.2 247.7 -23.6Q248.5 -22.9 248.5 -22.3Q248.5 -20.9 242.2 -12.8Q235.8 -4.7 235.8 -3.6Q235.8 -2.5 237.3 -2.5Q238.8 -2.5 243.7 -5.8Q252.7 -11.6 260.3 -17.9L262.9 -20Q263.8 -20.6 264.5 -20.6Q265.2 -20.6 265.2 -19.9ZM307.9 -52.9 306.2 -53.4Q306 -53.4 303.6 -51.4Q301.2 -49.4 298.1 -47.2Q295 -44.9 290.5 -42.9Q286.1 -40.9 282.2 -40.9Q273.5 -40.9 273.5 -47.3Q273.5 -52.1 278.6 -59.3Q283.8 -66.6 291.5 -73.2Q299.3 -79.8 309.4 -84.5Q319.6 -89.3 328.3 -89.3Q340.1 -89.3 340.1 -81.2Q340.1 -75 333.1 -63.5Q326 -52.1 317.5 -41.6Q295.1 -13.9 295.1 -7.6Q295.1 -4.2 299.4 -4.2Q308.3 -4.2 325.9 -18.4Q330.2 -29 339.4 -41.9Q348.6 -54.8 357.9 -63.7Q367.2 -72.6 371.9 -72.6Q374.2 -72.6 374.2 -70.4Q374.2 -64.9 360.8 -49.3Q347.5 -33.6 331.3 -19.9Q328.3 -12.5 328.3 -8.3Q328.3 -.7 336.6 -.7Q339.6 -.7 343.9 -3Q348.2 -5.3 349.3 -6.3Q350.3 -7.3 350.6 -7.3Q351 -7.3 351 -6.8Q351 -4.3 344.7 -1.3Q338.4 1.8 332 1.8Q323 1.8 323 -6.6Q323 -10.1 324.5 -14.4Q305.8 -.1 295.6 -.1Q292.6 -.1 290.6 -2Q288.7 -4 288.7 -7Q288.7 -10.1 293.5 -17.3Q298.2 -24.5 305 -33Q311.8 -41.5 318.5 -50.3Q334.7 -71.4 334.7 -80Q334.7 -86.5 325.4 -86.5Q318.2 -86.5 309.7 -82.2Q301.1 -77.9 294.4 -71.9Q287.8 -66 283.3 -59.6Q278.8 -53.2 278.8 -49Q278.8 -44 285.1 -44Q290.2 -44 295.4 -47.3Q300.7 -50.6 304.3 -55Q307.8 -59.3 310 -62.7Q312.2 -66.1 312.6 -67.2Q313 -68.6 315 -68.6Q315.6 -68.6 316.1 -68.2Q316.7 -67.7 316.7 -67Q316.7 -66.4 313.3 -60.8Q309.8 -55.2 309.4 -54.1Q309 -52.9 307.9 -52.9ZM368.4 -68.8Q365 -68.8 353 -54Q340.9 -39 333.7 -25.1Q347.4 -37.3 358.1 -50.4Q368.9 -63.5 368.9 -67.9Q368.9 -68.8 368.4 -68.8ZM333.5 47Q336.4 47 343.1 40.3Q349.8 33.6 355.9 24.1Q362 14.5 362.9 7.9Q350.5 16 341.3 26.1Q332.2 36.2 332.2 45.2Q332.2 47 333.5 47ZM376.1 0.7Q372.1 2.2 366.8 5.5V6.1Q366.8 13.3 359.4 24.1Q352 34.9 343.3 42.5Q334.6 50.2 330.5 50.2Q327.4 50.2 327.4 46.7Q327.4 41.6 330.8 35.7Q334.2 29.8 339.7 24.2Q350.5 13.1 363.1 5.2Q362.5 -1.1 355.1 -1.6Q353.3 -1.6 353.3 -2.6Q353.3 -3 355 -4Q356.6 -5 360.4 -7.3Q364.1 -9.6 369.6 -14.3Q375.1 -19.1 375.1 -21.8Q375.1 -23.2 373.9 -23.2Q371.2 -23.2 363.4 -16.9L359.6 -13.9L359.2 -15.7Q360.6 -16.8 362.4 -18.2Q373.2 -27.1 378.5 -27.1Q381.7 -27.1 381.7 -23.6Q381.7 -16.6 359.9 -4.4Q358.9 -4 358.9 -3.5Q358.9 -3 359.2 -3Q365.2 -1.4 366.5 3.1Q369.2 1.4 372.4 -.1Q375.6 -1.6 376.6 -1.6Q377.5 -1.6 377.5 -.7Q377.5 0.1 376.1 0.7ZM395.2 -1.6Q395.2 -3.4 396.9 -6.2Q398.6 -9.1 398.8 -9.6Q398.9 -10.1 398.5 -10.1Q398.2 -10.1 397.5 -9.4Q396.8 -8.8 390.2 -4.4Q383.5 0 381 0Q379.3 0 379.3 -2.2Q379.3 -4.3 386 -13.3Q392.8 -22.3 395.5 -22.3Q396.1 -22.3 396.7 -21.8Q397.2 -21.2 397.2 -20.9Q397.2 -20.6 391 -13.6Q384.8 -6.5 384.8 -4.4Q384.8 -4 385.3 -4Q387.6 -4 395.2 -10.1Q402.7 -16.2 405.9 -19.6Q409.1 -22.9 410.9 -22.9Q412.7 -22.9 412.7 -21.4Q412.7 -20.4 412 -19.4Q411.2 -18.5 409.3 -16Q407.3 -13.6 405.6 -11.4Q400.9 -5.4 400.9 -3.9Q400.9 -2.4 402.2 -2.4Q403.4 -2.4 408.4 -5.8Q417.5 -11.8 425 -17.9L427.7 -20Q428.5 -20.6 429.1 -20.6Q429.7 -20.6 429.7 -19.9V-19.6Q430.2 -19.6 423.3 -14.3Q416.4 -9 408.5 -3.7Q400.7 1.6 398.6 1.6Q395.2 1.6 395.2 -1.6ZM476.2 -19.6Q450.8 1.6 444.8 1.6Q441.4 1.6 441.4 -1.3Q441.4 -4.2 443.9 -8.2Q446.5 -12.1 449.1 -15.2Q451.7 -18.2 451.7 -18.8Q451.7 -19.4 451.3 -19.4Q440.2 -12 438.1 -10.3Q436 -8.6 431.2 -4.8Q426.5 -1 425 0Q423.6 1 421.9 1Q420.2 1 420.2 -.5Q420.2 -2.2 427 -11Q433.4 -19.9 433.4 -21Q433.4 -21.2 433 -21.2Q432.6 -21.2 422.6 -13.9L422.2 -15.7Q430.7 -22.6 433.7 -24.5Q436.7 -26.4 438.5 -26.4Q440.4 -26.4 440.4 -24.6Q440.4 -23.4 433.6 -14.8Q426.8 -6.2 426.8 -5.6Q426.8 -4.9 427.3 -4.9Q427.7 -4.9 440.9 -14.6Q454.2 -24.2 457.1 -24.2Q457.9 -24.2 458.7 -23.6Q459.5 -22.9 459.5 -22.3Q459.5 -20.9 453.1 -12.8Q446.8 -4.7 446.8 -3.6Q446.8 -2.5 448.3 -2.5Q449.8 -2.5 454.7 -5.8Q463.7 -11.6 471.2 -17.9L473.9 -20Q474.7 -20.6 475.4 -20.6Q476.2 -20.6 476.2 -19.9ZM483 -10.3Q489.7 -10.3 499.1 -17.9L501.1 -17.3Q489.4 -7.4 480.8 -7.4Q479.9 -7.4 479.4 -7.6Q476.2 -3.6 472.3 -1.1Q468.5 1.3 465.6 1.3Q461 1.3 461 -3.8Q461 -8.9 469.6 -17.4Q468.1 -20.9 468.1 -24.7Q468.1 -28.6 470.9 -31Q473.6 -33.4 477.3 -33.4Q481 -33.4 483.5 -31Q486 -28.6 486 -24.1Q486 -17.3 481.6 -10.4Q482 -10.3 483 -10.3ZM479.2 -11.5Q482.9 -17.8 482.9 -22.1Q482.9 -26.5 480.7 -28.6Q478.6 -30.7 476.5 -30.7Q472.3 -30.7 472.3 -26.4Q472.3 -22.1 474.2 -17.8Q476.2 -13.6 479.2 -11.5ZM466 -4.4Q466 -2 469.1 -2Q472.2 -2 477 -8.4Q473.8 -10.1 471.2 -14.3Q466 -8.5 466 -4.4ZM522.6 -19.1 520.7 -19.9Q518.4 -19.9 495.8 -.4Q493.7 1.6 492.7 1.6Q491.6 1.6 491.1 0.8Q490.6 0.1 490.6 -.8Q490.6 -1.7 494.6 -8.9Q498.7 -16.2 498.7 -16.7Q498.7 -17.3 498.2 -17.3Q496.6 -16.4 495.7 -16.4Q494.9 -16.4 494.9 -17Q494.9 -17.5 495.4 -18Q500.4 -22 502.4 -22Q504.4 -22 504.4 -19.7Q504.4 -17.4 501.4 -12.3Q498.4 -7.2 498.4 -6.4Q498.4 -5.5 498.8 -5.5Q499.2 -5.5 499.8 -6Q500.4 -6.5 506.2 -11.5Q525.7 -26.9 527.5 -26.9Q527.6 -26.9 527.6 -26.9Q528.4 -26.9 529.1 -26.4Q529.8 -25.9 529.8 -25Q529.8 -24 527 -21.5Q524.3 -19.1 522.6 -19.1Z"/></svg></span>
 </header>
+<script>
+/* ---------- hero: Martin's Random Tree (github.com/MartinUzunuv/Random-Tree), grown in from the edges toward the signature.
+   The rules are the original's: a point moves at an angle that bends a little every step and leaves its trace;
+   now and then a new point splits off at the same angle, with a bend of its own; a point dies after a while,
+   unless it is the last one; too many points and they all die; and the ink thins as the tree grows.
+   Only the seeds are chosen: from runs that grow long and lean toward the centre, so a tree always reaches the signature.
+   Each tree is worked out once, as soon as the hero has been painted, and handed to the graphics card as a list of
+   short stretches. From then on a frame costs the page almost nothing: it sends one number per tree, how far the
+   tree has grown, and the card works out which stretches exist yet and how thick each has become. A stretch
+   thickens as it ages, the way a tree's wood does, so the tips are always fine and the trunk fills out last.
+   A wide hero grows several trees, one after another; a phone grows one, from the bottom.
+   Without a graphics card to draw on, the finished trees are drawn once and faded in. ---------- */
+(function(){
+  const box=document.querySelector('.hero .trees');
+  const cv=box&&document.createElement('canvas');
+  if(!cv||!cv.getContext||!window.Float32Array)return;
+  box.appendChild(cv);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LIFE=100, SPLIT=.019, SIZE=10, THIN=.992, MAX=6000, END=525, BLOCK=6, FINE=.5, INK=[36,64,214];
+  /* THIN is a touch keener than the original's .993 and FINE, the finest a twig is drawn, is counted in the screen's own dots:
+     on any screen the tips go under one dot and come out faint and soft, not as a solid line.
+     END is 25 steps past the original's 500, one more round of splitting, so the crown ends in an extra layer of fine twigs;
+     a tree is still sized by its first 500 steps, so that layer reaches a little past where the tree stood */
+  const q=new URLSearchParams(location.search);
+  /* pace: the trunk comes in quickly, the crown opens slowly and settles; the next tree starts a beat after the one before */
+  const GROW=4600, GAP=500, TREES=4, ease=u=>1-Math.pow(1-u,2.2);
+  /* [seed, how far that tree reaches in steps, how far it spreads sideways as a share of that]: found by running the rules offline */
+  const SEEDS=[[1994,505,.32],[4041,510,.43],[2219,478,.45],[2242,494,.45],[4081,505,.46],[5213,498,.47],[5523,502,.47],[529,468,.48],[2463,498,.48],[2556,508,.49],[3871,464,.49],[15977,508,.31],[21572,499,.36],[25114,504,.38],[20007,498,.39],[13767,482,.4],[17051,487,.41],[19498,439,.41],[21677,493,.41],[6415,501,.42],[13179,499,.42],[19373,465,.42],[14609,483,.43],[16596,501,.43],[18538,491,.43],[20399,479,.43],[15035,494,.44],[15093,483,.45],[25925,486,.45],[11903,505,.46],[12926,509,.46],[15729,505,.46],[18109,496,.46],[18820,485,.46],[23369,498,.46],[24207,464,.46],[8364,489,.47],[17290,464,.47],[22931,506,.47],[7560,500,.48],[14771,443,.48],[19050,501,.48],[21541,503,.48],[24764,487,.48],[6730,487,.49],[10075,501,.49],[11269,500,.49],[14508,497,.49],[19359,495,.49],[22621,485,.49],[23080,499,.49]];
+  /* the same rules and the same three numbers, from runs whose first split comes within 40 steps and that never fall back
+     to a single point after 60: a wide hero uses these, so its trees fork close to the corner they grow from */
+  const EARLY=[[6415,501,.42],[6730,487,.49],[9544,492,.5],[10075,501,.49],[15093,483,.45],[15181,504,.5],[21541,503,.48],[21572,499,.36],[22621,485,.49],[27135,471,.48],[35584,507,.45],[36493,513,.5],[39129,495,.48],[41780,476,.46],[42111,476,.5],[45750,477,.5],[47015,508,.48],[47069,502,.49],[48967,497,.47],[52348,504,.35],[54838,488,.49],[59843,474,.49],[60968,463,.45],[63780,501,.49],[67270,503,.43],[70122,502,.49],[73141,502,.49],[76963,499,.47],[77710,481,.42],[87501,470,.48],[87920,491,.45],[91426,508,.48],[95914,491,.43],[101711,454,.45],[106988,509,.46],[112196,489,.47],[117215,465,.46],[118917,505,.45],[119748,493,.36],[121714,498,.44],[121936,486,.42],[128834,511,.47],[129775,474,.49],[130710,503,.45],[135318,476,.41],[137163,482,.47],[138797,480,.48],[139623,503,.47],[140599,498,.45],[155025,503,.49],[155962,503,.47],[157555,471,.43],[157895,505,.45],[164468,513,.46],[166877,493,.39],[170765,505,.48],[171608,502,.48],[173471,485,.44],[175033,506,.5],[179121,509,.47],[181032,500,.48],[181296,510,.49],[182266,495,.45],[186119,461,.44],[187040,508,.49],[187440,470,.48],[188168,463,.42],[191993,480,.35],[197062,500,.47],[202471,475,.46],[204219,470,.38],[209251,491,.49],[209376,479,.49]];
+  const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+  /* run the rules to the end, exactly as in the original, and keep the trace as stretches of up to BLOCK steps
+     (a point bends so gently that a straight stretch is true to its path). A stretch is eight numbers:
+     where it starts and ends, which way the path heads at each end, and the step at which each end was laid down,
+     the last one negative when the point stops there. upto[n] is how many stretches exist after step n. */
+  function work(seed){
+    const r=rng(seed[0]), out=[], upto=[0];
+    const newPt=(x,y,a,n)=>{const da=r()*.04-.02; return {x,y,a,t:0,da,bx:x,by:y,ba:a+da/2,bn:n}};
+    let pts=[newPt(0,0,0,0)], far=0, arriveAt=END, end=0;
+    for(let n=1;n<=END;n++){
+      for(let i=0;i<pts.length;i++){const p=pts[i]; p.t++; p.a+=p.da; p.x+=Math.cos(p.a); p.y+=Math.sin(p.a);
+        if(r()<SPLIT) pts.push(newPt(p.x,p.y,p.a,n-1));
+        if(p.x>far) far=p.x}
+      if(far>=seed[1]*.42&&arriveAt===END) arriveAt=n;
+      const alive=pts.filter(p=>p.t<=LIFE), keep=alive.length?null:pts[pts.length-1], next=keep?[keep]:alive;
+      const stop=n===END||next.length>MAX, close=stop||n%BLOCK===0;
+      for(const p of pts){const dies=p.t>LIFE&&p!==keep;
+        if(close||dies){const an=p.a+p.da/2; out.push(p.bx,p.by,p.x,p.y,p.ba,an,p.bn,dies||stop?-n:n); p.bx=p.x; p.by=p.y; p.ba=an; p.bn=n}}
+      upto[n]=out.length/8; end=n; pts=next; if(stop) break;
+    }
+    return {data:new Float32Array(out),upto,arriveAt:Math.min(arriveAt,end),end};
+  }
+
+  /* a different set on every visit; ?tree=4081,13179 shows the same trees again, ?trees=3 changes how many */
+  const trees=[];
+  function choose(){
+    const wide=box.clientWidth>=box.clientHeight*.9, n=wide?Math.min(4,Math.max(1,+q.get('trees')||TREES)):1;
+    const asked=(q.get('tree')||'').split(',').map(Number), pool=(wide?EARLY:SEEDS).slice();
+    for(let i=0;i<n;i++){
+      const seed=SEEDS.concat(EARLY).find(s=>s[0]===asked[i])||pool[Math.floor(Math.random()*pool.length)], j=pool.indexOf(seed);
+      if(j>=0) pool.splice(j,1);
+      trees.push({seed, flip:Math.random()<.5?-1:1, delay:i*GAP, now:0});
+    }
+  }
+
+  /* where each tree stands in a wide hero, for one to four trees: its root on the edge and the point its farthest tip
+     reaches (both as shares of the hero), then the room it has to either side (as a share of the hero's height).
+     A tall hero has one tree, from the bottom. */
+  const WIDE=[
+    [[0,.5,.6,.5,.47]],
+    [[0,.58,.47,.49,.35],[1,.42,.53,.51,.35]],
+    [[0,.57,.42,.5,.32],[1,.43,.58,.5,.32],[.5,1,.5,.46,.22]],
+    [[0,1,.42,.56,.36],[1,0,.58,.44,.36],[1,1,.58,.56,.36],[0,0,.42,.44,.36]]
+  ];
+  const places=(n,W,H)=>W<H*.9?[[.5,1,.5,.4,W*.62]]:WIDE[n-1].map(p=>[p[0],p[1],p[2],p[3],p[4]*H]);
+
+  /* one canvas over the whole hero; soft lowers its sharpness on a computer that turns out to be slow */
+  let W=0, H=0, dpr=1, soft=1;
+  function fit(again){
+    const w=box.clientWidth, h=box.clientHeight, sharp=Math.min(2,devicePixelRatio||1);
+    const d=Math.min(Math.max(Math.min(1,sharp),sharp*soft),Math.sqrt(8e6/(w*h||1)));
+    if(!w||!h||(!again&&w===W&&h===H&&d===dpr)) return false;
+    W=w; H=h; dpr=d; cv.width=Math.round(w*d); cv.height=Math.round(h*d);
+    const P=places(trees.length,W,H);
+    trees.forEach((t,i)=>{const p=P[i]; if(!p){t.M=null;return}
+      const x0=p[0]*W, y0=p[1]*H, dx=p[2]*W-x0, dy=p[3]*H-y0, len=Math.hypot(dx,dy), c=dx/len, s=dy/len;
+      const k=t.k=Math.min(len/t.seed[1],p[4]/(t.seed[1]*t.seed[2])), r0=SIZE*k/2; /* the trunk's end sits just past the edge */
+      t.M=[k*c,k*s,-t.flip*k*s,t.flip*k*c,x0-c*r0,y0-s*r0]});
+    return true;
+  }
+
+  /* the graphics card's part. Every stretch is a four-cornered strip. Its ends lean with the path, so neighbouring
+     stretches meet edge to edge with nothing doubled and nothing missing; where a point stops, or has only got part
+     of the way along, the end is rounded. The edge is softened by how much of each pixel the ink covers. */
+  const VS='attribute vec2 c;attribute vec4 p,g;uniform vec4 m;uniform vec2 o,res;uniform vec3 w;varying vec3 v;'+
+    'void main(){float t1=abs(g.w),f=clamp((w.x-g.z)/(t1-g.z),0.,1.),e=c.x*f;'+   /* f: how much of the stretch exists yet */
+    'float r=.5*max(w.z,w.y*pow('+THIN+','+END+'.-w.x+mix(g.z,t1,e)));'+          /* half width, by the age of this end */
+    'float an=mix(g.x,g.y,e),cap=c.x*max(step(f,.9999),step(g.w,0.));mat2 l=mat2(m.xy,m.zw);'+
+    'vec2 u=normalize(l*vec2(cos(an),sin(an))),s=l*mix(p.xy,p.zw,e)+o+vec2(-u.y,u.x)*c.y*(r+1.)+u*cap*(r+1.);'+
+    'v=vec3(c.y*(r+1.),mix(-length(l*(p.zw-p.xy))*f,cap*(r+1.),c.x),r);'+
+    'gl_Position=f>0.?vec4(s.x/res.x*2.-1.,1.-s.y/res.y*2.,0.,1.):vec4(2.,2.,0.,1.);}';
+  const FS='precision mediump float;uniform vec3 ink;varying vec3 v;'+
+    'void main(){float d=length(vec2(v.x,max(v.y,0.))),a=clamp(min(d+.5,v.z)-max(d-.5,-v.z),0.,1.);gl_FragColor=vec4(ink*a,a);}';
+  let gl=null, inst=null, U=null, flat=null;
+  function setup(){
+    const opt={alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true};
+    let x=cv.getContext('webgl2',opt), e=x;
+    if(!x){x=cv.getContext('webgl',opt); e=x&&x.getExtension('ANGLE_instanced_arrays'); if(!e) return false}
+    const sh=(type,src)=>{const s=x.createShader(type); x.shaderSource(s,src); x.compileShader(s); return s};
+    const pr=x.createProgram(); x.attachShader(pr,sh(x.VERTEX_SHADER,VS)); x.attachShader(pr,sh(x.FRAGMENT_SHADER,FS));
+    ['c','p','g'].forEach((n,i)=>x.bindAttribLocation(pr,i,n)); x.linkProgram(pr);
+    if(!x.getProgramParameter(pr,x.LINK_STATUS)) return false;
+    x.useProgram(pr); U={}; for(const n of ['m','o','res','w','ink']) U[n]=x.getUniformLocation(pr,n);
+    x.uniform3f(U.ink,INK[0]/255,INK[1]/255,INK[2]/255);
+    x.bindBuffer(x.ARRAY_BUFFER,x.createBuffer()); x.bufferData(x.ARRAY_BUFFER,new Float32Array([0,-1,0,1,1,-1,1,1]),x.STATIC_DRAW);
+    x.enableVertexAttribArray(0); x.vertexAttribPointer(0,2,x.FLOAT,false,0,0);
+    for(const t of trees){t.buf=x.createBuffer(); x.bindBuffer(x.ARRAY_BUFFER,t.buf); x.bufferData(x.ARRAY_BUFFER,t.data,x.STATIC_DRAW)}
+    for(const i of [1,2]){x.enableVertexAttribArray(i); e===x?x.vertexAttribDivisor(i,1):e.vertexAttribDivisorANGLE(i,1)}
+    x.enable(x.BLEND); x.blendFunc(x.ONE,x.ONE_MINUS_SRC_ALPHA); x.clearColor(0,0,0,0);
+    gl=x; inst=e===x?(n=>x.drawArraysInstanced(x.TRIANGLE_STRIP,0,4,n)):(n=>e.drawArraysInstancedANGLE(x.TRIANGLE_STRIP,0,4,n));
+    return true;
+  }
+  /* every tree as far as it has grown: t.now counts steps, and may stand between two */
+  function draw(){
+    if(!gl) return still();
+    gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(U.res,cv.width,cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+    for(const t of trees){ if(!t.M||t.now<=0) continue;
+      const m=t.M, n=t.upto[Math.min(t.end,(Math.floor(t.now/BLOCK)+1)*BLOCK)];
+      gl.uniform4f(U.m,m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr); gl.uniform2f(U.o,m[4]*dpr,m[5]*dpr);
+      gl.uniform3f(U.w,t.now,SIZE*t.k*dpr*Math.pow(THIN,t.end-END),FINE);
+      gl.bindBuffer(gl.ARRAY_BUFFER,t.buf); gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,0); gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);
+      inst(n)}
+  }
+  /* no graphics card: the finished trees, drawn the plain way, one stroke for the stretches of each BLOCK steps */
+  function still(){
+    flat=flat||cv.getContext('2d'); if(!flat) return;
+    flat.setTransform(1,0,0,1,0,0); flat.clearRect(0,0,cv.width,cv.height); flat.lineCap='round'; flat.strokeStyle='rgb('+INK+')';
+    for(const t of trees){ if(!t.M) continue;
+      const m=t.M, d=t.data; flat.setTransform(m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr,m[4]*dpr,m[5]*dpr);
+      for(let i=0;i<d.length;){const b=Math.ceil(Math.abs(d[i+7])/BLOCK); flat.beginPath();
+        for(;i<d.length&&Math.ceil(Math.abs(d[i+7])/BLOCK)===b;i+=8){flat.moveTo(d[i],d[i+1]); flat.lineTo(d[i+2],d[i+3])}
+        flat.lineWidth=Math.max(FINE/dpr,SIZE*t.k*Math.pow(THIN,(b-.5)*BLOCK))/t.k; flat.stroke()}}
+  }
+
+  const whole=()=>{for(const t of trees) t.now=t.end; draw()};
+
+  /* growth follows the clock, not the frames, so a slow computer shows fewer frames of the same movement.
+     If most frames come late, the canvas is made less sharp, which is the one thing here that costs the card work. */
+  let growing=false;
+  function grow(){
+    const t0=performance.now(); let last=t0, seen=0, late=0; growing=true;
+    const frame=t=>{
+      if(!gl) return;
+      const dt=t-last; last=t;
+      if(dt<200){seen++; if(dt>24) late++}   /* a longer wait means the tab was away, not that the computer is slow */
+      if(seen>=40){if(late>seen/2&&soft>.5&&dpr>1){soft*=.7; fit()} seen=late=0}
+      let busy=false;
+      for(const tr of trees){
+        const u=(t-t0-tr.delay)/GROW; tr.now=u<=0?0:u>=1?tr.end:tr.end*ease(u);
+        if(u<1) busy=true;
+      }
+      draw();
+      if(busy) requestAnimationFrame(frame); else growing=false;
+    };
+    requestAnimationFrame(frame);
+  }
+  async function start(){
+    try{choose(); for(const t of trees){await new Promise(r=>setTimeout(r)); Object.assign(t,work(t.seed))} fit()}catch(e){return}
+    let card=false; try{card=setup()}catch(e){}
+    if(!card){gl=null; whole(); cv.animate&&cv.animate({opacity:[0,1]},{duration:1600,easing:'ease'})}
+    else if(reduce||scrollY>innerHeight)whole();
+    else grow();
+    addEventListener('resize',()=>{if(fit()&&!growing) draw()});
+    /* a graphics card can drop what it was given, when the computer sleeps for instance: hand it over again */
+    cv.addEventListener('webglcontextlost',e=>{e.preventDefault(); gl=null; growing=false});
+    cv.addEventListener('webglcontextrestored',()=>{try{if(setup()){fit(true); whole()}}catch(e){}});
+  }
+
+  /* right after the first paint, next to the signature: whoever opens the page sees at once that something happens.
+     It used to wait for the whole page and its fonts, which on a phone left the hero empty for seconds (26 Dec 2026) */
+  const seen=()=>new Promise(r=>{if(!document.hidden)return r();
+    const h=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',h);r()}};
+    document.addEventListener('visibilitychange',h)});
+  seen().then(()=>requestAnimationFrame(()=>setTimeout(start)));
+})();
+</script>
 
 <!-- the portrait: to change the photo, replace brands/martin-uzunov.jpg with another 4:5 picture (960 x 1200 is plenty) -->
 <div class="meet">
@@ -934,7 +1126,7 @@
 </section>
 
 <div class="vista" aria-hidden="true"><img src="brands/sofia-vitosha.webp" width="2000" height="714" loading="lazy" decoding="async" alt=""></div>
-<footer class="foot"><div><span class="sig" data-signature></span><span data-i18n="copy">© 2026 Martin Uzunov</span></div><span data-i18n="signed">Written and signed in Sofia</span></footer>
+<footer class="foot"><canvas class="life" aria-hidden="true"></canvas><div><span class="sig" data-signature></span><span data-i18n="copy">© 2026 Martin Uzunov</span></div><span data-i18n="signed">Written and signed in Sofia</span></footer>
 
 <script>
 (function(){
@@ -1064,7 +1256,9 @@
   const wrap=document.getElementById('chapters'), svg=document.getElementById('ink'), path=document.getElementById('inkpath');
   const tip=document.getElementById('tip'), glow=document.getElementById('tipglow');
   const chs=[...wrap.querySelectorAll('.ch')];
-  let samples=[], total=0, marks=[];
+  let samples=[], total=0, marks=[], asked=0;
+  /* once per frame, however many pictures and fonts arrive in it */
+  const rebuild=()=>{if(!asked)asked=requestAnimationFrame(()=>{asked=0;build()})};
   function build(){
     const wr=wrap.getBoundingClientRect();
     svg.setAttribute('viewBox',`0 0 ${wr.width} ${wr.height}`);
@@ -1075,22 +1269,28 @@
     const swing=(a,b,s)=>{const k=Math.min(1,(b.y-a.y)*.45/hy);return[a,{x:a.x+s*hx*k,y:a.y+hy*k},{x:b.x+s*hx*k,y:b.y-hy*k},b]};
     // the pen is already moving as it comes in: the second half of one more swing
     const [a,b,c,e]=swing({x:marks[0].x,y:marks[0].y-2*lead},marks[0],-1);
-    let d=`M${(a.x+3*b.x+3*c.x+e.x)/8} ${(a.y+3*b.y+3*c.y+e.y)/8} C${(b.x+2*c.x+e.x)/4} ${(b.y+2*c.y+e.y)/4} ${(c.x+e.x)/2} ${(c.y+e.y)/2} ${e.x} ${e.y}`;
-    for(let i=0;i<marks.length-1;i++){const [,p,q,r]=swing(marks[i],marks[i+1],i%2?-1:1);
-      d+=` C${p.x} ${p.y} ${q.x} ${q.y} ${r.x} ${r.y}`}
-    path.setAttribute('d',d);
-    total=path.getTotalLength(); path.style.strokeDasharray=total;
-    samples=[]; for(let l=0;l<=total;l+=5) samples.push([l,path.getPointAtLength(l).y]);
-    samples.push([total,path.getPointAtLength(total).y]);
+    const o={x:(a.x+3*b.x+3*c.x+e.x)/8,y:(a.y+3*b.y+3*c.y+e.y)/8};
+    const curves=[[o,{x:(b.x+2*c.x+e.x)/4,y:(b.y+2*c.y+e.y)/4},{x:(c.x+e.x)/2,y:(c.y+e.y)/2},e]];
+    for(let i=0;i<marks.length-1;i++) curves.push(swing(marks[i],marks[i+1],i%2?-1:1));
+    path.setAttribute('d',`M${o.x} ${o.y}`+curves.map(([,p,q,r])=>` C${p.x} ${p.y} ${q.x} ${q.y} ${r.x} ${r.y}`).join(''));
+    // how far along the line every few pixels of it are, worked out here: getPointAtLength walks the whole line for
+    // each point, and thousands of them froze a phone for seconds
+    total=0; samples=[[0,o.x,o.y]];
+    for(const [p0,p1,p2,p3] of curves){const n=Math.max(8,Math.ceil((p3.y-p0.y)/5)); let x=p0.x,y=p0.y;
+      for(let i=1;i<=n;i++){const u=i/n,v=1-u,A=v*v*v,B=3*v*v*u,C=3*v*u*u,D=u*u*u;
+        const nx=A*p0.x+B*p1.x+C*p2.x+D*p3.x, ny=A*p0.y+B*p1.y+C*p2.y+D*p3.y;
+        total+=Math.hypot(nx-x,ny-y); x=nx; y=ny; samples.push([total,x,y])}}
+    path.setAttribute('pathLength',total); path.style.strokeDasharray=total;
     story();
     buildWeekend();
   }
   function story(){
     if(!total) return;
     const target=reduce?Infinity:innerHeight*.62-wrap.getBoundingClientRect().top;
-    let L=0; for(const [l,y] of samples){if(y<=target)L=l;else break}
+    let i=0; while(i<samples.length-1&&samples[i+1][2]<=target) i++;
+    const s=samples[i], n=samples[i+1], f=n&&target>s[2]?(target-s[2])/(n[2]-s[2]):0, at=k=>n?s[k]+(n[k]-s[k])*f:s[k], L=at(0);
     path.style.strokeDashoffset=total-L;
-    const pt=path.getPointAtLength(L), live=L>0&&L<total;
+    const pt={x:at(1),y:at(2)}, live=L>0&&L<total;
     tip.setAttribute('cx',pt.x); tip.setAttribute('cy',pt.y); glow.setAttribute('cx',pt.x); glow.setAttribute('cy',pt.y);
     tip.setAttribute('opacity',live?1:0); glow.setAttribute('opacity',live?.14:0);
     chs.forEach((c,i)=>c.classList.toggle('on',marks[i].y<=target+1));
@@ -1099,7 +1299,7 @@
   // the line follows the page while a chapter unfolds
   function follow(ms){const t0=performance.now();(function f(){build();if(performance.now()-t0<ms)requestAnimationFrame(f)})()}
   document.querySelectorAll('.more').forEach(d=>d.addEventListener('toggle',()=>follow(reduce?50:700)));
-  wrap.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',build)});
+  wrap.querySelectorAll('img').forEach(i=>{if(!i.complete)i.addEventListener('load',rebuild)});
 
   /* ---------- seen once: the weekend, the savings, the advantage list ---------- */
   function once(el,cls,th){if(reduce){el.classList.add(cls);return}
@@ -1293,7 +1493,7 @@
     document.querySelectorAll('a[data-en]').forEach(a=>{a.href=a.dataset[l]});
     try{localStorage.setItem('mu-lang',l)}catch(e){}
     splitLetter(); letter(); syncSave(); thumb();
-    if(document.fonts) document.fonts.ready.then(()=>{build();thumb()}); build();
+    rebuild();
   }
   langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
   let start=new URLSearchParams(location.search).get('lang');
@@ -1305,205 +1505,12 @@
   addEventListener('resize',()=>{const w=innerWidth,h=innerHeight;
     if(w!==lastW||(w>=720&&h!==lastH)){build();thumb()} else {letter();story();weekendScroll()}
     lastW=w;lastH=h});
-  addEventListener('load',build);
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();thumb()});
-  build(); letter();
+  addEventListener('load',rebuild);
+  if(document.fonts) document.fonts.addEventListener('loadingdone',()=>{rebuild();thumb()});
+  rebuild(); letter();
 })();
 </script>
-<script>
-/* ---------- hero: Martin's Random Tree (github.com/MartinUzunuv/Random-Tree), grown in from the edges toward the signature.
-   The rules are the original's: a point moves at an angle that bends a little every step and leaves its trace;
-   now and then a new point splits off at the same angle, with a bend of its own; a point dies after a while,
-   unless it is the last one; too many points and they all die; and the ink thins as the tree grows.
-   Only the seeds are chosen: from runs that grow long and lean toward the centre, so a tree always reaches the signature.
-   Each tree is worked out once, after the page has finished loading, and handed to the graphics card as a list of
-   short stretches. From then on a frame costs the page almost nothing: it sends one number per tree, how far the
-   tree has grown, and the card works out which stretches exist yet and how thick each has become. A stretch
-   thickens as it ages, the way a tree's wood does, so the tips are always fine and the trunk fills out last.
-   A wide hero grows several trees, one after another; a phone grows one, from the bottom.
-   Without a graphics card to draw on, the finished trees are drawn once and faded in. ---------- */
-(function(){
-  const box=document.querySelector('.hero .trees'), host=document.querySelector('.hero-sig');
-  const cv=box&&document.createElement('canvas');
-  if(!cv||!cv.getContext||!window.Float32Array){if(host)host.dataset.sign='load';return}
-  box.appendChild(cv);
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const LIFE=100, SPLIT=.019, SIZE=10, THIN=.992, MAX=6000, END=525, BLOCK=6, FINE=.5, INK=[36,64,214];
-  /* THIN is a touch keener than the original's .993 and FINE, the finest a twig is drawn, is counted in the screen's own dots:
-     on any screen the tips go under one dot and come out faint and soft, not as a solid line.
-     END is 25 steps past the original's 500, one more round of splitting, so the crown ends in an extra layer of fine twigs;
-     a tree is still sized by its first 500 steps, so that layer reaches a little past where the tree stood */
-  const q=new URLSearchParams(location.search);
-  /* pace: the trunk comes in quickly, the crown opens slowly and settles; the next tree starts a beat after the one before */
-  const GROW=5600, GAP=700, TREES=4, ease=u=>1-Math.pow(1-u,2.2);
-  /* [seed, how far that tree reaches in steps, how far it spreads sideways as a share of that]: found by running the rules offline */
-  const SEEDS=[[1994,505,.32],[4041,510,.43],[2219,478,.45],[2242,494,.45],[4081,505,.46],[5213,498,.47],[5523,502,.47],[529,468,.48],[2463,498,.48],[2556,508,.49],[3871,464,.49],[15977,508,.31],[21572,499,.36],[25114,504,.38],[20007,498,.39],[13767,482,.4],[17051,487,.41],[19498,439,.41],[21677,493,.41],[6415,501,.42],[13179,499,.42],[19373,465,.42],[14609,483,.43],[16596,501,.43],[18538,491,.43],[20399,479,.43],[15035,494,.44],[15093,483,.45],[25925,486,.45],[11903,505,.46],[12926,509,.46],[15729,505,.46],[18109,496,.46],[18820,485,.46],[23369,498,.46],[24207,464,.46],[8364,489,.47],[17290,464,.47],[22931,506,.47],[7560,500,.48],[14771,443,.48],[19050,501,.48],[21541,503,.48],[24764,487,.48],[6730,487,.49],[10075,501,.49],[11269,500,.49],[14508,497,.49],[19359,495,.49],[22621,485,.49],[23080,499,.49]];
-  /* the same rules and the same three numbers, from runs whose first split comes within 40 steps and that never fall back
-     to a single point after 60: a wide hero uses these, so its trees fork close to the corner they grow from */
-  const EARLY=[[6415,501,.42],[6730,487,.49],[9544,492,.5],[10075,501,.49],[15093,483,.45],[15181,504,.5],[21541,503,.48],[21572,499,.36],[22621,485,.49],[27135,471,.48],[35584,507,.45],[36493,513,.5],[39129,495,.48],[41780,476,.46],[42111,476,.5],[45750,477,.5],[47015,508,.48],[47069,502,.49],[48967,497,.47],[52348,504,.35],[54838,488,.49],[59843,474,.49],[60968,463,.45],[63780,501,.49],[67270,503,.43],[70122,502,.49],[73141,502,.49],[76963,499,.47],[77710,481,.42],[87501,470,.48],[87920,491,.45],[91426,508,.48],[95914,491,.43],[101711,454,.45],[106988,509,.46],[112196,489,.47],[117215,465,.46],[118917,505,.45],[119748,493,.36],[121714,498,.44],[121936,486,.42],[128834,511,.47],[129775,474,.49],[130710,503,.45],[135318,476,.41],[137163,482,.47],[138797,480,.48],[139623,503,.47],[140599,498,.45],[155025,503,.49],[155962,503,.47],[157555,471,.43],[157895,505,.45],[164468,513,.46],[166877,493,.39],[170765,505,.48],[171608,502,.48],[173471,485,.44],[175033,506,.5],[179121,509,.47],[181032,500,.48],[181296,510,.49],[182266,495,.45],[186119,461,.44],[187040,508,.49],[187440,470,.48],[188168,463,.42],[191993,480,.35],[197062,500,.47],[202471,475,.46],[204219,470,.38],[209251,491,.49],[209376,479,.49]];
-  const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-
-  /* run the rules to the end, exactly as in the original, and keep the trace as stretches of up to BLOCK steps
-     (a point bends so gently that a straight stretch is true to its path). A stretch is eight numbers:
-     where it starts and ends, which way the path heads at each end, and the step at which each end was laid down,
-     the last one negative when the point stops there. upto[n] is how many stretches exist after step n. */
-  function work(seed){
-    const r=rng(seed[0]), out=[], upto=[0];
-    const newPt=(x,y,a,n)=>{const da=r()*.04-.02; return {x,y,a,t:0,da,bx:x,by:y,ba:a+da/2,bn:n}};
-    let pts=[newPt(0,0,0,0)], far=0, arriveAt=END, end=0;
-    for(let n=1;n<=END;n++){
-      for(let i=0;i<pts.length;i++){const p=pts[i]; p.t++; p.a+=p.da; p.x+=Math.cos(p.a); p.y+=Math.sin(p.a);
-        if(r()<SPLIT) pts.push(newPt(p.x,p.y,p.a,n-1));
-        if(p.x>far) far=p.x}
-      if(far>=seed[1]*.42&&arriveAt===END) arriveAt=n;
-      const alive=pts.filter(p=>p.t<=LIFE), keep=alive.length?null:pts[pts.length-1], next=keep?[keep]:alive;
-      const stop=n===END||next.length>MAX, close=stop||n%BLOCK===0;
-      for(const p of pts){const dies=p.t>LIFE&&p!==keep;
-        if(close||dies){const an=p.a+p.da/2; out.push(p.bx,p.by,p.x,p.y,p.ba,an,p.bn,dies||stop?-n:n); p.bx=p.x; p.by=p.y; p.ba=an; p.bn=n}}
-      upto[n]=out.length/8; end=n; pts=next; if(stop) break;
-    }
-    return {data:new Float32Array(out),upto,arriveAt:Math.min(arriveAt,end),end};
-  }
-
-  /* a different set on every visit; ?tree=4081,13179 shows the same trees again, ?trees=3 changes how many */
-  const trees=[];
-  function choose(){
-    const wide=box.clientWidth>=box.clientHeight*.9, n=wide?Math.min(4,Math.max(1,+q.get('trees')||TREES)):1;
-    const asked=(q.get('tree')||'').split(',').map(Number), pool=(wide?EARLY:SEEDS).slice();
-    for(let i=0;i<n;i++){
-      const seed=SEEDS.concat(EARLY).find(s=>s[0]===asked[i])||pool[Math.floor(Math.random()*pool.length)], j=pool.indexOf(seed);
-      if(j>=0) pool.splice(j,1);
-      trees.push({seed, flip:Math.random()<.5?-1:1, delay:i*GAP, now:0});
-    }
-  }
-
-  /* where each tree stands in a wide hero, for one to four trees: its root on the edge and the point its farthest tip
-     reaches (both as shares of the hero), then the room it has to either side (as a share of the hero's height).
-     A tall hero has one tree, from the bottom. */
-  const WIDE=[
-    [[0,.5,.6,.5,.47]],
-    [[0,.58,.47,.49,.35],[1,.42,.53,.51,.35]],
-    [[0,.57,.42,.5,.32],[1,.43,.58,.5,.32],[.5,1,.5,.46,.22]],
-    [[0,1,.42,.56,.36],[1,0,.58,.44,.36],[1,1,.58,.56,.36],[0,0,.42,.44,.36]]
-  ];
-  const places=(n,W,H)=>W<H*.9?[[.5,1,.5,.4,W*.62]]:WIDE[n-1].map(p=>[p[0],p[1],p[2],p[3],p[4]*H]);
-
-  /* one canvas over the whole hero; soft lowers its sharpness on a computer that turns out to be slow */
-  let W=0, H=0, dpr=1, soft=1;
-  function fit(again){
-    const w=box.clientWidth, h=box.clientHeight, sharp=Math.min(2,devicePixelRatio||1);
-    const d=Math.min(Math.max(Math.min(1,sharp),sharp*soft),Math.sqrt(8e6/(w*h||1)));
-    if(!w||!h||(!again&&w===W&&h===H&&d===dpr)) return false;
-    W=w; H=h; dpr=d; cv.width=Math.round(w*d); cv.height=Math.round(h*d);
-    const P=places(trees.length,W,H);
-    trees.forEach((t,i)=>{const p=P[i]; if(!p){t.M=null;return}
-      const x0=p[0]*W, y0=p[1]*H, dx=p[2]*W-x0, dy=p[3]*H-y0, len=Math.hypot(dx,dy), c=dx/len, s=dy/len;
-      const k=t.k=Math.min(len/t.seed[1],p[4]/(t.seed[1]*t.seed[2])), r0=SIZE*k/2; /* the trunk's end sits just past the edge */
-      t.M=[k*c,k*s,-t.flip*k*s,t.flip*k*c,x0-c*r0,y0-s*r0]});
-    return true;
-  }
-
-  /* the graphics card's part. Every stretch is a four-cornered strip. Its ends lean with the path, so neighbouring
-     stretches meet edge to edge with nothing doubled and nothing missing; where a point stops, or has only got part
-     of the way along, the end is rounded. The edge is softened by how much of each pixel the ink covers. */
-  const VS='attribute vec2 c;attribute vec4 p,g;uniform vec4 m;uniform vec2 o,res;uniform vec3 w;varying vec3 v;'+
-    'void main(){float t1=abs(g.w),f=clamp((w.x-g.z)/(t1-g.z),0.,1.),e=c.x*f;'+   /* f: how much of the stretch exists yet */
-    'float r=.5*max(w.z,w.y*pow('+THIN+','+END+'.-w.x+mix(g.z,t1,e)));'+          /* half width, by the age of this end */
-    'float an=mix(g.x,g.y,e),cap=c.x*max(step(f,.9999),step(g.w,0.));mat2 l=mat2(m.xy,m.zw);'+
-    'vec2 u=normalize(l*vec2(cos(an),sin(an))),s=l*mix(p.xy,p.zw,e)+o+vec2(-u.y,u.x)*c.y*(r+1.)+u*cap*(r+1.);'+
-    'v=vec3(c.y*(r+1.),mix(-length(l*(p.zw-p.xy))*f,cap*(r+1.),c.x),r);'+
-    'gl_Position=f>0.?vec4(s.x/res.x*2.-1.,1.-s.y/res.y*2.,0.,1.):vec4(2.,2.,0.,1.);}';
-  const FS='precision mediump float;uniform vec3 ink;varying vec3 v;'+
-    'void main(){float d=length(vec2(v.x,max(v.y,0.))),a=clamp(min(d+.5,v.z)-max(d-.5,-v.z),0.,1.);gl_FragColor=vec4(ink*a,a);}';
-  let gl=null, inst=null, U=null, flat=null;
-  function setup(){
-    const opt={alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true};
-    let x=cv.getContext('webgl2',opt), e=x;
-    if(!x){x=cv.getContext('webgl',opt); e=x&&x.getExtension('ANGLE_instanced_arrays'); if(!e) return false}
-    const sh=(type,src)=>{const s=x.createShader(type); x.shaderSource(s,src); x.compileShader(s); return s};
-    const pr=x.createProgram(); x.attachShader(pr,sh(x.VERTEX_SHADER,VS)); x.attachShader(pr,sh(x.FRAGMENT_SHADER,FS));
-    ['c','p','g'].forEach((n,i)=>x.bindAttribLocation(pr,i,n)); x.linkProgram(pr);
-    if(!x.getProgramParameter(pr,x.LINK_STATUS)) return false;
-    x.useProgram(pr); U={}; for(const n of ['m','o','res','w','ink']) U[n]=x.getUniformLocation(pr,n);
-    x.uniform3f(U.ink,INK[0]/255,INK[1]/255,INK[2]/255);
-    x.bindBuffer(x.ARRAY_BUFFER,x.createBuffer()); x.bufferData(x.ARRAY_BUFFER,new Float32Array([0,-1,0,1,1,-1,1,1]),x.STATIC_DRAW);
-    x.enableVertexAttribArray(0); x.vertexAttribPointer(0,2,x.FLOAT,false,0,0);
-    for(const t of trees){t.buf=x.createBuffer(); x.bindBuffer(x.ARRAY_BUFFER,t.buf); x.bufferData(x.ARRAY_BUFFER,t.data,x.STATIC_DRAW)}
-    for(const i of [1,2]){x.enableVertexAttribArray(i); e===x?x.vertexAttribDivisor(i,1):e.vertexAttribDivisorANGLE(i,1)}
-    x.enable(x.BLEND); x.blendFunc(x.ONE,x.ONE_MINUS_SRC_ALPHA); x.clearColor(0,0,0,0);
-    gl=x; inst=e===x?(n=>x.drawArraysInstanced(x.TRIANGLE_STRIP,0,4,n)):(n=>e.drawArraysInstancedANGLE(x.TRIANGLE_STRIP,0,4,n));
-    return true;
-  }
-  /* every tree as far as it has grown: t.now counts steps, and may stand between two */
-  function draw(){
-    if(!gl) return still();
-    gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(U.res,cv.width,cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
-    for(const t of trees){ if(!t.M||t.now<=0) continue;
-      const m=t.M, n=t.upto[Math.min(t.end,(Math.floor(t.now/BLOCK)+1)*BLOCK)];
-      gl.uniform4f(U.m,m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr); gl.uniform2f(U.o,m[4]*dpr,m[5]*dpr);
-      gl.uniform3f(U.w,t.now,SIZE*t.k*dpr*Math.pow(THIN,t.end-END),FINE);
-      gl.bindBuffer(gl.ARRAY_BUFFER,t.buf); gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,0); gl.vertexAttribPointer(2,4,gl.FLOAT,false,32,16);
-      inst(n)}
-  }
-  /* no graphics card: the finished trees, drawn the plain way, one stroke for the stretches of each BLOCK steps */
-  function still(){
-    flat=flat||cv.getContext('2d'); if(!flat) return;
-    flat.setTransform(1,0,0,1,0,0); flat.clearRect(0,0,cv.width,cv.height); flat.lineCap='round'; flat.strokeStyle='rgb('+INK+')';
-    for(const t of trees){ if(!t.M) continue;
-      const m=t.M, d=t.data; flat.setTransform(m[0]*dpr,m[1]*dpr,m[2]*dpr,m[3]*dpr,m[4]*dpr,m[5]*dpr);
-      for(let i=0;i<d.length;){const b=Math.ceil(Math.abs(d[i+7])/BLOCK); flat.beginPath();
-        for(;i<d.length&&Math.ceil(Math.abs(d[i+7])/BLOCK)===b;i+=8){flat.moveTo(d[i],d[i+1]); flat.lineTo(d[i+2],d[i+3])}
-        flat.lineWidth=Math.max(FINE/dpr,SIZE*t.k*Math.pow(THIN,(b-.5)*BLOCK))/t.k; flat.stroke()}}
-  }
-
-  /* the signature is written once the first tree is under way */
-  let signed=false;
-  function arrive(){if(signed)return; signed=true; setTimeout(()=>{window.MartinSignature&&MartinSignature.sign(host)},60)}
-  const whole=()=>{for(const t of trees) t.now=t.end; draw()};
-
-  /* growth follows the clock, not the frames, so a slow computer shows fewer frames of the same movement.
-     If most frames come late, the canvas is made less sharp, which is the one thing here that costs the card work. */
-  let growing=false;
-  function grow(){
-    const t0=performance.now(); let last=t0, seen=0, late=0; growing=true;
-    const frame=t=>{
-      if(!gl) return;
-      const dt=t-last; last=t;
-      if(dt<200){seen++; if(dt>24) late++}   /* a longer wait means the tab was away, not that the computer is slow */
-      if(seen>=40){if(late>seen/2&&soft>.5&&dpr>1){soft*=.7; fit()} seen=late=0}
-      let busy=false;
-      for(const tr of trees){
-        const u=(t-t0-tr.delay)/GROW; tr.now=u<=0?0:u>=1?tr.end:tr.end*ease(u);
-        if(u<1) busy=true;
-        if(tr===trees[0]&&tr.now>=tr.arriveAt) arrive();
-      }
-      draw();
-      if(busy) requestAnimationFrame(frame); else growing=false;
-    };
-    requestAnimationFrame(frame);
-  }
-  const quiet=()=>new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:500}):setTimeout(r,50));
-  async function start(){
-    try{choose(); for(const t of trees){await quiet(); Object.assign(t,work(t.seed))} fit()}catch(e){arrive(); return}
-    let card=false; try{card=setup()}catch(e){}
-    if(!card){gl=null; whole(); cv.animate&&cv.animate({opacity:[0,1]},{duration:1600,easing:'ease'}); arrive()}
-    else if(reduce||scrollY>innerHeight){whole(); arrive()}
-    else grow();
-    addEventListener('resize',()=>{if(fit()&&!growing) draw()});
-    /* a graphics card can drop what it was given, when the computer sleeps for instance: hand it over again */
-    cv.addEventListener('webglcontextlost',e=>{e.preventDefault(); gl=null; growing=false; arrive()});
-    cv.addEventListener('webglcontextrestored',()=>{try{if(setup()){fit(true); whole()}}catch(e){}});
-  }
-
-  /* wait until the page has finished loading and the browser has a quiet moment, so the trees never compete with it */
-  const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
-  const fonts=document.fonts?document.fonts.ready:Promise.resolve();
-  const seen=()=>new Promise(r=>{if(!document.hidden)return r();
-    const h=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',h);r()}};
-    document.addEventListener('visibilitychange',h)});
-  Promise.race([Promise.all([loaded,fonts]),new Promise(r=>setTimeout(r,5000))]).then(seen).then(start);
-})();
-</script>
-<script src="signature.js"></script>
+<script src="signature.js?v=8bfc8c0b"></script>
+<script src="life.js?v=7f93a379" defer></script>
 </body>
 </html>

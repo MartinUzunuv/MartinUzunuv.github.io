@@ -1,9 +1,9 @@
 /*
   Martin's signature, shared by every page.
 
-  PLACEHOLDER: drawn with the "Mrs Saint Delafield" handwriting font.
-  When the real signature arrives, trace it to SVG and replace artwork() below.
-  Every page picks it up from here.
+  PLACEHOLDER: the outlines of the "Mrs Saint Delafield" handwriting font, as the path #mu-sig in the hero of
+  index.html. It is in the page itself, so the hero writes it with the first paint (.hero-sig in flagship-kit.css).
+  When the real signature arrives, trace it to SVG and replace that path (and the viewBox, there and here).
 
   Use it in a page:
     <span class="sig" data-signature></span>                 ink
@@ -15,15 +15,14 @@
   otherwise it writes itself when scrolled into view.
 */
 (function () {
-  const FONT = "'Mrs Saint Delafield', cursive";
   const NAME = 'Martin Uzunov';
 
   function artwork(fill) {
-    return `<text x="0" y="0" font-family="${FONT}" font-size="120" font-weight="400" font-style="normal" fill="${fill}">${NAME}</text>`;
+    return `<use href="#mu-sig" style="color:${fill}"/>`;
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hosts = [...document.querySelectorAll('[data-signature]')];
+  const hosts = [...document.querySelectorAll('[data-signature]')].filter(h => !h.firstElementChild);
 
   hosts.forEach((host, i) => {
     const kind = host.dataset.signature || 'ink';
@@ -48,19 +47,8 @@
     } else {
       art = artwork('currentColor');
     }
-    host.innerHTML = `<svg role="img" aria-label="Signature of ${NAME}" viewBox="0 -110 720 160">${defs}${art}</svg>`;
+    host.innerHTML = `<svg role="img" aria-label="Signature of ${NAME}" viewBox="-22 -130.8 573.8 227">${defs}${art}</svg>`;
   });
-
-  function fit() {
-    hosts.forEach(host => {
-      const svg = host.querySelector('svg');
-      const t = svg.querySelector('text');
-      if (!t) return;
-      const b = t.getBBox();
-      const pad = b.height * 0.12;
-      svg.setAttribute('viewBox', `${b.x - pad} ${b.y - pad} ${b.width + pad * 2} ${b.height + pad * 2}`);
-    });
-  }
 
   function sign(host) {
     if (host.classList.contains('signed')) return;
@@ -69,16 +57,15 @@
     if (shimmer && !reduce) setTimeout(() => shimmer.beginElement(), 1900);
   }
 
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-    fit();
-    hosts.forEach(h => h.classList.add('ready'));
-    if (reduce) { hosts.forEach(sign); return; }
+  hosts.forEach(h => h.classList.add('ready'));
+  if (reduce) hosts.forEach(sign);
+  else {
     hosts.filter(h => h.dataset.sign === 'load').forEach(h => setTimeout(() => sign(h), +(h.dataset.delay || 300)));
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { sign(e.target); io.unobserve(e.target); }
     }), { threshold: 0.6 });
     hosts.filter(h => h.dataset.sign !== 'load' && h.dataset.sign !== 'manual').forEach(h => io.observe(h));
-  });
+  }
 
   window.MartinSignature = { sign };
 })();
