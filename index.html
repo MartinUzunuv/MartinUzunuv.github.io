@@ -135,9 +135,9 @@
   .hero h1{position:relative;z-index:1;font-size:clamp(48px,9vw,120px);font-weight:600;letter-spacing:-.05em;line-height:.95}
   .js .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .hero-sig{position:relative;z-index:1;width:min(1000px,62vw,94svh);translate:0 17svh}
-  @media (max-aspect-ratio:12/10){.hero-sig{width:min(82vw,94svh);translate:4vw 19svh}}
+  @media (max-aspect-ratio:11/10){.hero-sig{width:min(82vw,94svh);translate:4vw 19svh}}
 
-  @media (max-aspect-ratio:12/10) and (min-width:600px){.hero-sig{width:min(76vw,94svh);translate:7vw 19svh}}
+  @media (max-aspect-ratio:11/10) and (min-width:600px){.hero-sig{width:min(76vw,94svh);translate:7vw 19svh}}
 
   /* a place for Martin's portrait, right under the signature */
   .face{display:grid;place-items:center;padding:clamp(24px,9vw,120px) 24px 0}
@@ -615,10 +615,10 @@
   }
 
   /* where they stand: two at the sides when there is room for both crowns, else one at the left edge */
-  const trees=[]; let W=0,H=0,dpr=1,soft=1; const two=()=>hero.clientWidth/(hero.clientHeight/900)>=1130;
+  const trees=[]; let W=0,H=0,dpr=1,soft=1; const two=()=>hero.clientWidth*10>hero.clientHeight*11;
   function fit(){
     const w=box.clientWidth, h=box.clientHeight, sharp=Math.min(2,devicePixelRatio||1), d=Math.min(Math.max(Math.min(1,sharp),sharp*soft),Math.sqrt(8e6/(w*h||1))); if(!w||!h) return; W=w; H=h; dpr=d; cv.width=Math.round(w*d); cv.height=Math.round(h*d);
-    const k=H/900, pair=two(), root=pair?Math.max(70,150+(W/k-1440)*.42):Math.min(62,(W/k-416)*.1+10);
+    const k=H/900, pair=two(), root=pair?Math.max(58,150+(W/k-1440)*.42):Math.min(62,(W/k-416)*.1+10);
     trees.forEach((t,i)=>{t.M=i===0?[k,(root-118)*k]:pair?[-k,W-(root-118)*k]:null});
   }
   const VS='attribute vec2 c;attribute vec4 p,g;attribute vec2 h;uniform vec2 m,res;uniform vec4 w;uniform vec3 air;uniform vec2 hand;varying vec3 v;varying float b;'+
