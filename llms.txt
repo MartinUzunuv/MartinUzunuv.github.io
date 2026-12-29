@@ -8,8 +8,15 @@ The name is written "Martin Uzunov" in Latin and "Мартин Узунов" in 
 ## About
 
 - Puts fifteen hours of every week into research, and uses what it produces in his clients' work.
-- Works alone or with a small team he leads himself, and with Rose, an AI he built to keep track of his work and help with it.
+- Works alone or with a small team he leads himself, and with Rose, the AI he built.
 - Has founded and run a company, so he knows the client's side: management, negotiation and contracts.
+
+## Rose
+
+- Rose is an AI Martin Uzunov built in November 2026. He calls her his biggest advantage.
+- She has her own computer, her own phone number and voice, and her own memory.
+- She writes, tests and publishes code, answers and makes phone calls, and remembers what was said and when.
+- Martin makes the decisions, does the hard parts and answers for the result. In a client's project nothing goes live until he has said so.
 
 ## Timeline
 
@@ -21,6 +28,7 @@ The name is written "Martin Uzunov" in Latin and "Мартин Узунов" in 
 - October 2026: founded Atanasoff48, the yearly hackathon of the John Atanasoff school in Sofia, where he studied.
 - October 2026: became co-owner of Upcoming Technologies, maker of UpVideo.
 - November 2026: took on all of the software across Dimitar Kalaydzhiev's companies (Building Box, Credia, Pelf, Integrum).
+- November 2026: built Rose, his AI.
 - December 2026: released Dragon Business (https://dragon.business/) with QuackStack: mail, calendar, chat and drive for companies.
 
 ## Links

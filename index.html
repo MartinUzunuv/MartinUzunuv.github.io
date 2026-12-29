@@ -54,7 +54,7 @@
       "mainEntity": {"@id": "https://martinuzunov.com/#person"},
       "inLanguage": "en",
       "dateCreated": "2026-12-11T12:00:00+02:00",
-      "dateModified": "2026-12-23T06:00:00+02:00"
+      "dateModified": "2026-12-30T00:10:00+02:00"
     },
     {
       "@type": "Person",
@@ -106,7 +106,7 @@
   /* Geist is the product, Newsreader is Martin's own voice. Literata carries it in Bulgarian. */
   :root{--serif:"Newsreader",Georgia,serif;interpolate-size:allow-keywords}
   :root:lang(bg){--serif:"Literata",Georgia,serif}
-  html:lang(bg) :is(.letter p,.ch p,.story header p,.weekend header p,.beat p,.weekend .also,.rose .inner>div>p:not(.note),.money p:not(.gain-note),.goes li,.why li p,.close p.last){font-weight:350}
+  html:lang(bg) :is(.letter p,.ch p,.story header p,.weekend header p,.beat p,.weekend .also,.rs .lead,.rs .says,.rs .vow,.money p:not(.gain-note),.goes li,.why li p,.close p.last){font-weight:350}
   body{font-feature-settings:"ss01"}
   h2.big{font-size:clamp(40px,6vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1}
 
@@ -387,53 +387,6 @@
   .save .key>span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--blue)}
   .save .key>span+span::before{background:#fff;box-shadow:inset 0 0 0 1.5px #b3bff5}
 
-  /* my advantage: said plainly, and drawn as me with a team of AIs under me */
-  .rose{padding:clamp(100px,13vw,170px) 24px}
-  .rose .inner{max-width:1160px;margin:0 auto}
-  .rose .inner>div>p{margin-top:22px;font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.42;max-width:40ch}
-  .rose .inner>div>.note{margin-top:26px;font-family:Geist,system-ui,sans-serif;font-size:15px;color:var(--quiet);max-width:44ch}
-  /* how my work flows: drawn by the script, wide screens left to right, phones top to bottom */
-  .flow{position:relative;display:none;width:100%;max-width:1060px;margin:clamp(24px,3.5vw,48px) auto 0;container-type:inline-size}
-  .js .flow{display:block}
-  .flow>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .flow .wires path{fill:none;stroke:#dfe1e9;stroke-width:1.4}
-  .flow .hub{fill:#fff;stroke:color-mix(in srgb,var(--blue) 35%,#fff);stroke-width:1.2;filter:url(#flShade)}
-  .flow .ring path{fill:none;stroke:color-mix(in srgb,var(--blue) 40%,#fff);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
-  .flow.learn .ring path{stroke:var(--blue)}
-  .flow .mering{fill:none;stroke:color-mix(in srgb,var(--blue) 40%,#fff);stroke-width:1.2}
-  .flow .dot{fill:var(--blue)}
-  .flow .dot.back{fill:#8c9df0}
-  .flow .rip{fill:none;stroke:var(--blue);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:flrip 1s ease-out both}
-  @keyframes flrip{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(1.4)}}
-  /* my own tools: small screens with lines of code, written in blue while they work */
-  .fl-tile rect{fill:#fff;stroke:#d7d9e1;stroke-width:1;transition:fill .5s,stroke .5s}
-  .fl-tile line{stroke:#d3d5de;stroke-width:2.4;stroke-linecap:round;transition:stroke .5s}
-  .fl-tile.on rect{fill:#f4f6ff;stroke:color-mix(in srgb,var(--blue) 45%,#fff)}
-  .fl-tile.on line{stroke:var(--blue)}
-  .fl-tile.on line:nth-child(3){transition-delay:.3s}
-  .fl-tile.on line:nth-child(4){transition-delay:.6s}
-  .fl-tile .body{transform-box:fill-box;transform-origin:center;transition:transform .35s ease,opacity .35s ease}
-  .fl-tile.swap .body{transform:scale(.4);opacity:0}
-  .fl-tile.fresh rect{stroke:var(--blue)}
-  /* a newer tool comes in with a small blue spark */
-  .fl-tile .badge{fill:var(--blue);opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
-  .fl-tile.fresh .badge{opacity:1;transform:none}
-  /* the boxes and words over the drawing, placed by the script */
-  .flow .fl-node,.flow .fl-hub,.flow .fl-me,.flow .fl-lab{position:absolute;transform:translate(-50%,-50%)}
-  .fl-node{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid var(--hair);border-radius:14px;background:#fff;
-    font-size:clamp(13px,1.45cqw,15px);font-weight:500;letter-spacing:-.01em;line-height:1.2;color:var(--ink);
-    box-shadow:0 14px 30px -22px rgba(27,28,32,.3);transition:border-color .4s,box-shadow .4s}
-  .fl-node svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-  .fl-node.go{border-color:color-mix(in srgb,var(--blue) 50%,#fff)}
-  .fl-node.done{border-color:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 10%,transparent),0 14px 30px -22px rgba(27,28,32,.3)}
-  .fl-hub{display:grid;justify-items:center;gap:4px;text-align:center;font-size:clamp(13px,1.45cqw,15px);font-weight:600;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
-  .fl-hub svg{width:17px;height:17px;fill:var(--blue)}
-  .fl-me{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--mist)}
-  .fl-me img{display:block;width:100%;height:100%;object-fit:cover}
-  .fl-lab{font-size:clamp(12.5px,1.35cqw,14px);line-height:1.3;color:var(--quiet);text-align:center;transition:color .5s}
-  .flow .fl-lab.l{transform:translate(0,-50%);text-align:left}
-  .flow.learn .fl-lab.loop{color:var(--blue)}
-
   /* where the money goes */
   .money{padding:clamp(90px,11vw,150px) 24px;border-top:1px solid var(--hair)}
   .money .inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:start}
@@ -568,10 +521,11 @@
     .beat,.pill,.cta,.more summary,.lang button,.lang::before,.why li .ic,.goes li .ic,.nav ul a::after{transition:none !important}
     .beat:hover,.pill:hover,.cta:hover,.why li:hover .ic,.goes li:hover .ic{translate:none !important}
     .pill:active,.cta:active,.more summary:active,.lang button:active{scale:none !important}
-    .flow *,.ic *,.chart *,.why h3,.why li p,.brand,.brand *,.team circle,.week .arc,.save rect,.more::details-content{transition:none !important}
-    .ch.on .rec,.ic *,.chart *,.flow *{animation:none !important}
+    .ic *,.chart *,.why h3,.why li p,.brand,.brand *,.team circle,.week .arc,.save rect,.more::details-content{transition:none !important}
+    .ch.on .rec,.ic *,.chart *{animation:none !important}
   }
 </style>
+<link rel="stylesheet" href="rose.css?v=6a755cae">
 <noscript><style>
   /* without JavaScript nothing waits for a scroll: show every drawing finished */
   .ic .d,.chart .cost,.chart .back{stroke-dashoffset:0}
@@ -968,7 +922,8 @@
         <figcaption data-i18n="ring">of the 168 hours in every week</figcaption>
       </figure>
       <div class="next">
-        <p data-i18n="c8n">New things are coming in 2027.</p>
+        <p data-i18n="roseN">One thing that came out of it: an AI avatar that renders instantly, at practically no cost, on a par with the best models today. Talks are under way.</p>
+        <p data-i18n="c8n" style="margin-top:14px">New things are coming in 2027.</p>
       </div>
     </div></li>
     </ol>
@@ -1053,26 +1008,37 @@
   </div>
 </section>
 
-<section class="rose" id="rose">
-  <div class="inner">
+<!-- Rose, the AI he built. Everything in the log happened, on the evening and at the times it says. rose.js draws the flower and plays her voice -->
+<section class="rs" id="rose">
+  <div class="wrap">
+    <div class="side"><div class="stay">
+      <canvas width="540" height="540" aria-hidden="true"></canvas>
+      <button class="hear" id="hear" type="button" aria-pressed="false" aria-describedby="says"><i><svg class="pl" viewBox="0 0 16 16"><path d="M4.2 2.3v11.4c0 .7.8 1.1 1.4.7l8.300-5.700a.85.85 0 0 0 0-1.400L5.600 1.600c-.6-.4-1.400 0-1.400.7z"/></svg><svg class="pa" viewBox="0 0 16 16"><rect x="3" y="2" width="3.600" height="12" rx="1.200"/><rect x="9.400" y="2" width="3.600" height="12" rx="1.200"/></svg></i><span data-i18n="rsHear">Hear her voice</span><span class="len num">0:17</span></button>
+    </div></div>
     <div>
-      <h2 class="big rv" data-i18n="roseH">My advantage.</h2>
-      <p class="rv" data-i18n="roseP">I built an AI system that works with me on everything. It takes the routine, I take what matters, and it gets better after every job.</p>
-      <p class="note rv" data-i18n="roseN">Also from my research: an AI avatar that renders instantly, at practically no cost, on a par with the best models today. Talks are under way.</p>
+      <h2 class="rv"><span class="vh" data-i18n="rsT">Rose, my AI</span><svg viewBox="-3 -76 167 86" aria-hidden="true"><path d="M47.8 -42.7Q47.8 -43.6 46.2 -43.7Q41.2 -33.6 31.8 -21.4Q22.4 -9.1 14.1 -1Q5.7 7.1 2.9 7.1Q0 7.1 0 4.7Q0 -0.9 13.9 -17.9Q27.7 -34.8 44.9 -49.4Q46.6 -54.3 46.6 -58.2Q46.6 -62 44.5 -64.8Q42.3 -67.5 38.7 -68.8Q32.3 -71.1 25.2 -71.1Q8.8 -71.1 8.6 -65.6Q8.6 -63.5 11.1 -62Q13.6 -60.4 17.2 -59.2Q20.9 -58 24.6 -56.5Q28.2 -55.1 30.8 -52.4Q33.3 -49.7 33.3 -46.6Q33.3 -43.5 32.4 -43.5Q31.4 -43.5 31.4 -44.7Q31.4 -48.4 27.2 -51.1Q23 -53.8 18 -55.2Q13 -56.7 8.8 -59.1Q4.6 -61.5 4.6 -64.2Q4.6 -67 6.7 -68.8Q8.8 -70.5 12 -71.4Q18.4 -73 23.6 -73Q28.8 -73 33.1 -72.3Q37.3 -71.6 41.4 -70Q45.5 -68.3 48 -65.1Q50.5 -61.9 50.5 -57.5Q50.5 -55.9 50 -53.6Q73.8 -72.5 88.1 -72.5Q93.4 -72.5 93.4 -68.5Q93.4 -63.8 87.1 -55.9Q80.7 -47.9 72.2 -41.7Q63.7 -35.5 58.2 -35.5Q54.8 -35.5 52.2 -36.9Q52.1 -37 51.8 -37Q51.5 -37 51.5 -34Q51.5 -30.9 51.7 -27.9Q51.8 -24.8 52.5 -19.6Q53.2 -14.5 54.5 -10.8Q55.8 -7.2 58.4 -4.4Q61 -1.6 64.3 -1.6Q67.7 -1.6 74.8 -4.8Q75.8 -5.3 76.6 -5.3Q77.3 -5.3 77.3 -4.9Q77.3 -4 75.8 -3.3Q67.2 1.2 62.4 1.2Q57.6 1.2 54.5 -2.2Q51.3 -5.7 50.1 -11.6Q48.9 -17.4 48.5 -22.9Q48.1 -28.3 48.1 -34.5Q48.1 -40.7 47.8 -42.7ZM48.9 -49.9Q48.1 -47.6 47.1 -45.5H50.3Q50.8 -45.5 50.9 -44.6Q51 -43.7 51.1 -42.4Q51.2 -41.1 51.8 -40.2Q52.4 -39.4 54.2 -38.4Q55.9 -37.4 58.2 -37.4Q62.8 -37.4 70.1 -43.7Q77.3 -49.9 82.6 -57.4Q87.9 -64.8 87.9 -68.2Q87.9 -70 86.1 -70Q73.6 -70 48.9 -49.9ZM4.3 4.1Q6.6 4.1 14.1 -3.6Q21.6 -11.3 30.3 -23.3Q39 -35.3 43.3 -45.2Q27.5 -31.6 15.7 -17.1Q3.8 -2.6 3.8 3.4Q3.8 4.1 4.3 4.1ZM97.6 -8.6Q103.2 -8.6 111 -14.9L112.7 -14.4Q102.9 -6.2 95.8 -6.2Q95 -6.2 94.6 -6.3Q91.9 -3 88.7 -0.9Q85.5 1.1 83.1 1.1Q79.3 1.1 79.3 -3.2Q79.3 -7.4 86.4 -14.5Q85.2 -17.4 85.2 -20.6Q85.2 -23.8 87.5 -25.8Q89.8 -27.8 92.9 -27.8Q95.9 -27.8 98 -25.8Q100.1 -23.8 100.1 -20.1Q100.1 -14.4 96.4 -8.7Q96.8 -8.6 97.6 -8.6ZM94.4 -9.6Q97.5 -14.8 97.5 -18.5Q97.5 -22.1 95.7 -23.9Q93.9 -25.6 92.2 -25.6Q88.7 -25.6 88.7 -22Q88.7 -18.4 90.3 -14.9Q91.9 -11.3 94.4 -9.6ZM83.4 -3.7Q83.4 -1.7 86 -1.7Q88.6 -1.7 92.6 -7Q89.9 -8.4 87.8 -11.9Q83.4 -7.1 83.4 -3.7ZM132.8 -16.6Q133.6 -17.1 134.2 -17.1Q134.7 -17.1 134.7 -16.4V-16.2Q127 -9.7 118.5 -4Q109.9 1.7 107.6 1.7Q105.3 1.7 103.8 0.9Q102.2 0 102.2 -1.1Q102.2 -2.2 102.8 -3Q103.4 -3.7 103.9 -3.7Q104.4 -3.7 105.6 -2.2Q106.7 -0.6 107.8 -0.6Q110.1 -0.6 111.4 -5.5Q112.7 -10.4 112.7 -12.2Q112.7 -14.1 112.5 -14.1Q112.2 -14.1 112 -13.9L109.1 -11.6L108.7 -13.1Q115 -18.1 116 -19.8Q116.6 -21.4 117.7 -21.4Q118.4 -21.4 118.4 -20.9Q118.4 -20.4 117.7 -18.8Q117 -17.1 115.9 -11.3Q114.7 -5.5 114.7 -4.6Q114.7 -3.7 115.2 -3.7Q122.2 -8 130 -14.4ZM158.6 -16.6Q159.3 -17.1 159.9 -17.1Q160.5 -17.1 160.5 -16.4V-16.2Q150.1 -7.6 143.2 -3.3Q136.3 1 130.7 1Q126.2 1 126.2 -3.4Q126.2 -9.9 132.8 -16.8Q139.4 -23.6 143.9 -23.6Q146.4 -23.6 146.4 -20.8Q145.9 -15.3 130.6 -6V-5Q130.6 -1.7 134.1 -1.7Q137.5 -1.7 141.5 -4Q149.3 -8.6 156.1 -14.5ZM141.3 -20.5Q139.1 -20.5 135.7 -16.8Q132.2 -13.1 131 -8.4Q135.8 -11.3 139.1 -14.6Q142.4 -17.8 142.4 -19.1Q142.4 -20.5 141.3 -20.5Z"/></svg></h2>
+      <p class="lead rv" data-i18n="rsP">My biggest advantage has a name. I built Rose: an AI with her own computer, her own phone number and her own memory. She takes on work that would otherwise need a team, and my time goes to you.</p>
+      <p class="says" id="says" data-i18n="rsSays">Hi, I'm Rose. Martin built me in November. I have my own computer, my own phone line, and a notebook where I write down what matters. He makes the decisions. I take the calls, the checks and the long nights. And if I break something, I fix it myself.</p>
+      <div class="block">
+        <h3 class="rv" data-i18n="rsL">One evening from her log.<small>Tuesday, 29 December 2026</small></h3>
+        <ol class="log">
+          <li><time>21:54</time><p data-i18n="rs1"><b>Martin's mouse wheel stops working.</b> It's my fault: my virtual keyboard was still holding Shift. I let go, then change my own code so it can't happen again.</p></li>
+          <li><time>22:04</time><p data-i18n="rs2"><b>He asks me to call him, and I can't.</b> I have a rule not to phone people after 20:00. I add an exception for when he asks me himself. 378 tests pass, and a minute later it's live.</p></li>
+          <li><time>22:06</time><p data-i18n="rs3"><b>I call and play a customer looking for a flat.</b> We're testing a phone system he is building. 47 seconds after we hang up, it has written down the whole call and summed it up.</p></li>
+          <li><time>22:22</time><p data-i18n="rs4"><b>He asks me to make this website better.</b> You're looking at it.</p></li>
+        </ol>
+      </div>
+      <div class="block">
+        <h3 class="rv" data-i18n="rsD">Who does what.</h3>
+        <div class="duo">
+          <div class="rv"><p class="who"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M22.6 19.4L22.6 19.6L22.6 19.9L22.6 20.1L22.5 20.3L22.3 20.5L22.0 20.6L21.6 20.7L21.8 20.9L21.9 21.2L22.0 21.5L21.9 21.7L21.8 21.9L21.6 22.1L21.4 22.2L21.3 22.3L21.0 22.4L20.8 22.5L20.6 22.5L20.3 22.4L20.1 22.2L19.9 21.9L19.8 21.8L19.6 22.1L19.3 22.3L19.1 22.3L18.8 22.3L18.6 22.2L18.4 22.1L18.2 22.0L18.1 21.8L17.9 21.6L17.8 21.4L17.8 21.2L17.9 20.9L18.1 20.6L18.4 20.4L18.0 20.3L17.7 20.1L17.5 19.9L17.4 19.7L17.4 19.5L17.5 19.2L17.5 19.0L17.6 18.8L17.8 18.6L17.9 18.4L18.1 18.3L18.4 18.3L18.7 18.3L19.0 18.5L19.1 18.3L19.1 18.0L19.2 17.7L19.4 17.5L19.6 17.4L19.9 17.4L20.1 17.4L20.3 17.4L20.5 17.4L20.8 17.5L20.9 17.6L21.1 17.8L21.2 18.1L21.2 18.4L21.2 18.7L21.5 18.6L21.8 18.6L22.1 18.6L22.3 18.8L22.4 19.0L22.5 19.2L22.6 19.4Z"/><path d="M24.6 17.3L24.8 17.7L24.9 18.2L25.0 18.6L24.9 19.1L24.6 19.6L24.2 20.0L23.5 20.3L23.9 20.7L24.3 21.1L24.6 21.6L24.7 22.1L24.6 22.6L24.3 23.0L24.1 23.4L23.8 23.7L23.4 24.0L23.0 24.3L22.6 24.4L22.1 24.3L21.5 24.1L21.0 23.7L20.7 23.6L20.4 24.3L20.0 24.7L19.6 25.0L19.1 25.1L18.7 25.1L18.2 25.0L17.8 24.8L17.4 24.6L17.0 24.3L16.7 24.0L16.5 23.5L16.5 23.0L16.7 22.4L17.1 21.7L16.3 21.7L15.7 21.6L15.2 21.3L14.9 20.9L14.8 20.5L14.7 20.0L14.7 19.6L14.8 19.1L14.9 18.7L15.1 18.3L15.4 17.9L15.9 17.7L16.5 17.6L17.2 17.7L17.3 17.3L17.2 16.7L17.2 16.1L17.4 15.6L17.8 15.3L18.2 15.1L18.6 14.9L19.0 14.8L19.5 14.7L20.0 14.8L20.4 14.9L20.8 15.2L21.1 15.7L21.3 16.3L21.5 16.8L22.1 16.4L22.6 16.2L23.2 16.2L23.6 16.3L24.0 16.6L24.3 16.9L24.6 17.3Z"/><path d="M25.2 14.0L25.7 14.4L26.1 15.0L26.4 15.6L26.5 16.3L26.4 17.1L25.9 17.9L25.1 18.7L25.8 19.0L26.7 19.5L27.3 20.1L27.6 20.7L27.7 21.4L27.6 22.1L27.4 22.8L27.2 23.4L26.8 24.0L26.4 24.5L25.8 24.9L25.1 25.1L24.2 25.1L23.2 24.7L22.7 24.8L22.7 25.9L22.4 26.7L21.9 27.3L21.3 27.7L20.6 27.9L19.9 27.9L19.2 27.9L18.6 27.8L17.9 27.6L17.3 27.2L16.8 26.7L16.5 25.9L16.5 25.0L16.7 23.9L15.7 24.3L14.7 24.4L13.9 24.2L13.3 23.8L12.8 23.3L12.5 22.6L12.3 22.0L12.2 21.3L12.1 20.6L12.2 19.9L12.5 19.3L13.0 18.7L13.8 18.3L14.8 18.1L14.8 17.5L14.3 16.7L14.1 15.8L14.2 15.1L14.5 14.4L15.0 13.9L15.5 13.5L16.1 13.1L16.7 12.8L17.4 12.6L18.1 12.6L18.8 12.8L19.5 13.3L20.1 14.1L20.5 14.7L21.1 13.8L21.9 13.3L22.6 13.0L23.3 13.0L24.0 13.2L24.6 13.5L25.2 14.0Z"/><path d="M23.6 10.1L24.5 10.4L25.3 10.9L26.0 11.5L26.4 12.4L26.6 13.4L26.4 14.6L25.8 16.0L26.8 16.1L28.1 16.2L29.2 16.7L29.9 17.4L30.3 18.2L30.5 19.1L30.6 20.0L30.5 20.9L30.4 21.9L30.1 22.7L29.5 23.5L28.7 24.1L27.6 24.4L26.2 24.4L25.6 24.7L26.1 26.1L26.1 27.3L25.8 28.3L25.2 29.0L24.4 29.6L23.6 29.9L22.7 30.2L21.8 30.4L20.9 30.5L20.0 30.3L19.1 29.8L18.4 29.0L17.9 27.8L17.7 26.4L16.6 27.4L15.4 27.9L14.3 28.1L13.4 27.9L12.6 27.4L11.9 26.8L11.3 26.0L10.8 25.3L10.4 24.4L10.2 23.5L10.3 22.6L10.7 21.6L11.5 20.7L12.7 20.0L12.4 19.3L11.4 18.5L10.7 17.5L10.5 16.5L10.5 15.6L10.9 14.7L11.4 13.9L11.9 13.2L12.5 12.5L13.3 12.0L14.1 11.6L15.1 11.5L16.2 11.9L17.3 12.6L18.2 13.2L18.6 11.8L19.2 10.7L20.0 10.0L20.9 9.7L21.8 9.6L22.8 9.8L23.6 10.1Z"/><path d="M19.7 6.8L20.8 6.8L22.0 7.0L23.1 7.4L24.0 8.2L24.7 9.3L25.0 10.8L24.9 12.7L26.1 12.3L27.7 11.9L29.1 11.9L30.3 12.4L31.2 13.2L31.8 14.1L32.3 15.2L32.7 16.3L32.9 17.4L33.0 18.6L32.7 19.7L32.0 20.8L30.9 21.6L29.2 22.2L28.7 22.9L29.8 24.3L30.4 25.7L30.5 27.0L30.1 28.1L29.5 29.1L28.7 29.9L27.8 30.6L26.9 31.3L25.8 31.8L24.7 32.0L23.5 31.8L22.3 31.2L21.1 30.1L20.2 28.5L19.4 30.1L18.3 31.3L17.1 32.0L15.9 32.2L14.7 32.0L13.7 31.6L12.7 31.0L11.7 30.3L10.9 29.5L10.2 28.6L9.9 27.5L9.9 26.2L10.4 24.8L11.5 23.3L10.9 22.7L9.2 22.2L8.0 21.3L7.3 20.3L7.0 19.2L7.0 18.0L7.2 16.9L7.5 15.8L7.9 14.7L8.5 13.7L9.4 12.9L10.5 12.4L11.9 12.3L13.5 12.6L14.8 12.9L14.6 11.1L14.8 9.6L15.5 8.4L16.4 7.6L17.4 7.1L18.5 6.9L19.7 6.8Z"/><path d="M13.6 5.5L14.9 5.0L16.3 4.7L17.7 4.7L19.0 5.1L20.3 6.0L21.4 7.5L22.1 9.6L23.3 8.7L24.9 7.5L26.5 6.9L28.0 6.9L29.3 7.3L30.5 8.1L31.5 9.0L32.4 10.1L33.2 11.2L33.7 12.5L33.9 13.9L33.7 15.4L32.8 16.9L31.3 18.3L31.0 19.3L32.9 20.3L34.1 21.6L34.8 23.0L35.0 24.4L34.7 25.7L34.2 27.0L33.5 28.2L32.8 29.4L31.8 30.4L30.7 31.2L29.3 31.6L27.6 31.4L25.8 30.7L24.1 29.3L23.9 31.5L23.3 33.3L22.2 34.6L21.0 35.4L19.6 35.7L18.3 35.7L16.9 35.5L15.5 35.2L14.3 34.7L13.1 34.0L12.2 32.9L11.6 31.5L11.5 29.7L12.0 27.6L11.1 27.1L9.0 27.3L7.3 26.9L6.1 26.1L5.2 25.0L4.6 23.7L4.3 22.4L4.2 21.0L4.2 19.6L4.4 18.3L5.0 17.0L6.0 15.9L7.5 15.1L9.4 14.8L11.0 14.5L9.9 12.6L9.5 10.8L9.7 9.2L10.3 7.9L11.2 6.9L12.4 6.1L13.6 5.5Z"/><path d="M6.5 7.3L7.7 6.2L9.0 5.3L10.5 4.6L12.1 4.4L13.9 4.9L15.8 6.0L17.5 7.9L18.4 6.3L19.5 4.3L21.0 3.0L22.6 2.3L24.2 2.2L25.8 2.5L27.3 3.0L28.7 3.7L30.1 4.6L31.3 5.6L32.2 7.0L32.6 8.8L32.3 10.8L31.3 13.0L31.5 14.2L33.9 14.4L35.9 15.2L37.2 16.4L38.1 17.8L38.4 19.4L38.5 21.0L38.3 22.6L38.0 24.2L37.4 25.7L36.6 27.1L35.2 28.2L33.4 28.8L31.2 28.8L28.6 28.1L29.5 30.6L29.6 32.8L29.1 34.7L28.1 36.1L26.8 37.1L25.3 37.7L23.8 38.1L22.2 38.4L20.6 38.4L19.0 38.2L17.5 37.4L16.2 36.1L15.3 34.3L14.9 31.8L13.7 31.7L11.6 32.9L9.6 33.2L7.8 33.0L6.4 32.2L5.2 31.1L4.3 29.7L3.5 28.3L2.8 26.9L2.5 25.3L2.5 23.7L3.1 22.0L4.3 20.5L6.2 19.2L7.8 18.2L5.8 16.7L4.5 14.9L4.0 13.1L4.0 11.4L4.6 9.9L5.5 8.6L6.5 7.3Z"/></svg><span data-i18n="rsD1">Rose</span></p><ul>
+            <li data-i18n="rsA1">Writes code, tests it, puts it live</li><li data-i18n="rsA2">Answers the phone and makes calls</li><li data-i18n="rsA3">Remembers what was said, and when</li><li data-i18n="rsA4">Works while I sleep</li></ul></div>
+          <div class="rv"><p class="who"><img src="brands/martin-uzunov.jpg" alt="" loading="lazy" decoding="async"><span data-i18n="rsD2">Me</span></p><ul>
+            <li data-i18n="rsB1">Listen to what you need</li><li data-i18n="rsB2">Design it and make the decisions</li><li data-i18n="rsB3">Do the hard parts</li><li data-i18n="rsB4">Answer for the result</li></ul></div>
+        </div>
+        <p class="vow rv" data-i18n="rsV">In your project, nothing goes live until I've said so.</p>
+      </div>
     </div>
-    <!-- how my work flows: a job comes in, my AI system hands the routine to my own tools and the part that needs me to me,
-         puts the two together, sends the result out and learns from the job. Placed and run by the script ("my advantage") -->
-    <figure class="flow rv" id="flow" aria-hidden="true">
-      <svg></svg>
-      <div class="fl-node in1"><svg viewBox="0 0 22 22"><path d="M6 3h7l4 4v12H6z"/><path d="M13 3v4h4M9 11h5M9 14.5h5"/></svg><span data-i18n="flIn1">Your project</span></div>
-      <div class="fl-node in2"><svg viewBox="0 0 22 22"><rect x="3.5" y="5" width="15" height="13.5" rx="2.5"/><path d="M3.5 9.5h15M8 3v4M14 3v4"/></svg><span data-i18n="flIn2">Everyday tasks</span></div>
-      <div class="fl-hub"><svg viewBox="0 0 16 16"><path d="M8 1c.6 3.9 2.1 5.4 6 6c-3.9.6-5.4 2.1-6 6c-.6-3.9-2.1-5.4-6-6c3.9-.6 5.4-2.1 6-6z"/></svg><span data-i18n="flHub">My AI system</span></div>
-      <div class="fl-me"><img src="brands/martin-uzunov.jpg" alt="" loading="lazy" decoding="async"></div>
-      <span class="fl-lab me" data-i18n="flMe">Me: the hard parts</span>
-      <span class="fl-lab loop" data-i18n="flLoop">Learns from every job</span>
-      <span class="fl-lab tools" data-i18n="flTools">My own tools, on the newest tech</span>
-      <div class="fl-node out"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8"/><path d="M7.5 11.3l2.4 2.4 4.6-5"/></svg><span data-i18n="flOut">Result for you</span></div>
-    </figure>
   </div>
 </section>
 
@@ -1174,11 +1140,19 @@
     cite:'Димитър Калайджиев<span>Building Box, Credia, Pelf, Integrum</span>',
     also:'<b>12 000 евро станаха 2 000.</b> Той плащаше и 12 000 евро годишно за имейл. Вградих система за имейл и файлове в неговата CRM, направена за начина, по който работи. Сега струва 2 000 евро годишно.',
     s1:'2 000 евро сега', s2:'<span class="num">10 000</span> евро обратно, всяка година',
-    roseH:'Моето предимство.',
-    roseP:'Създадох AI система, която работи с мен по всичко. Тя поема рутината, аз поемам важното, а тя става по-добра след всяка задача.',
-    roseN:'Също от изследванията ми: AI аватар, който се генерира мигновено, на практика без разходи, на нивото на най-добрите модели днес. В момента се водят разговори.',
-    flIn1:'Вашият проект', flIn2:'Ежедневни задачи', flHub:'Моята AI система', flMe:'Аз: трудните части',
-    flLoop:'Учи се от всяка задача', flTools:'Моите инструменти, на най-новите технологии', flOut:'Резултат за вас',
+    rsHear:'Чуйте гласа ѝ', rsT:'Роуз, моят AI',
+    rsP:'Най-голямото ми предимство си има име. Създадох Роуз: AI със собствен компютър, собствен телефонен номер и собствена памет. Тя поема работа, за която иначе трябва екип, а моето време остава за вас.',
+    rsSays:'Здравейте, аз съм Роуз. Мартин ме създаде през ноември. Имам собствен компютър, собствен телефон и тетрадка, в която си записвам важното. Той взема решенията, а аз поемам обажданията, проверките и дългите нощи. И ако счупя нещо, сама си го оправям.',
+    rsL:'Една вечер от дневника ѝ.<small>Вторник, 29 декември 2026</small>',
+    rs1:'<b>Колелцето на мишката на Мартин спира да работи.</b> Вината е моя: виртуалната ми клавиатура още държеше Shift. Пускам го и променям собствения си код, за да не се повтори.',
+    rs2:'<b>Иска да му се обадя, а аз не мога.</b> Имам правило да не звъня на хора след 20:00. Добавям изключение, когато той сам ме помоли. 378 теста минават и след минута промяната вече работи.',
+    rs3:'<b>Звъня му и се правя на клиент, който търси апартамент.</b> Изпробваме телефонна система, която той създава. 47 секунди след края целият разговор е записан като текст, с резюме.',
+    rs4:'<b>Иска да направя този сайт по-добър.</b> В момента го гледате.',
+    rsD:'Кой какво прави.', rsD1:'Роуз', rsD2:'Аз',
+    rsA1:'Пише код, тества го и го пуска', rsA2:'Вдига телефона и се обажда', rsA3:'Помни какво е казано и кога', rsA4:'Работи, докато спя',
+    rsB1:'Слушам от какво имате нужда', rsB2:'Измислям го и вземам решенията', rsB3:'Правя трудните части', rsB4:'Отговарям за резултата',
+    rsV:'Във вашия проект нищо не тръгва на живо, преди аз да кажа.',
+    roseN:'Едно от нещата, които излязоха оттам: AI аватар, който се генерира мигновено, на практика без разходи, на нивото на най-добрите модели днес. В момента се водят разговори.',
     moneyH:'Да, скъп съм.',
     intro:'Ето за какво отиват парите ви.',
     go1:'<b>Петнадесет часа изследвания седмично.</b> Оттам идват инструментите, които използвам за вас.',
@@ -1370,102 +1344,6 @@
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.1});
     els.forEach(e=>io.observe(e));
   })();
-  /* ---------- my advantage: how a piece of work flows ----------
-     A job comes in: a client's project or one of my everyday tasks. My AI system hands the routine to my own tools and the part
-     that needs me to me. Both come back, the system puts them together and sends the result out. Then it learns from the job:
-     its ring turns and lights up. Every third job one of the tools is swapped for a newer one.
-     Wide screens get the flow left to right, phones top to bottom. Positions are in each layout's own units (W x H). */
-  (function(){
-    const fig=document.getElementById('flow'); if(!fig) return;
-    const NS='http://www.w3.org/2000/svg', svg=fig.querySelector('svg');
-    const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-    const q=s=>fig.querySelector(s);
-    const N={in1:q('.fl-node.in1'),in2:q('.fl-node.in2'),out:q('.fl-node.out'),hub:q('.fl-hub'),me:q('.fl-me'),
-      meLab:q('.fl-lab.me'),loop:q('.fl-lab.loop'),tools:q('.fl-lab.tools')};
-    const LAY={
-      wide:{W:1000,H:470,nodeW:180,in1:[110,150],in2:[110,310],out:[880,230],hub:[480,230,56,74],me:[480,58,34],
-        meLab:[530,58,160,'l'],loop:[566,150,170,'l'],tools:[480,446,340],tiles:{y:392,w:58,h:40,xs:[369,443,517,591]},
-        p:{in1:'M205 150C300 150 330 228 406 229',in2:'M205 310C300 310 330 232 406 231',me:'M480 156L480 94',out:'M554 230L785 230',
-          tile:x=>`M480 304C480 340 ${x} 336 ${x} 372`}},
-      tall:{W:360,H:560,nodeW:160,in1:[92,38],in2:[268,38],out:[180,508],hub:[180,226,48,64],me:[312,226,27],
-        meLab:[312,176,100],loop:[56,226,100],tools:[180,420,300],tiles:{y:378,w:52,h:36,xs:[87,149,211,273]},
-        p:{in1:'M92 62C92 116 160 116 166 164',in2:'M268 62C268 116 200 116 194 164',me:'M244 226L284 226',out:'M238 254C340 300 336 480 262 506',
-          tile:x=>`M180 290C180 326 ${x} 326 ${x} 360`}}};
-    let L, mode='', gen=0, W={}, tiles=[], ringG, dots, angle=0;
-    const pct=(v,m)=>(v/m*100)+'%';
-    function put(node,x,y,w,al){node.style.left=pct(x,L.W); node.style.top=pct(y,L.H); if(w) node.style.width=pct(w,L.W); node.classList.toggle('l',al==='l')}
-    // the ring round the system: two arrows chasing each other, open on the left where work comes in and on the right where it leaves
-    function arcs(r){
-      const P=a=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)], f=v=>v.toFixed(1), s=7;
-      return [[200,330],[20,150]].map(([a0,a1])=>{const [x0,y0]=P(a0),[x1,y1]=P(a1),t=a1*Math.PI/180,dx=-Math.sin(t),dy=Math.cos(t);
-        return `M${f(x0)} ${f(y0)}A${r} ${r} 0 0 1 ${f(x1)} ${f(y1)}M${f(x1-dx*s-dy*s*.75)} ${f(y1-dy*s+dx*s*.75)}L${f(x1)} ${f(y1)}L${f(x1-dx*s+dy*s*.75)} ${f(y1-dy*s-dx*s*.75)}`}).join('')}
-    function tile(g,w,h){
-      const b=mk('g',{class:'body'},g);
-      mk('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:8},b);
-      [.62,.44,.54].forEach((k,i)=>{const y=-h/2+11+i*9; mk('line',{x1:-w/2+10,y1:y,x2:(-w/2+10+(w-20)*k).toFixed(1),y2:y},b)});
-      mk('path',{class:'badge',d:'M0-6c.4 3.2 1.6 4.4 4.8 4.8c-3.2.4-4.4 1.6-4.8 4.8c-.4-3.2-1.6-4.4-4.8-4.8c3.2-.4 4.4-1.6 4.8-4.8z'},mk('g',{transform:`translate(${w/2-2} ${-h/2+2})`},g))}
-    function build(){
-      const m=fig.clientWidth<700?'tall':'wide'; if(m===mode) return; mode=m; L=LAY[m]; gen++;
-      fig.style.aspectRatio=L.W+' / '+L.H; svg.setAttribute('viewBox',`0 0 ${L.W} ${L.H}`); svg.innerHTML='';
-      mk('defs',{},svg).innerHTML='<filter id="flShade" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2440d6" flood-opacity=".14"/></filter>';
-      const gw=mk('g',{class:'wires'},svg), gt=mk('g',{},svg);
-      W={}; ['in1','in2','me','out'].forEach(k=>W[k]=mk('path',{d:L.p[k]},gw));
-      tiles=L.tiles.xs.map(x=>{const t={wire:mk('path',{d:L.p.tile(x)},gw),g:mk('g',{class:'fl-tile',transform:`translate(${x} ${L.tiles.y})`},gt)};
-        tile(t.g,L.tiles.w,L.tiles.h); return t});
-      const [hx,hy,hr,rr]=L.hub, hub=mk('g',{transform:`translate(${hx} ${hy})`},svg);
-      ringG=mk('g',{class:'ring',transform:`rotate(${angle})`},hub); mk('path',{d:arcs(rr)},ringG);
-      mk('circle',{class:'hub',r:hr},hub);
-      const [mx,my,mr]=L.me; mk('circle',{class:'mering',cx:mx,cy:my,r:mr+4},svg);
-      dots=mk('g',{},svg);
-      put(N.in1,...L.in1,L.nodeW); put(N.in2,...L.in2,L.nodeW); put(N.out,...L.out,L.nodeW);
-      put(N.hub,hx,hy,hr*1.6); put(N.me,mx,my,mr*2); put(N.meLab,...L.meLab); put(N.loop,...L.loop); put(N.tools,...L.tools);
-      if(reduce){tiles[1].g.classList.add('on'); tiles[2].g.classList.add('on')}
-    }
-    build(); addEventListener('resize',build);
-    if(reduce) return;
-
-    const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-    const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-    // a dot runs along a wire, forwards or back
-    const travel=(p,back,cls,ms)=>new Promise(res=>{
-      const len=p.getTotalLength(), a=p.getPointAtLength(back?len:0), t0=performance.now();
-      const c=mk('circle',{class:'dot'+(cls?' '+cls:''),r:4.2,cx:a.x.toFixed(1),cy:a.y.toFixed(1)},dots);
-      const f=now=>{const u=Math.min(1,(now-t0)/ms), pt=p.getPointAtLength(len*(back?1-ease(u):ease(u)));
-        c.setAttribute('cx',pt.x.toFixed(1)); c.setAttribute('cy',pt.y.toFixed(1));
-        if(u<1) requestAnimationFrame(f); else {c.remove(); res()}};
-      requestAnimationFrame(f)});
-    const ripple=(cx,cy,r)=>{const c=mk('circle',{class:'rip',cx,cy,r},dots); setTimeout(()=>c.remove(),1100)};
-    const flash=(n,cls,ms)=>{n.classList.add(cls); setTimeout(()=>n.classList.remove(cls),ms)};
-    function spin(by,ms){
-      const a0=angle, t0=performance.now(), g=ringG; angle+=by;
-      const f=now=>{const u=Math.min(1,(now-t0)/ms); g.setAttribute('transform',`rotate(${(a0+by*ease(u)).toFixed(2)})`); if(u<1) requestAnimationFrame(f)};
-      requestAnimationFrame(f)}
-    async function job(n){
-      const g=gen, src=n%2?'in2':'in1', hub=()=>ripple(L.hub[0],L.hub[1],L.hub[2]);
-      flash(N[src],'go',900);
-      await travel(W[src],false,'',950); if(g!==gen) return;
-      hub();
-      const pick=[0,1,2,3].sort(()=>Math.random()-.5).slice(0,2);
-      await Promise.all([travel(W.me,false,'',600),...pick.map(i=>travel(tiles[i].wire,false,'',600))]); if(g!==gen) return;
-      ripple(L.me[0],L.me[1],L.me[2]+4); pick.forEach(i=>tiles[i].g.classList.add('on'));
-      await sleep(1500); if(g!==gen) return;
-      pick.forEach(i=>tiles[i].g.classList.remove('on'));
-      await Promise.all([travel(W.me,true,'back',600),...pick.map(i=>travel(tiles[i].wire,true,'back',600))]); if(g!==gen) return;
-      hub();
-      await travel(W.out,false,'',950); if(g!==gen) return;
-      flash(N.out,'done',1500);
-      await sleep(250);
-      // it learns from the job: the ring turns half a circle and its words light up
-      spin(180,1300); flash(fig,'learn',1500);
-      // every third job, one of the tools is swapped for a newer one
-      if(n%3===2){const t=tiles[Math.floor(Math.random()*tiles.length)].g; t.classList.add('swap');
-        setTimeout(()=>{t.classList.remove('swap'); flash(t,'fresh',2600)},380)}
-      await sleep(1700);
-    }
-    let live=false, wake=null;
-    new IntersectionObserver(es=>es.forEach(e=>{live=e.isIntersecting; if(live&&wake){wake(); wake=null}}),{threshold:.3}).observe(fig);
-    (async()=>{for(let n=0;;n++){if(!live) await new Promise(r=>wake=r); await job(n)}})();
-  })();
   document.querySelectorAll('.why li').forEach(li=>once(li,'on',.6));
   once(document.getElementById('goes'),'seen',.5);
   once(document.getElementById('gainbox'),'seen',.45);
@@ -1494,7 +1372,7 @@
     document.querySelectorAll('a[data-en]').forEach(a=>{a.href=a.dataset[l]});
     try{localStorage.setItem('mu-lang',l)}catch(e){}
     splitLetter(); letter(); syncSave(); thumb();
-    rebuild();
+    rebuild(); document.dispatchEvent(new Event('mu:lang'));
   }
   langBtns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
   let start=new URLSearchParams(location.search).get('lang');
@@ -1512,6 +1390,7 @@
 })();
 </script>
 <script src="signature.js?v=8bfc8c0b"></script>
+<script src="rose.js?v=d3480373"></script>
 <script src="life.js?v=7f93a379" defer></script>
 </body>
 </html>
