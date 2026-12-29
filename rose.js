@@ -74,3 +74,22 @@
   else {open=1; seen=true}
   fit(); paint(); run(); wake();
 })();
+
+/* ---------- the letter at the end: sent without leaving the page ---------- */
+(function(){
+  const f=document.getElementById('letter'); if(!f||!window.fetch) return;
+  const say=(en,bg)=>document.documentElement.lang==='bg'?bg:en;
+  const area=f.querySelector('textarea'), fine=f.querySelector('.fine'), btn=f.querySelector('.cta');
+  const grow=()=>{area.style.height='auto'; area.style.height=area.scrollHeight+'px'}; area.addEventListener('input',grow); grow();
+  document.addEventListener('mu:lang',grow);
+  document.querySelectorAll('a[href="#request"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>f.elements.name.focus({preventScroll:true}),900)));
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); btn.disabled=true;
+    try{
+      const r=await fetch(f.action,{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      if(!r.ok) throw 0;
+      const who=f.elements.name.value.trim(), t=f.querySelector('.thanks'); t.textContent=say('Thank you, '+who+'. Your letter is with me.','Благодаря, '+who+'. Писмото ви е при мен.');
+      f.classList.add('sent'); f.setAttribute('tabindex','-1'); f.focus({preventScroll:true});
+    }catch(_){btn.disabled=false; fine.classList.add('bad'); fine.textContent=say('It didn\'t go out. Your words are still here, please try once more.','Не се изпрати. Написаното е още тук, моля, опитайте пак.')}
+  });
+})();

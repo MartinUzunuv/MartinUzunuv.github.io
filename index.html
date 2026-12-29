@@ -54,7 +54,7 @@
       "mainEntity": {"@id": "https://martinuzunov.com/#person"},
       "inLanguage": "en",
       "dateCreated": "2026-12-11T12:00:00+02:00",
-      "dateModified": "2026-12-30T00:10:00+02:00"
+      "dateModified": "2026-12-30T00:20:00+02:00"
     },
     {
       "@type": "Person",
@@ -525,7 +525,7 @@
     .ch.on .rec,.ic *,.chart *{animation:none !important}
   }
 </style>
-<link rel="stylesheet" href="rose.css?v=8f33cb1a">
+<link rel="stylesheet" href="rose.css?v=1dc421f3">
 <noscript><style>
   /* without JavaScript nothing waits for a scroll: show every drawing finished */
   .ic .d,.chart .cost,.chart .back{stroke-dashoffset:0}
@@ -1066,10 +1066,16 @@
 
 <section class="close" id="request">
   <p class="last rv" data-i18n="last">If this feels right to you, let's talk. I can take on two more projects in 2027.</p>
+  <form class="letterbox rv" id="letter" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="4f47dcde-c62d-41c9-ae9d-ae39b2fe95fd"><input type="hidden" name="subject" value="martinuzunov.com: a request for an introduction"><input type="hidden" name="from_name" value="martinuzunov.com">
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="words"><span data-i18n="f1">Hello Martin, I'm</span> <input type="text" name="name" required maxlength="80" autocomplete="name" placeholder="your name" data-ph-bg="вашето име" aria-label="Your name" data-al-bg="Вашето име">. <span data-i18n="f2">I'd like you to build</span> <textarea name="message" required maxlength="3000" rows="1" placeholder="a few words are enough" data-ph-bg="няколко думи стигат" aria-label="What you would like built" data-al-bg="Какво искате да създадем"></textarea> <span data-i18n="f3">Write to me at</span> <input type="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="your e-mail" data-ph-bg="вашия имейл" aria-label="Your e-mail" data-al-bg="Вашият имейл">.</p>
+    <div class="go"><button class="cta" type="submit" data-i18n="cta">Let's meet</button>
+    <p class="fine" aria-live="polite" data-i18n="fine">I read every request myself. What you write is used only to answer you.</p></div>
+    <p class="thanks" role="status"></p>
+  </form>
   <span class="sig" data-signature></span>
   <p class="motto rv" lang="en">Imagine Exceptional.</p>
-  <a class="cta rv" href="#request" data-i18n="cta">Let's meet</a>
-  <p class="fine rv" data-i18n="fine">I read every request myself.</p>
 </section>
 
 <div class="vista" aria-hidden="true"><img src="brands/sofia-vitosha.webp" width="2000" height="714" loading="lazy" decoding="async" alt=""></div>
@@ -1141,7 +1147,8 @@
     w6t:'Заставам зад работата си.', w6:'Подписвам се под всеки проект, затова го предавам чак когато и аз с радост бих го ползвал.',
     not:'Без шаблони, без бездушен AI, без догадки.',
     last:'Ако ви допада, нека поговорим. За 2027 мога да поема още два проекта.',
-    fine:'Чета всяко запитване лично.', copy:'© 2026 Мартин Узунов', signed:'Написано и подписано в София'
+    f1:'Здравейте, Мартин. Аз съм', f2:'Искам да създадете', f3:'Пишете ми на',
+    fine:'Чета всяко запитване лично. Написаното служи само за да ви отговоря.', copy:'© 2026 Мартин Узунов', signed:'Написано и подписано в София'
   };
   const TITLE={en:document.title,bg:'Мартин Узунов · Martin Uzunov'};
   /* search engines: each language version names itself as the canonical page and carries its own description */
@@ -1341,6 +1348,7 @@
     document.title=TITLE[l];
     seo(l);
     langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    document.querySelectorAll('[data-ph-bg]').forEach(e=>{e._ph=e._ph||[e.placeholder,e.getAttribute('aria-label')];e.placeholder=l==='bg'?e.dataset.phBg:e._ph[0];e.setAttribute('aria-label',l==='bg'?e.dataset.alBg:e._ph[1])});
     document.querySelectorAll('a[data-en]').forEach(a=>{a.href=a.dataset[l]});
     try{localStorage.setItem('mu-lang',l)}catch(e){}
     splitLetter(); letter(); syncSave(); thumb();
@@ -1362,7 +1370,7 @@
 })();
 </script>
 <script src="signature.js?v=8bfc8c0b"></script>
-<script src="rose.js?v=26e7341b"></script>
+<script src="rose.js?v=5ce7eca2"></script>
 <script src="life.js?v=7f93a379" defer></script>
 </body>
 </html>
