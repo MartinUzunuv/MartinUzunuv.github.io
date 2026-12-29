@@ -13,10 +13,8 @@ The name is written "Martin Uzunov" in Latin and "Мартин Узунов" in 
 
 ## Rose
 
-- Rose is an AI Martin Uzunov built in November 2026. He calls her his biggest advantage.
-- She has her own computer, her own phone number and voice, and her own memory.
-- She writes, tests and publishes code, answers and makes phone calls, and remembers what was said and when.
-- Martin makes the decisions, does the hard parts and answers for the result. In a client's project nothing goes live until he has said so.
+- Rose is an AI Martin Uzunov built in November 2026. She works beside him day and night and takes the routine, so that his time goes to his clients.
+- Martin makes the decisions and answers for the result.
 
 ## Timeline
 

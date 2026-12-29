@@ -1,4 +1,4 @@
-/* Rose's part of the page: a rose drawn out of one curve, her voice, and one evening from her log.
+/* Rose's part of the page: a rose drawn out of one curve, and her voice.
    The curve is r = s(1 - a(1 - |cos(5θ/2)|)^e): five petals. Thirty-six of them, each a little larger and a little more turned
    than the one inside it, make the flower. It opens when you reach it, breathes slowly, and moves with her voice. */
 (function(){
@@ -9,7 +9,7 @@
   const CX=[], CY=[], DIP=[];
   for(let i=0;i<STEPS;i++){const t=i/STEPS*TAU; CX.push(Math.cos(t)); CY.push(Math.sin(t)); DIP.push(Math.pow(1-Math.abs(Math.cos(2.5*t)),1.8))}
   /* how loud she is, 25 times a second (0-z), and when each word begins: worked out from the recordings beforehand */
-  const VOICE={"en":{"s":16.8,"env":"17izzwlgdb6322131grpqqpvuojga96311111111110bkzznaluxzqaxod9dilnorsklg6ciba74ba57321111111eolgnw88khfedb848bb4979rsxszzysi5444311cpmgdca84445zuqppnpommlkihb434332hrvusrxyre53bth4784rvqtsmdtvnc43fmjjihjha7ehdaa49a86621121101111110124uzzzxogb531gm8f623iec9a77642111111111112smk67hk64ig7f9zyqpojb6211111go6hceplc4263221151foootsqgffgeeebdd97222222123433322221ersnaqvnc4vznf684krnd4aromia5211127kb547u984labhf8224igb33444321","w":[0,0.64,0.8,1.76,2.16,2.4,2.52,2.64,3.6,3.76,3.92,4.08,4.44,5.12,5.28,5.52,5.84,6.44,6.56,6.64,7.2,7.36,7.56,7.8,8,8.16,9.24,9.48,9.68,9.76,10.88,11.04,11.2,11.52,12,12.32,12.72,12.92,13.04,13.28,14.2,14.32,14.48,14.68,15.04,15.6,15.76,15.96,16.08]},"bg":{"s":18.6,"env":"cfddzzfhxuwb7ig84311011211loi86nrorkwqea42111211111111101gnod55txqmqof49keffxtojc48owjklookkkmm8a87321111112101kpmpkda229ud6324khbajkl4gne3buuac3211113zk6523fe92ccdc533crolpi83211qj7gn95arvsj662cjig73299wrr85543gifrb44lb54dgcc7ilhe97866153100000000001zzzwspqzsopploe758orsledb624ljkkf721glkia6jql5312lthhiijkbb84kurrg6fplkllg42bnkfc4116fle7nzzd948b425ieifa327dgd973estpg679239878977841254100122221211blzzc6ad745zz7jvnhkokf732dijea5211118putznc55f8bfc42ehdf699877210","w":[0,0.96,1.12,1.4,2.24,2.72,2.83,3.28,3.52,4.4,4.84,5.2,6.04,6.4,7.12,7.24,7.96,8.08,8.4,8.52,9.08,10,10.2,10.6,11.52,11.68,12,12.4,13.4,14.32,14.56,15.12,16,16.16,16.32,16.72,17.4,17.76,17.88,18]}};
+  const VOICE={"en":{"s":6.6,"env":"04cvtmc644211106mmhefili865422232000000002buzzqzythkkgebc8769ba44223315hedea74apminl589973379965113410001111111006kzzn7afikmqe45afdabb7fd9d74321477413584221323210000","w":[0,0.56,0.8,1.68,1.88,2.16,2.48,2.84,3.12,3.52,3.68,4.48,4.96,5.12,5.28,5.4,5.6,5.8,5.92]},"bg":{"s":7.5,"env":"0774qzwezzsa2bd41100000011jrd43chpqlxoa53244200011110108ie8k57k5dc82mv8aza3edbekba98411003ilj568jf3daeakh9mkb1225210000000001e933zzknone53cc9ba310cpojc76e13shmohm521bhg9bglgdhiinvb4342000","w":[0,0.96,1.12,1.4,2.16,2.56,2.96,3.64,3.88,4.08,4.96,5.6,6.08,6.28,6.4,6.88,7.04]}};
   let size=0, open=calm?1:0, seen=false, raf=0, last=0, clock=0, loud=0, turn=0, mood=.38, want=.38;
 
   function fit(){const d=Math.min(2,devicePixelRatio||1), w=cv.clientWidth; if(!w) return; size=w; cv.width=cv.height=Math.round(w*d); c.setTransform(d,0,0,d,w*d/2,w*d/2)}
@@ -52,7 +52,7 @@
   function words(){const t=au.currentTime+.06; parts.forEach((s,i)=>s.classList.toggle('said',V().w[i]<=t)); len.textContent=clockOf(V().s-au.currentTime)}
   function stop(){if(au) au.pause(); playing=false; btn.classList.remove('on'); says.classList.remove('live'); len.textContent=clockOf(V().s); btn.setAttribute('aria-pressed','false')}
   function play(){
-    if(!au||au.lang!==lang){au=new Audio('rose/hello-'+lang+'.mp3'); au.lang=lang;
+    if(!au||au.lang!==lang){au=new Audio('rose/hello-'+lang+'.mp3?v=2'); au.lang=lang;
       const mine=au; au.addEventListener('ended',()=>{if(au===mine) stop()}); if(calm) au.addEventListener('timeupdate',()=>{if(playing&&au===mine) words()})}
     au.currentTime=0;
     au.play().then(()=>{playing=true; btn.classList.add('on'); says.classList.add('live'); btn.setAttribute('aria-pressed','true'); wake()},stop);
@@ -61,21 +61,16 @@
   btn.addEventListener('click',toggle); cv.addEventListener('click',toggle);
   document.addEventListener('mu:lang',()=>{stop(); split()}); split();
 
-  /* ---------- the log: the light runs down as you read, and the rose turns a little further with every entry ---------- */
-  const log=box.querySelector('.log'), items=[...log.querySelectorAll('li')];
+  /* ---------- the menu goes dark over her part, and the rose turns a little further as you scroll past ---------- */
   const nav=document.querySelector('.nav');
   function run(){
     const b=box.getBoundingClientRect(); nav.classList.toggle('night',b.top<30&&b.bottom>30);
-    const r=log.getBoundingClientRect(); if(r.top>innerHeight*1.2||r.bottom<-innerHeight) return;
-    const at=calm?1e9:innerHeight*.66-r.top; let n=0;
-    items.forEach((li,i)=>{const y=li.offsetTop+13, next=items[i+1]; li.classList.toggle('on',y<=at); if(y<=at) n++;
-      if(next) li.style.setProperty('--f',Math.min(1,Math.max(0,(at-y)/(next.offsetTop+13-y))).toFixed(3))});
-    want=.38+n*.04;
+    want=.3+.26*Math.min(1,Math.max(0,1-b.bottom/(innerHeight+b.height)));
   }
   addEventListener('scroll',run,{passive:true});
   addEventListener('resize',()=>{fit(); paint(); run()});
   document.addEventListener('visibilitychange',wake);
-  if('IntersectionObserver' in window&&!calm) new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting; wake()}),{threshold:.12}).observe(cv);
+  if('IntersectionObserver' in window&&!calm) new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting; wake()}),{threshold:.05}).observe(box);
   else {open=1; seen=true}
   fit(); paint(); run(); wake();
 })();
