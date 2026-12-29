@@ -651,7 +651,7 @@
     S=S||{x:gl.createTexture()}; S.from=(b.left-a.left)/W; S.wide=b.width/W; gl.bindTexture(gl.TEXTURE_2D,S.x); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
     for(const [i,j] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,i,j);
   }
-  let turns=22, fine=+q.get('fine')||(innerWidth<720?.9:1);
+  let turns=22, fine=innerWidth<720?.9:1;
   function fit(again){
     const w=hero.clientWidth, h=hero.clientHeight; if(w===W&&h===H&&!again) return false;
     W=w; H=h; asp=w/h; const d=Math.min(devicePixelRatio||1,1.5); cv.width=Math.round(w*d); cv.height=Math.round(h*d);
@@ -660,7 +660,7 @@
     V=two(sw,sh_,gl.RG16F,gl.RG,L); D=two(dw,dh,gl.RG16F,gl.RG,L); Pr=two(sw,sh_,gl.R16F,gl.RED,N); Q=tex(sw,sh_,gl.R16F,gl.RED,N); C=tex(sw,sh_,gl.R16F,gl.RED,N);
     if(e){run('copy',V.a,{D:v.a}); run('copy',D.a,{D:e.a}); kill(v); kill(e)} letters(); return true;
   }
-  const K=Object.assign({g:.5,eps:5,stir:.12,drag:.7,fade:.2,soft:.11,wet:28,after:3.2,gain:1,foot:.2,clear:.62},JSON.parse(q.get('k')||'{}'));
+  const K={g:.5,eps:5,stir:.12,drag:.7,fade:.2,soft:.11,wet:28,after:3.2,gain:1,foot:.2,clear:.62};
   /* the pen's place, on the same curve in time as the signature's own writing (flagship-kit.css: 1.9s, .3 .12 .35 1) */
   function pen(s){let u=Math.min(1,s/1.9), t=u; for(let i=0;i<6;i++){const x=3*(1-t)*(1-t)*t*.3+3*(1-t)*t*t*.35+t*t*t, dx=3*(1-t)*(1-t)*.3+6*(1-t)*t*.05+3*t*t*.65; t-=(x-u)/(dx||1)} return 3*(1-t)*(1-t)*t*.12+3*(1-t)*t*t+t*t*t}
   function step(dt){
@@ -681,7 +681,8 @@
     step(dt); show(); if(seen&&!document.hidden) raf=requestAnimationFrame(frame);
   }
   const wake=()=>{rest=0; if(!raf&&seen&&!document.hidden&&!calm&&!off){last=performance.now(); raf=requestAnimationFrame(frame)}};
-  fit(); box.append(cv); window.__ink={K,stats:()=>({n,slow,fine,sim:[sw,sh_],dye:[dw,dh]})};
+  fit(); box.append(cv);
+  if(q.has('ink')) window.__ink={K,stats:()=>({n,slow,fine,sim:[sw,sh_],dye:[dw,dh]})}; /* ?ink: a look at the works */
   if(calm){let i=0; const go=()=>{for(let j=0;j<20;j++) step(.016); if(++i<16) setTimeout(go); else show()}; go()} else wake();
   addEventListener('resize',()=>{if(fit()){wrote=Math.max(wrote,3); if(calm) show()}});
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault(); off=true; cancelAnimationFrame(raf); raf=0; cv.remove()});
