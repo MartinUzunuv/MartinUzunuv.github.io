@@ -78,3 +78,10 @@ html:lang(bg) .letterbox .words{font-weight:350}
 .close .sig{margin-top:clamp(48px,6vw,72px)}
 @keyframes thanks{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.letterbox.sent .thanks{animation:none}}
+
+/* or by phone */
+.byphone{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin-top:22px;font-size:15px;color:var(--quiet)}
+.byphone a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--blue);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.byphone a:hover{text-decoration:underline;text-underline-offset:4px}
+.byphone svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.400;stroke-linejoin:round}
+.byphone+.sig{margin-top:clamp(40px,6vw,72px)}

@@ -75,7 +75,8 @@
   fit(); paint(); run(); wake();
 })();
 
-/* ---------- the letter at the end: sent without leaving the page ---------- */
+/* ---------- the letter at the end: sent without leaving the page. As a plain form, not as JSON: a browser asks leave before it
+   sends JSON to another site, and the service refuses that question (30 Dec 2026) ---------- */
 (function(){
   const f=document.getElementById('letter'); if(!f||!window.fetch) return;
   const say=(en,bg)=>document.documentElement.lang==='bg'?bg:en;
@@ -86,7 +87,7 @@
   f.addEventListener('submit',async e=>{
     e.preventDefault(); btn.disabled=true;
     try{
-      const r=await fetch(f.action,{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      const r=await fetch(f.action,{method:'POST',headers:{accept:'application/json'},body:new FormData(f)});
       if(!r.ok) throw 0;
       const who=f.elements.name.value.trim(), t=f.querySelector('.thanks'); t.textContent=say('Thank you, '+who+'. Your letter is with me.','Благодаря, '+who+'. Писмото ви е при мен.');
       f.classList.add('sent'); f.setAttribute('tabindex','-1'); f.focus({preventScroll:true});
