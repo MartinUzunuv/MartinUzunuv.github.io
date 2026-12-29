@@ -126,19 +126,30 @@
     .more summary{min-height:40px}
   }
 
-  /* hero: one thread, tangled before his name and straight after it. It is drawn in the signature's drawing and runs out of its box, to the edges */
-  .hero{position:relative;overflow:hidden;min-height:100svh;display:grid;place-items:center;align-content:center;text-align:center;
-    padding:64px 20px;background:radial-gradient(60% 55% at 50% 50%, var(--blue-tint) 0%, var(--white) 100%)}
+  /* hero: the signature, and behind it a picture that moves a little */
+  .hero{position:relative;overflow:hidden;min-height:100svh;display:grid;place-items:center;text-align:center;
+    padding:64px 20px;background:linear-gradient(var(--white) 0%, var(--blue-tint) 78%)}
+  .hero .scene{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
   /* the name stays in the page for search and screen readers; without script it is the hero */
   .hero h1{position:relative;z-index:1;font-size:clamp(48px,9vw,120px);font-weight:600;letter-spacing:-.05em;line-height:.95}
   .js .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .hero-sig{position:relative;z-index:1;width:min(960px,54vw)}
-  .hero.threaded .hero-sig svg{overflow:visible;animation:none;-webkit-mask-image:none;mask-image:none}
-  .t{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.t-out{stroke:var(--blue)}
-  .t-from{stop-color:#1b1d29}.t-to{stop-color:var(--blue)}.t-ghost{opacity:.09}.t-pad{fill:transparent;pointer-events:all}
-  .hero-say{position:relative;z-index:1;margin:clamp(10px,2svh,26px) 0 0;font-size:clamp(22px,2.1vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
-  @media (max-width:1000px){.hero-sig{width:min(90vw,150svh)}.hero.threaded{align-content:end;padding-bottom:22svh}}
-  @media (max-width:1000px) and (orientation:landscape){.hero-sig{width:52vw}.hero.threaded{align-content:center;padding-bottom:20px}}
+  .hero-sig{position:relative;z-index:1;width:min(860px,82vw,96svh);translate:0 -17svh;pointer-events:none}
+  @media (max-width:720px){.hero-sig{width:88vw;translate:0 -14svh}}
+  .up{animation:up 1.5s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards}@keyframes up{from{transform:translateY(70px);opacity:0}}
+  .sun{animation:rise 3.6s cubic-bezier(.2,.6,.2,1) .3s backwards}@keyframes rise{from{transform:translateY(190px)}}
+  .s-sun{fill:#ffd978}.s-cloud{fill:#fff;animation:drift var(--t) linear infinite alternate}@keyframes drift{to{transform:translateX(130px)}}
+  .s-bird{fill:none;stroke:#7b91ee;stroke-width:2.2;stroke-linecap:round;animation:fly 38s linear infinite}@keyframes fly{from{transform:translate(-700px,40px)}to{transform:translate(1200px,-50px)}}
+  .s-win{fill:#ffe08a;animation:lit .5s ease var(--w) backwards}@keyframes lit{from{opacity:0}}
+  .s-lamp{fill:#ff6b5e;animation:lamp 2.4s ease-in-out infinite}@keyframes lamp{50%{opacity:.15}}
+  .s-flag{fill:#4a66e4;transform-box:fill-box;transform-origin:0 50%;animation:flag 1.6s ease-in-out infinite alternate}@keyframes flag{from{transform:skewY(-6deg)}to{transform:skewY(7deg) scaleX(.9)}}
+  .s-hook{animation:hook 14s ease-in-out infinite alternate}@keyframes hook{from{transform:translateX(24px)}to{transform:translateX(92px)}}
+  .s-tram{animation:tram 26s linear infinite}@keyframes tram{from{transform:translate(-260px,455px)}to{transform:translate(1840px,455px)}}
+  .d-sun{animation:dsun 2.6s cubic-bezier(.2,.7,.2,1) backwards}@keyframes dsun{from{transform:translateY(var(--r))}}
+  .d-boat{animation:boat 60s linear infinite;animation-delay:-14s}@keyframes boat{from{transform:translateX(-40px)}to{transform:translateX(calc(var(--w) + 40px))}}
+  .hero.off .scene *{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}.s-tram{transform:translate(1010px,455px)}.d-boat{transform:translateX(26%)}}
+  .pickscene{position:fixed;z-index:60;left:50%;top:66px;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:99px;background:#1b1d29;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+  .pickscene button{border:0;border-radius:99px;padding:8px 15px;font:500 13px/1 inherit;font-family:inherit;color:#fff;background:none;cursor:pointer;white-space:nowrap}.pickscene button[aria-pressed="true"]{background:#fff;color:#1b1d29}
 
   /* a place for Martin's portrait, right under the signature */
   .face{display:grid;place-items:center;padding:clamp(24px,9vw,120px) 24px 0}
@@ -561,82 +572,80 @@
 </nav>
 
 <header class="hero" id="top">
+  <svg class="scene" aria-hidden="true"></svg>
   <h1 data-i18n="h1">Martin Uzunov</h1>
   <span class="sig hero-sig" data-signature><svg role="img" aria-label="Signature of Martin Uzunov" viewBox="-22 -130.8 573.8 227"><path id="mu-sig" fill="currentColor" d="M6.5 1.9Q4.1 1.9 4.1 -.5Q4.1 -7 18.7 -25.1Q33.2 -43.2 49.1 -56.3Q54.8 -68.4 54.8 -75.1Q54.8 -83.2 46.8 -83.2Q39.2 -83.2 29 -75.6Q18.7 -68 11.6 -58.7Q4.6 -49.4 4.6 -44.2Q4.6 -40.3 9 -40.3Q15.4 -40.3 22.9 -46.8Q30.4 -53.3 34.1 -59.4Q35.4 -61.6 36.2 -61.6Q37.1 -61.6 37.1 -60.7Q37.1 -59.9 36.6 -59.3Q32.5 -53.2 23.6 -45.2Q14.8 -37.3 7.4 -37.3Q0.1 -37.3 0.1 -42.7Q0.1 -47.4 5.2 -54.8Q10.2 -62.3 17.5 -69.2Q24.7 -76.1 33.8 -81.1Q42.8 -86 49.9 -86Q59.2 -86 59.2 -76.9Q59.2 -70.9 54.8 -60.7Q66.7 -69.5 73.9 -69.5Q78.2 -69.5 78.2 -64.9Q78.2 -60.4 70.2 -47.2Q62.2 -34.1 54.1 -23.5L46.1 -12.8Q46.1 -12.6 46.2 -12.6Q50.8 -15.7 62.2 -26.3Q73.7 -36.8 83.3 -44.5Q93 -52.2 97.7 -52.2Q100.4 -52.2 100.4 -49.4Q100.4 -46.7 93.2 -37.1Q86 -27.5 78.8 -17.4Q71.6 -7.3 71.6 -3.5Q71.6 0.4 74.9 0.4Q78.6 0.4 84.6 -3.4Q90.6 -7.2 93 -9.5Q95.4 -11.8 96 -11.8Q96.6 -11.8 96.6 -11.3Q96.6 -9.8 92.6 -6.4Q88.6 -2.9 82.5 0.2Q76.4 3.4 72.1 3.4Q66.4 3.4 66.4 -1.4Q66.4 -6.1 70.4 -13Q74.4 -19.8 79.2 -25.7Q92.9 -42 94.4 -47.3Q94.4 -48.6 93.2 -48.6Q90.4 -48.6 75.5 -35.6Q60.6 -22.7 53.6 -16Q46.7 -9.2 44.3 -6.8Q41.9 -4.4 40.6 -3Q39.2 -1.6 37.9 -.4Q35.4 1.9 34.6 1.9Q34.4 1.9 34.3 1.8Q33.2 1.3 33.2 0.1Q33.2 -2.9 40.9 -12.5Q54.5 -29.3 64 -44.4Q73.6 -59.5 73.6 -64.6Q73.6 -66.5 71.2 -66.5Q65.3 -66.5 52.7 -55.9Q43.6 -37.2 27.7 -17.6Q11.9 1.9 6.5 1.9ZM9.1 -1.2Q12.2 -1.2 24.8 -17.6Q37.4 -34 46.1 -50.2Q32.4 -37.6 20.1 -22.3Q7.8 -7 7.8 -2.5Q7.8 -1.2 9.1 -1.2ZM121.1 -14.4Q120.4 -14.4 120.4 -14.9Q120.4 -15.5 121.2 -16.2Q125.2 -19.4 125.2 -22.1Q125.2 -23.8 122.2 -24Q116.8 -23.9 109.3 -16.2Q101.8 -8.5 101.8 -4.7Q101.8 -3.4 103.3 -3.4Q104.8 -3.4 107.3 -5.4Q109.6 -6.8 115.8 -12.6Q117.2 -14 118.6 -14Q120.2 -14 120.2 -12.5Q120.2 -11.9 119.9 -11.5Q119.5 -11.2 118.6 -10Q117.6 -8.9 116.9 -7.9Q114.7 -4.8 114.7 -3.8Q114.7 -1.4 116.6 -1.4Q119.2 -1.4 126.1 -6.1Q133.1 -10.7 138.8 -15.4L144.6 -19.9Q145.4 -20.5 146.2 -20.5Q146.9 -20.5 146.9 -19.7V-19.4Q137.6 -11.6 127.4 -4.8Q117.1 2 113.9 2Q110 2 110 -2Q110 -3 110.4 -3.8Q110.8 -4.7 110.8 -5Q110.8 -5.4 110.5 -5.5Q110.2 -5.5 105.9 -2.3Q101.6 1 98.5 1Q95.3 1 95.3 -2.4Q95.3 -5.8 99.8 -11.5Q104.3 -17.2 111.8 -21.8Q119.4 -26.5 126.6 -26.5Q128.3 -26.5 129.4 -25.7Q130.6 -24.8 130.6 -23.1Q130.6 -21.4 127.1 -17.9Q123.6 -14.4 121.1 -14.4ZM171.2 -19.9Q172.1 -20.5 172.8 -20.5Q173.5 -20.5 173.5 -19.7V-19.4Q164.5 -12.2 155.8 -5.9Q147 0.4 142.9 0.4Q139.9 0.4 139.9 -2.9Q139.9 -6.1 142.8 -9.4Q145.7 -12.6 148.5 -15Q151.3 -17.4 151.3 -18.2Q151.3 -19 150.4 -20Q149.5 -21 148.9 -21.4Q146.9 -19.3 140 -13.9L139.6 -15.7Q147.1 -21.7 148.3 -23.8V-24.8Q148.3 -27.8 148.9 -28.9Q149.5 -30 151.8 -31.9Q154.1 -33.8 154.9 -33.8Q155.8 -33.8 156.4 -33.2Q157.1 -32.6 157.1 -32Q157.1 -31.4 156.7 -30.7Q156.2 -29.9 155.8 -29.3Q155.4 -28.8 154.7 -28Q154 -27.2 153.8 -26.9Q153.6 -26.6 153.4 -25.9Q153.2 -25.2 152.6 -24.7Q152 -24.2 152 -23.5Q152 -22.8 153 -20.3Q154 -17.9 154 -16.7Q154 -15.6 149.5 -11.3Q145.1 -7.1 145.1 -4.4Q145.1 -3 146.4 -3Q148.1 -3 152.6 -6L154.1 -7Q161.9 -12.4 168.7 -17.9ZM235.9 -50.9 218.8 -51.7Q208.2 -51.7 197.8 -50.9L198.4 -48.5Q198.4 -47.2 190.6 -38.5Q182.8 -29.8 175 -19.5Q167.2 -9.2 167.2 -4.3Q167.2 -2.4 168.5 -2.4Q169.9 -2.4 174.8 -5.8Q184 -11.8 191.5 -17.9L194.2 -20Q195 -20.6 195.6 -20.6Q196.2 -20.6 196.2 -19.9V-19.6Q196.7 -19.6 189.8 -14.3Q182.9 -9 175 -3.7Q167.2 1.6 165.1 1.6Q161.6 1.6 161.6 -1.6Q161.6 -6.1 166.7 -14.2Q171.8 -22.2 177.9 -29.3Q184 -36.5 189.4 -42.8Q194.9 -49.2 195.4 -50.6Q182.2 -49.4 175.1 -47.8L172.7 -47.3Q171.7 -47.2 171.7 -45.5Q171.7 -44.8 170 -44.8Q168.4 -44.8 165.9 -45.5Q163.4 -46.3 163.4 -47.8Q163.4 -49.2 165.8 -49.7Q183.6 -52.8 191 -53.5Q198.5 -54.1 200.9 -54.3Q203.4 -54.5 208.6 -54.6Q213.8 -54.7 215.6 -54.7Q221 -55 228.3 -55Q235.6 -55 237.1 -54.4Q238.7 -53.8 238.7 -52.1Q238.7 -50.9 235.9 -50.9ZM206.8 -36.2Q208 -36.2 208.6 -35.5Q209.3 -34.8 209.3 -33.5Q209.3 -32.2 207.5 -30.1Q205.7 -28.1 204.4 -28.1Q203 -28.1 202.4 -28.9Q201.8 -29.6 201.8 -30.7Q201.8 -31.7 203.8 -34Q205.7 -36.2 206.8 -36.2ZM216.7 -20Q217.7 -20.6 218.2 -20.6Q218.8 -20.6 218.8 -19.9V-19.6Q219.2 -19.6 212.3 -14.3Q205.4 -9 197.6 -3.7Q189.7 1.6 187.7 1.6Q184.2 1.6 184.2 -1.3Q184.2 -4.8 190.2 -14.5Q196.2 -24.1 199 -24.1Q201 -24.1 201 -22.6Q201 -21 195.5 -14Q190 -7.1 190 -4.1Q190 -2.4 191.2 -2.4Q192.5 -2.4 197.5 -5.8Q206.5 -11.8 214.1 -17.9ZM265.2 -19.6Q239.9 1.6 233.9 1.6Q230.4 1.6 230.4 -1.3Q230.4 -4.2 233 -8.2Q235.6 -12.1 238.1 -15.2Q240.7 -18.2 240.7 -18.8Q240.7 -19.4 240.4 -19.4Q229.2 -12 227.1 -10.3Q225 -8.6 220.3 -4.8Q215.5 -1 214.1 0Q212.6 1 211 1Q209.3 1 209.3 -.5Q209.3 -2.2 216 -11Q222.5 -19.9 222.5 -21Q222.5 -21.2 222.1 -21.2Q221.6 -21.2 211.7 -13.9L211.2 -15.7Q219.7 -22.6 222.7 -24.5Q225.7 -26.4 227.6 -26.4Q229.4 -26.4 229.4 -24.6Q229.4 -23.4 222.7 -14.8Q215.9 -6.2 215.9 -5.6Q215.9 -4.9 216.3 -4.9Q216.7 -4.9 230 -14.6Q243.2 -24.2 246.1 -24.2Q247 -24.2 247.7 -23.6Q248.5 -22.9 248.5 -22.3Q248.5 -20.9 242.2 -12.8Q235.8 -4.7 235.8 -3.6Q235.8 -2.5 237.3 -2.5Q238.8 -2.5 243.7 -5.8Q252.7 -11.6 260.3 -17.9L262.9 -20Q263.8 -20.6 264.5 -20.6Q265.2 -20.6 265.2 -19.9ZM307.9 -52.9 306.2 -53.4Q306 -53.4 303.6 -51.4Q301.2 -49.4 298.1 -47.2Q295 -44.9 290.5 -42.9Q286.1 -40.9 282.2 -40.9Q273.5 -40.9 273.5 -47.3Q273.5 -52.1 278.6 -59.3Q283.8 -66.6 291.5 -73.2Q299.3 -79.8 309.4 -84.5Q319.6 -89.3 328.3 -89.3Q340.1 -89.3 340.1 -81.2Q340.1 -75 333.1 -63.5Q326 -52.1 317.5 -41.6Q295.1 -13.9 295.1 -7.6Q295.1 -4.2 299.4 -4.2Q308.3 -4.2 325.9 -18.4Q330.2 -29 339.4 -41.9Q348.6 -54.8 357.9 -63.7Q367.2 -72.6 371.9 -72.6Q374.2 -72.6 374.2 -70.4Q374.2 -64.9 360.8 -49.3Q347.5 -33.6 331.3 -19.9Q328.3 -12.5 328.3 -8.3Q328.3 -.7 336.6 -.7Q339.6 -.7 343.9 -3Q348.2 -5.3 349.3 -6.3Q350.3 -7.3 350.6 -7.3Q351 -7.3 351 -6.8Q351 -4.3 344.7 -1.3Q338.4 1.8 332 1.8Q323 1.8 323 -6.6Q323 -10.1 324.5 -14.4Q305.8 -.1 295.6 -.1Q292.6 -.1 290.6 -2Q288.7 -4 288.7 -7Q288.7 -10.1 293.5 -17.3Q298.2 -24.5 305 -33Q311.8 -41.5 318.5 -50.3Q334.7 -71.4 334.7 -80Q334.7 -86.5 325.4 -86.5Q318.2 -86.5 309.7 -82.2Q301.1 -77.9 294.4 -71.9Q287.8 -66 283.3 -59.6Q278.8 -53.2 278.8 -49Q278.8 -44 285.1 -44Q290.2 -44 295.4 -47.3Q300.7 -50.6 304.3 -55Q307.8 -59.3 310 -62.7Q312.2 -66.1 312.6 -67.2Q313 -68.6 315 -68.6Q315.6 -68.6 316.1 -68.2Q316.7 -67.7 316.7 -67Q316.7 -66.4 313.3 -60.8Q309.8 -55.2 309.4 -54.1Q309 -52.9 307.9 -52.9ZM368.4 -68.8Q365 -68.8 353 -54Q340.9 -39 333.7 -25.1Q347.4 -37.3 358.1 -50.4Q368.9 -63.5 368.9 -67.9Q368.9 -68.8 368.4 -68.8ZM333.5 47Q336.4 47 343.1 40.3Q349.8 33.6 355.9 24.1Q362 14.5 362.9 7.9Q350.5 16 341.3 26.1Q332.2 36.2 332.2 45.2Q332.2 47 333.5 47ZM376.1 0.7Q372.1 2.2 366.8 5.5V6.1Q366.8 13.3 359.4 24.1Q352 34.9 343.3 42.5Q334.6 50.2 330.5 50.2Q327.4 50.2 327.4 46.7Q327.4 41.6 330.8 35.7Q334.2 29.8 339.7 24.2Q350.5 13.1 363.1 5.2Q362.5 -1.1 355.1 -1.6Q353.3 -1.6 353.3 -2.6Q353.3 -3 355 -4Q356.6 -5 360.4 -7.3Q364.1 -9.6 369.6 -14.3Q375.1 -19.1 375.1 -21.8Q375.1 -23.2 373.9 -23.2Q371.2 -23.2 363.4 -16.9L359.6 -13.9L359.2 -15.7Q360.6 -16.8 362.4 -18.2Q373.2 -27.1 378.5 -27.1Q381.7 -27.1 381.7 -23.6Q381.7 -16.6 359.9 -4.4Q358.9 -4 358.9 -3.5Q358.9 -3 359.2 -3Q365.2 -1.4 366.5 3.1Q369.2 1.4 372.4 -.1Q375.6 -1.6 376.6 -1.6Q377.5 -1.6 377.5 -.7Q377.5 0.1 376.1 0.7ZM395.2 -1.6Q395.2 -3.4 396.9 -6.2Q398.6 -9.1 398.8 -9.6Q398.9 -10.1 398.5 -10.1Q398.2 -10.1 397.5 -9.4Q396.8 -8.8 390.2 -4.4Q383.5 0 381 0Q379.3 0 379.3 -2.2Q379.3 -4.3 386 -13.3Q392.8 -22.3 395.5 -22.3Q396.1 -22.3 396.7 -21.8Q397.2 -21.2 397.2 -20.9Q397.2 -20.6 391 -13.6Q384.8 -6.5 384.8 -4.4Q384.8 -4 385.3 -4Q387.6 -4 395.2 -10.1Q402.7 -16.2 405.9 -19.6Q409.1 -22.9 410.9 -22.9Q412.7 -22.9 412.7 -21.4Q412.7 -20.4 412 -19.4Q411.2 -18.5 409.3 -16Q407.3 -13.6 405.6 -11.4Q400.9 -5.4 400.9 -3.9Q400.9 -2.4 402.2 -2.4Q403.4 -2.4 408.4 -5.8Q417.5 -11.8 425 -17.9L427.7 -20Q428.5 -20.6 429.1 -20.6Q429.7 -20.6 429.7 -19.9V-19.6Q430.2 -19.6 423.3 -14.3Q416.4 -9 408.5 -3.7Q400.7 1.6 398.6 1.6Q395.2 1.6 395.2 -1.6ZM476.2 -19.6Q450.8 1.6 444.8 1.6Q441.4 1.6 441.4 -1.3Q441.4 -4.2 443.9 -8.2Q446.5 -12.1 449.1 -15.2Q451.7 -18.2 451.7 -18.8Q451.7 -19.4 451.3 -19.4Q440.2 -12 438.1 -10.3Q436 -8.6 431.2 -4.8Q426.5 -1 425 0Q423.6 1 421.9 1Q420.2 1 420.2 -.5Q420.2 -2.2 427 -11Q433.4 -19.9 433.4 -21Q433.4 -21.2 433 -21.2Q432.6 -21.2 422.6 -13.9L422.2 -15.7Q430.7 -22.6 433.7 -24.5Q436.7 -26.4 438.5 -26.4Q440.4 -26.4 440.4 -24.6Q440.4 -23.4 433.6 -14.8Q426.8 -6.2 426.8 -5.6Q426.8 -4.9 427.3 -4.9Q427.7 -4.9 440.9 -14.6Q454.2 -24.2 457.1 -24.2Q457.9 -24.2 458.7 -23.6Q459.5 -22.9 459.5 -22.3Q459.5 -20.9 453.1 -12.8Q446.8 -4.7 446.8 -3.6Q446.8 -2.5 448.3 -2.5Q449.8 -2.5 454.7 -5.8Q463.7 -11.6 471.2 -17.9L473.9 -20Q474.7 -20.6 475.4 -20.6Q476.2 -20.6 476.2 -19.9ZM483 -10.3Q489.7 -10.3 499.1 -17.9L501.1 -17.3Q489.4 -7.4 480.8 -7.4Q479.9 -7.4 479.4 -7.6Q476.2 -3.6 472.3 -1.1Q468.5 1.3 465.6 1.3Q461 1.3 461 -3.8Q461 -8.9 469.6 -17.4Q468.1 -20.9 468.1 -24.7Q468.1 -28.6 470.9 -31Q473.6 -33.4 477.3 -33.4Q481 -33.4 483.5 -31Q486 -28.6 486 -24.1Q486 -17.3 481.6 -10.4Q482 -10.3 483 -10.3ZM479.2 -11.5Q482.9 -17.8 482.9 -22.1Q482.9 -26.5 480.7 -28.6Q478.6 -30.7 476.5 -30.7Q472.3 -30.7 472.3 -26.4Q472.3 -22.1 474.2 -17.8Q476.2 -13.6 479.2 -11.5ZM466 -4.4Q466 -2 469.1 -2Q472.2 -2 477 -8.4Q473.8 -10.1 471.2 -14.3Q466 -8.5 466 -4.4ZM522.6 -19.1 520.7 -19.9Q518.4 -19.9 495.8 -.4Q493.7 1.6 492.7 1.6Q491.6 1.6 491.1 0.8Q490.6 0.1 490.6 -.8Q490.6 -1.7 494.6 -8.9Q498.7 -16.2 498.7 -16.7Q498.7 -17.3 498.2 -17.3Q496.6 -16.4 495.7 -16.4Q494.9 -16.4 494.9 -17Q494.9 -17.5 495.4 -18Q500.4 -22 502.4 -22Q504.4 -22 504.4 -19.7Q504.4 -17.4 501.4 -12.3Q498.4 -7.2 498.4 -6.4Q498.4 -5.5 498.8 -5.5Q499.2 -5.5 499.8 -6Q500.4 -6.5 506.2 -11.5Q525.7 -26.9 527.5 -26.9Q527.6 -26.9 527.6 -26.9Q528.4 -26.9 529.1 -26.4Q529.8 -25.9 529.8 -25Q529.8 -24 527 -21.5Q524.3 -19.1 522.6 -19.1Z"/></svg></span>
-  <p class="hero-say" data-i18n="cap">I untangle complicated things.</p>
 </header>
+<div class="pickscene"><button data-n="1">1 · София</button><button data-n="2">2 · Слънце</button><button data-n="3">3 · Поляна</button></div>
 <script>
-/* ---------- hero: one thread (30 Dec 2026). It comes in tangled, goes through his name, and goes on straight. The tangle comes undone when
-   it is touched, and by itself as the page is scrolled on. All of it stands in the signature's own drawing, in its units.
-   Without a script the name stands alone; where motion is not wanted the picture is finished and still. ---------- */
+/* ---------- hero: the picture behind the name ---------- */
 (function(){
-  const hero=document.getElementById('top'), svg=hero.querySelector('.hero-sig svg'), ink=document.getElementById('mu-sig'); if(!ink) return;
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, TAU=Math.PI*2, NS='http://www.w3.org/2000/svg';
-  const A='#$%()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~', S=['361,-606,CgNTPPOQPPPQQPQNQPPNQNQNOMTNULULWKWNWNTPUPSRRPTRQRSQQRSPRQQRQTRQRRQQPSRSRRQSPSSTQSOUNUNVMVLTLULTOSOPOROPROSPKNPSQPQNXUNPMTPQORRQPQQPPQQQRPORQPQRQPPQQQQPPQQQPNSMRKTLTLVIXLULVNUPRPSQRRRPQRRPPRRQRQPQRQQRSQQPQRRPPSNSPXQVNLPKONPUVWTVSJROSQPSRTPUPTMTKXLXJUMUMSNRPQOQQQPQQPPRQQQPPQQQQRPOSROQQQQPSOUPVRJPMRPSQPSQYFk2TMRRPQOUSYSUPKRKSPQPQQRPQRQQOPSRPRRPQQPQRSQPQQPSRSPSNXNTMWKWJVMULUMQOSOPQRQPRRPPPRRQQQRPRRSQRQSPUQTQVMVNWKWKUKSOQLPOROQOPPQPOOMT',
-    '1210,-151,dGRLMNKQMTJSIVKVLUOURTRUPTQSRRSSQRSQUPURUPULVMYKWKTMQLQMOUQWMOPHUNMUE_CaNVSRYQVRTLXLVJVKTMRMRNQOQQQQPPQQQPRPPRQQMROULQILTPVSPVMVOSLVMULUOVPVWQXRXQQQLPHPIPKSRSSPXRUOUNXMXJVKUNQKSNROQPQPQRMSOXPVPHQKQMSOQRRQQQQQRQPQRQPQRROPOSLTIQN^PjJRJSNTPQPQRPPRRQQQQQPPSRRRQPQOSNWTPSRQUQSMUKXLWJVLSMRLRNRPRQPQPQOSMVQZOPPGSKOSJWPUORPROTOTNSPSOSLXLVQOXRQSORTQVPSLWLXJWKTMRLRMSPQPQQPQRQPQQOQRQRNULWOULVLWKVLUKUOSOQRQTOVPTNPJSNROQQRORPTOROROSPRPSPXQVQRKRMRPRQPRRRQPPQPTMUMWNXKWKUKTJTNSPSTPTOXOTNWMYIVLUMRMQMSOPQROQRQPPQQPQRMT',
-    '1647,-477,iPQPPKUSVRQPQSQPPRRSRPPQRRPQRRQPQSRQPPPRPRQPSRORKS',
-    '2074,-348,FdNTRM',
-    '3144,-666,FfMVQQQPSMNINSQWNOPQQOQOPOQMONQOUNULTKWMWNWNTOURTQTQQQTRQQTQPQRSQSRRQQQTRQRQPSRRRQQTQRRSRSPSOUNTMUNUJTLULTNRNPNRPQPPOQQRPPQPQQQQPQPRPQRPPRRPPQRRQPQQQRRQQQRPRRRRSOUPVPUOXNVLVJVLUOONPNRNQQPNQQQPPPOTNXNVMKNIRKSRSRLPROVQQORRRQRQPQRQRRQPRSPPRRQQRQQRSRPRPUPVNWMTMYJVLWMTMSNQOQPRQQQPOQQQQPPQQQRQPQQPPRQORQTLQJRMTYTWSVOQUPUUPQTOWNUNWMTLULTMRNPOPMPOQOMPKP',
-    '3596,-145,ZEZNUNRRQSPSOVOWNTJYJUKVLRLQMPNQPPQQPPRPTNWRSMQL]MbOTXTUOUNTJTMTKTNQOQMPQRNPQRPOORPQQPPQPPQQPOPQQPRMRMRKUNTJXIVKTMTOURRQTRSQSQSSQPRQRRRRPQSSQQPQQTNTMWLOMLXWWOTMSROS',
-    '3950,-208,@dNVQQSQRRTOUNVNVMWLWKVMTLSLROQQMSOWQXNLQHWKMUIYNUPQQRQQPRRQOQPSPSOQPSQQPRQQQROQOVHZNRTQXPSTQPVMTMXLXJULTMRKRPQPRPQQQPQRQPPQQQPTLUNWNVKWKVMUJUNTNRRRROVOURLOMOl5YLSYSOQMRLRQRRPQQRRPQRNSMVMWOXJWKTKTJUNRSSQPWOVNUOWKYKUKVNQLRMRPOQNVPWOQQGRLPUOVHNIMNLSPWSTRVUVVTVTVPWOWNUMULTLTNSNOMQOPRNPLNQRTLRPOPLPKSNTMUJWKXLRNTRZTUONTPXOXP[QYUTTNSKQNUIQOQNQMPOOPPUOUMJMQNUOTMUNVOUMUNWSURRMQTQTQLLSKTNVKVJULSPTXUSRKSITNQQRQPQQRQRPSPURUOMQMMV'];
+  const hero=document.getElementById('top'), svg=hero.querySelector('.scene'), calm=matchMedia('(prefers-reduced-motion: reduce)').matches, NS='http://www.w3.org/2000/svg', TAU=Math.PI*2, f=v=>v.toFixed(1);
   const el=(n,a,to)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(to) to.append(e); return e};
-  const f=v=>v.toFixed(1), clamp=v=>Math.min(1,Math.max(0,v)), ease=v=>v*v*(3-2*v);
+  const dice=seed=>()=>{seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296};
+  const soft=p=>{let d=`M${p[0]}`; for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c; d+=`C${f(b[0]+(c[0]-a[0])/6)} ${f(b[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-b[0])/6)} ${f(c[1]-(e[1]-b[1])/6)} ${c}`} return d};
+  let W,H,tick=null,mx=0,my=0;
 
-  /* the hand that signs: strokes, one point for every equal bit of time, with a short lift between them */
-  const M=A.length>>1, LIFT=9; let N=0; const strokes=S.map(s=>{let [x,y,...r]=s.split(','), t=r.join(','), v=0,w=0; x=+x; y=+y; const p=[[x/10,y/10]];
-    for(let i=0;i<t.length;i+=2){v+=A.indexOf(t[i])-M; w+=A.indexOf(t[i+1])-M; x+=v; y+=w; p.push([x/10,y/10])}
-    const l=[0]; for(let i=1;i<p.length;i++) l.push(l[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])); const from=N; N+=p.length-1+LIFT; return {p,l,all:l[l.length-1],from}}); N-=LIFT;
-  hero.classList.add('threaded');
-  const defs=el('defs',{},svg), mask=el('mask',{id:'mu-wet',maskUnits:'userSpaceOnUse',x:-22,y:-131,width:574,height:228},defs);
-  strokes.forEach(s=>{s.el=el('path',{d:'M'+s.p.map(q=>q[0]+' '+q[1]).join('L'),fill:'none',stroke:'#fff','stroke-width':11.4,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':s.all.toFixed(1)+' 9999'},mask)});
-  const ghost=el('use',{href:'#mu-sig',class:'t-ghost'}), wet=el('g',{mask:'url(#mu-wet)'}); ink.before(ghost,wet); wet.append(ink);
-  const grad=el('linearGradient',{id:'mu-run',gradientUnits:'userSpaceOnUse'},defs); el('stop',{offset:0,class:'t-from'},grad); el('stop',{offset:.55,class:'t-from'},grad); el('stop',{offset:1,class:'t-to'},grad);
-  const inn=el('path',{class:'t',stroke:'url(#mu-run)',pathLength:1}), out=el('path',{class:'t t-out',pathLength:1}), pad=el('circle',{class:'t-pad'}); svg.prepend(inn,out,pad);
-
-  /* where it all lies: beside the name when there is width for it, above and below when there is not */
-  let C,R,xL,xR,yB,yE,tall;
-  function lay(){
-    const b=svg.getBoundingClientRect(), h=hero.getBoundingClientRect(), k=b.width/574; xL=-22-(b.left-h.left)/k-4; xR=552+(h.right-b.right)/k+4; yE=-131+(h.bottom-b.top)/k+4; tall=-xL<190;
-    if(tall){const room=(b.top-h.top-64)/k; R=Math.min(175,room*.36); C=[265,-131-room*.5]; yB=C[1]} else {R=Math.min(135,(-xL)*.36); C=[xL*.47,-24]; yB=-24}
-    out.setAttribute('d',tall?`M528-25C545-34 562-26 562 4V${f(yE)}`:`M528-25C540-31 556-34 580-34H${f(xR)}`);
-    for(const [n,v] of [['x1',tall?C[0]-R:xL],['x2',tall?90:36],['y1',tall?C[1]-R:0],['y2',tall?-60:0]]) grad.setAttribute(n,f(v));
-    pad.setAttribute('cx',f(C[0])); pad.setAttribute('cy',f(C[1])); pad.setAttribute('r',f(R*1.15));
-  }
-  /* the thread before the name: in from the edge, round and round, and over into the first letter. q: how tangled, 1 all, 0 not at all */
-  const K=[0.494,5.522,3.703,2.581,1.787,4.909,4.131], TURNS=8;
-  const bez=(p,a,b,c,d,n)=>{for(let i=1;i<=n;i++){const t=i/n,u=1-t; p.push([u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]])}};
-  function tangle(q,ph){
-    const n=440, w=R*(.25+(tall?1.5:1.15)*(1-Math.min(1,q))), x0=C[0]-w, x1=C[0]+w, p=[]; for(let i=0;i<24;i++) p.push([xL+(x0-xL)*(1-(1-i/24)**2),yB]);
-    for(let i=0;i<=n;i++){const s=i/n, a=TAU*TURNS*s+K[4], env=Math.pow(Math.sin(Math.PI*s),.85)*R*q, tilt=K[0]+TAU*1.35*s+ph*.35+.9*Math.sin(TAU*1.7*s+K[1]),
-      u=Math.cos(a)*(.8+.2*Math.sin(TAU*2.3*s+K[2]+ph*.6)), v=Math.sin(a)*(.44+.3*Math.sin(TAU*3.1*s+K[3])), c=Math.cos(tilt), e=Math.sin(tilt);
-      p.push([C[0]+(s-.5)*2*w+(u*c-v*e+.22*Math.sin(TAU*2.7*s+K[5]+ph*.4))*env, yB+(u*e+v*c+.22*Math.sin(TAU*2.1*s+K[6]))*env])}
-    const Z=[36.1,-60.6];
-    if(tall){const m=[270,-137]; bez(p,[x1,yB],[x1+R*1.9,yB],[xR+20,-160],m,40); bez(p,m,[110,-124],[70,-104],Z,30)} else {const m=[66,-80]; bez(p,[x1,yB],[x1+(36-x1)*.8,yB],[62,-52],m,36); bez(p,m,[68,-97],[52,-84],Z,16)}
-    /* no corners where one part goes over into the next */
-    for(let k=0;k<3;k++){let a=p[0]; for(let i=1;i<p.length-1;i++){const b=p[i], c=p[i+1]; p[i]=[(a[0]+2*b[0]+c[0])/4,(a[1]+2*b[1]+c[1])/4]; a=b}}
-    let d=''; for(const v of p) d+=(d?'L':'M')+f(v[0])+' '+f(v[1]); return d;
+  /* 1. morning over Sofia: Vitosha, the city, the tram */
+  function sofia(){
+    svg.innerHTML=''; const s=Math.max(W/1600,Math.min(H*.47,W<720?360:460)/460), g=el('g',{transform:`translate(${f(W/2-800*s)} ${f(H-460*s)}) scale(${s})`},svg), r=dice(11);
+    const layer=(k,cls,d=0)=>{const o=el('g',{class:'px','data-k':k},g); return el('g',{class:'up '+cls,style:`--d:${d}s`},o)};
+    el('circle',{cx:W<720?958:1085,cy:W<720?84:120,r:W<720?62:74,class:'s-sun'},layer(3,'sun',0));
+    const cl=layer(5,'',.2); for(const [x,y,w,t] of [[180,10,150,95],[1230,-34,190,120],[720,-70,120,140]]) el('path',{d:`M${x} ${y}h${w}a13 13 0 0 0 0-26h-${w*.16}a${w*.17} ${w*.17} 0 0 0-${w*.33}-6a${w*.13} ${w*.13} 0 0 0-${w*.24} 8h-${w*.27}a12 12 0 0 0 0 24Z`,class:'s-cloud',style:`--t:${t}s`},cl);
+    const bird=layer(6,'',.6); for(const [x,y,z] of [[520,60,1],[556,44,.8],[590,66,.7]]) el('path',{d:`M${x-13*z} ${y-5*z}Q${x-5*z} ${y-9*z} ${x} ${y}Q${x+5*z} ${y-9*z} ${x+13*z} ${y-5*z}`,class:'s-bird'},bird);
+    const v=layer(6,'',.15); el('path',{d:soft([[-200,330],[0,302],[90,284],[190,252],[270,226],[330,214],[420,184],[540,150],[640,126],[740,110],[830,99],[900,97],[980,106],[1070,124],[1180,150],[1290,188],[1400,222],[1520,250],[1800,290]])+'V470H-200Z',fill:'#dde4fd'},v);
+    el('path',{d:'M298 224L299.4 150H302.6L304 224ZM296.5 176h9l1.6-14h-12.2ZM300.2 150V122h1.6V150Z',fill:'#b9c6f8'},v); el('circle',{cx:301,cy:121,r:3,class:'s-lamp'},v);
+    const v2=layer(9,'',.3); el('path',{d:soft([[-200,350],[60,322],[240,300],[420,262],[560,236],[690,246],[830,226],[980,208],[1120,232],[1290,268],[1450,298],[1800,330]])+'V470H-200Z',fill:'#cbd6fb'},v2);
+    /* windows light up one after another */
+    const win=(to,x,y,w,h,warm)=>{const o=r(); if(o<warm) el('rect',{x:f(x),y:f(y),width:w,height:h,class:'s-win',style:`--w:${(1.4+r()*9).toFixed(1)}s`},to)};
+    const row=(to,from,till,fill,lo,hi,skip,warm)=>{let d='', x=from; const lit=[]; while(x<till){const w=26+r()*40, h=lo+r()*(hi-lo), y=432-h; if(!skip||!skip.some(([a,b])=>x+w>a&&x<b)){d+=`M${f(x)} 470V${f(y)}H${f(x+w)}V470Z`; const q=r(); if(q<.3) d+=`M${f(x+6)} ${f(y)}v-7h10v7Z`; else if(q<.45) d+=`M${f(x+w*.6)} ${f(y)}v-18h1.6v18Z`; else if(q<.62) d+=`M${f(x)} ${f(y+.5)}L${f(x+w/2)} ${f(y-13)}L${f(x+w)} ${f(y+.5)}Z`; lit.push([x,y,w,h])} x+=w+(r()<.25?6:0)}
+      el('path',{d,fill},to); lit.forEach(([x,y,w,h])=>{const n=Math.floor((w-8)/9); for(let j=0;j<Math.min(6,(h-10)/13);j++) for(let i=0;i<n;i++) win(to,x+(w-n*9+4)/2+i*9,y+9+j*13,5,6.5,warm)})};
+    row(layer(13,'',.45),-160,1760,'#b2c1f7',58,128,null,.16);
+    const c=layer(18,'',.6), L='#7b91ee'; row(c,-160,1760,L,40,92,[[470,650],[655,960],[1035,1245]],.2);
+    /* the old Party House with its flag */
+    el('path',{d:'M492 470V372H536V340H584V372H628V470ZM548 340V318H572V340ZM553 318L560 262L567 318Z',fill:'#6d85eb'},c); el('path',{d:'M560.6 262h18l-4 5 4 5h-18Z',class:'s-flag'},c); for(let i=0;i<6;i++) win(c,541+i*7,350,3.4,16,.9);
+    /* Alexander Nevsky */
+    const nev=el('g',{transform:'translate(806 440) scale(1.32)'},c); el('path',{fill:'#4a66e4',d:'M-112 30V-120H-78V-62H-70V-84A13 13 0 0 1 -44-84V-84H-36V-116H36V-84H44V-82A14 14 0 0 1 72-82V-62H76A20 20 0 0 1 108-44V30ZM-114-120A19 19 0 0 1 -76-120ZM-39-116A39 35 0 0 1 39-116Z'},nev);
+    el('path',{d:'M-95-138v-16M-99-149h8M0-150v-22M-5-165h10M-57-97v-10M-60-103h6M58-96v-10M55-102h6',stroke:'#4a66e4','stroke-width':1.8,fill:'none'},nev);
+    for(const [x,y,w,h] of [[-103,-110,5,14],[-93,-110,5,14],[-27,-107,5,14],[-15,-107,5,14],[-3,-107,5,14],[9,-107,5,14],[21,-107,5,14],[-58,-52,9,26],[-36,-52,9,26],[-14,-52,9,26],[8,-52,9,26],[30,-52,9,26],[52,-52,9,26]]) el('path',{d:`M${x} ${y+h}V${y+w/2}A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2}V${y+h}Z`,class:'s-win',style:`--w:${(1.2+r()*3).toFixed(1)}s`},nev);
+    /* the Palace of Culture */
+    el('path',{d:'M1046 470V392L1064 352H1216L1234 392V470Z',fill:'#6d85eb'},c); el('path',{d:[...Array(15)].map((_,i)=>`M${1070+i*10} 360V${386}`).join(''),stroke:'#9fb0f4','stroke-width':3},c);
+    /* a crane: somebody is always building */
+    const cr=el('g',{transform:'translate(1390 440)'},c); el('path',{d:'M-3 0V-196H3V0M-46-190H112M0-214L-44-190M0-214L104-190M0-214V-190M-46-190v12h16v-12',stroke:'#5f79e9','stroke-width':2.6,fill:'none'},cr); el('path',{d:'M0-190v52M-7-138h14v10h-14Z',class:'s-hook',stroke:'#5f79e9','stroke-width':2,fill:'#5f79e9'},cr);
+    const n=layer(26,'',.8), B='#2440d6'; let t='M-160 470V446'; for(let x=-160;x<1760;){const w=22+r()*34; t+=`A${f(w/2)} ${f(w*(.42+r()*.3))} 0 0 1 ${f(x+=w)} ${f(444+r()*3)}`} el('path',{d:t+'V470Z',fill:'#3f5ce1'},n);
+    const tram=el('g',{class:'s-tram'},n); el('path',{d:'M4 0Q0 0 0-5V-22Q0-28 7-28H113Q120-28 120-22V-5Q120 0 116 0ZM52-28l8-9 8 9',fill:'#ffc83d',stroke:'#ffc83d','stroke-width':1.4},tram); el('path',{d:'M7-22h14v10H7ZM26-22h18v10H26ZM49-22h18v10H49ZM72-22h18v10H72ZM95-22h18v10H95Z',fill:'#fff'},tram); el('path',{d:'M0-7H120V-4H0Z',fill:'#fff',opacity:.55},tram);
+    el('path',{d:'M-200 455H1800V480H-200Z',fill:B},n);
   }
 
-  /* ---------- time: the thread runs in, the name is signed, the thread runs out ---------- */
-  const IN=.95, SIGN=2.5, OUT=.55, REST=.86; let t=calm?9:0, q=calm?REST:1.12, ph=0, over=0, raf=0, last=0, seen=true, drawn=false;
-  const dash=(p,v)=>{p.style.visibility=v>0?'':'hidden'; if(v>=1) p.removeAttribute('stroke-dasharray'); else {p.setAttribute('stroke-dasharray','1 2'); p.setAttribute('stroke-dashoffset',(1-v).toFixed(4))}};
-  function draw(){
-    inn.setAttribute('d',tangle(q,ph)); if(drawn) return;
-    dash(inn,ease(clamp(t/IN))); const x=clamp((t-IN)/SIGN)*N;
-    strokes.forEach(s=>{const n=s.p.length-1, y=Math.min(n,Math.max(0,x-s.from)), i=Math.min(n-1,Math.floor(y)), l=s.l[i]+(s.l[i+1]-s.l[i])*(y-i); s.el.setAttribute('stroke-dashoffset',f(s.all-l)); s.el.style.visibility=y>0?'':'hidden'});
-    const o=clamp((t-IN-SIGN)/OUT); dash(out,1-(1-o)*(1-o)); if(o>=1){drawn=true; wet.removeAttribute('mask'); ghost.remove()}
+  /* 2. a sun coming up out of the water */
+  function sun(){
+    svg.innerHTML=''; const R=Math.min(W*.34,H*.235), y=Math.round(H*.76), x=W/2, id=el('clipPath',{id:'mu-sky'},el('defs',{},svg)); el('rect',{x:0,y:0,width:W,height:y},id);
+    const g=el('g',{'clip-path':'url(#mu-sky)'},svg); el('circle',{cx:x,cy:y-R*.2,r:R,fill:'#2440d6',class:'d-sun',style:`--r:${f(R*1.3)}px`},g);
+    el('path',{d:`M0 ${y}H${W}`,stroke:'#2440d6','stroke-width':1.5,opacity:.35},svg);
+    const n=11, bars=[...Array(n)].map((_,i)=>el('rect',{fill:'#2440d6',rx:3},svg)), boat=el('g',{class:'d-boat',style:`--w:${W}px`},svg); el('path',{d:`M-17 ${y-1}q17 9 34 0l-3 6h-28ZM-1 ${y-4}v-34l17 32ZM-4 ${y-6}v-24l-11 22Z`,fill:'#1b1d29'},boat);
+    return t=>{const up=1-Math.pow(1-Math.min(1,t/2.4),3); bars.forEach((b,i)=>{const u=(i+.5)/n, top=y+8+(H-y-8)*Math.pow(i/n,1.25), h=2.5+5.5*u, w=up*R*(1.75-.95*u)*(1+.10*Math.sin(t*1.1+i*1.7)+.06*Math.sin(t*1.9+i*2.9)), dx=Math.sin(t*.8+i*1.3)*(4+10*u); b.setAttribute('x',f(x-w/2+dx)); b.setAttribute('y',f(top)); b.setAttribute('width',f(w)); b.setAttribute('height',f(h))})}
   }
-  const want=()=>{const gone=clamp(scrollY/(hero.offsetHeight*.6)); return over?0:REST*(1-ease(gone))};
-  function frame(now){
-    raf=0; const dt=Math.min(.05,(now-last)/1000||0); last=now; t+=dt; ph+=dt*.5;
-    if(t>IN) q+=(want()-q)*(1-Math.exp(-dt*(over?3.2:drawn?3.6:.9))); draw(); go();
+
+  /* 3. a meadow, and the wind that goes over it */
+  function meadow(){
+    svg.innerHTML=''; const r=dice(5), rows=[['#cdd7fb',.34,1.15,2.3],['#8fa2f1',.27,1,2.9],['#2440d6',.19,.8,3.4]], all=[]; const S=Math.min(1,Math.max(.72,W/1300));
+    rows.forEach(([fill,tall,,wd],k)=>{const p=el('path',{fill},svg), dots=el('g',{},svg), n=Math.round(W/(9-k*.6)), blades=[]; for(let i=0;i<n;i++){const x=(i+r())*W/n, edge=.78+.5*Math.pow(Math.abs(x/W-.5)*2,1.6); const h=H*tall*(.45+.62*r())*edge; const b={x,h,w:wd*S*(.8+.7*r()),lean:(r()-.5)*.5,k,ph:r()*TAU,push:0}; if(r()<[.05,.05,.035][k]){b.h*=1.22; b.w*=.55; const R=(9+7*r())*S; b.head=el('g',{},dots); let d=''; for(let a=0;a<22;a++){const q=a/22*TAU, l=R*(.82+.18*(a%2)); d+=`M0 0L${f(l*Math.cos(q))} ${f(l*Math.sin(q))}`; const e=l; d+=`M${f(e*Math.cos(q)-1)} ${f(e*Math.sin(q))}h2`} el('path',{d,stroke:fill,'stroke-width':.9,'stroke-linecap':'round',fill:'none'},b.head); el('circle',{r:2.4*S,fill},b.head)} blades.push(b)} all.push([p,blades])});
+    const fluff=[...Array(W<720?9:18)].map(()=>{const e=el('path',{d:'M0 9V0M0 0L-5-5M0 0L0-7M0 0L5-5M0 0L-3-6.5M0 0L3-6.5',stroke:'#2440d6','stroke-width':.9,'stroke-linecap':'round',fill:'none',opacity:.75},svg); return {e,x:r()*W,y:H*(.35+.6*r()),v:9+16*r(),ph:r()*TAU,z:.7+.6*r()}});
+    let last=0; return t=>{const dt=Math.min(.05,t-last); last=t; const up=t<2?1-Math.pow(1-t/2,3):1;
+      for(const [p,bl] of all){let d=''; for(const b of bl){const wind=.20*Math.sin(b.x*.0042-t*1.05+b.k*.5)+.10*Math.sin(b.x*.011-t*1.9+b.ph*.3)+.035*Math.sin(t*2.6+b.ph); const dx=b.x-mx, near=my>H-b.h*1.5?Math.exp(-dx*dx/9000):0; b.push+=((dx>0?1:-1)*near*.7-b.push)*.08;
+          const a=b.lean+wind+b.push, h=b.h*up, tx=b.x+Math.sin(a)*h, ty=H-Math.cos(a*.9)*h, cx=b.x+Math.sin(a)*h*.18, cy=H-h*.62; d+=`M${f(b.x-b.w)} ${H}Q${f(cx-b.w*.8)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx+b.w*.8)} ${f(cy)} ${f(b.x+b.w)} ${H}Z`; if(b.head) b.head.setAttribute('transform',`translate(${f(tx)} ${f(ty)}) rotate(${f(a*40)})`)} p.setAttribute('d',d)}
+      for(const q of fluff){q.x+=(q.v+10*Math.sin(t*.7+q.ph))*dt; q.y-=(3+5*Math.sin(t*.9+q.ph))*dt; if(q.x>W+20){q.x=-20; q.y=H*(.4+.5*Math.random())} q.e.setAttribute('transform',`translate(${f(q.x)} ${f(q.y)}) rotate(${f(14*Math.sin(t+q.ph))}) scale(${f(q.z)})`)}}
   }
-  const go=()=>{if(!raf&&seen&&!calm&&!document.hidden) raf=requestAnimationFrame(frame)};
-  lay();
-  draw(); go(); addEventListener('resize',()=>{lay(); draw()});
-  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting; last=performance.now(); go()}).observe(hero);
-  document.addEventListener('visibilitychange',()=>{last=performance.now(); go()});
-  let back=0; pad.addEventListener('pointerenter',e=>{clearTimeout(back); over=1; if(e.pointerType!=='mouse') back=setTimeout(()=>over=0,1800)}); pad.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse') over=0});
+
+  const all=[sofia,sun,meadow]; let raf=0,t0=0,seen=true,pick=+(new URLSearchParams(location.search).get('h')||1);
+  const frame=now=>{raf=0; if(!t0) t0=now; if(tick) tick((now-t0)/1000); move(); if(seen&&!calm) raf=requestAnimationFrame(frame)};
+  let px=0; const move=()=>{const w=(mx/W-.5)||0; px+=(w-px)*.06; svg.querySelectorAll('.px').forEach(g=>g.setAttribute('transform',`translate(${f(-px*g.dataset.k)} 0)`))};
+  function show(n){pick=n; W=hero.clientWidth; H=hero.clientHeight; mx=W/2; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); hero.dataset.scene=n; t0=0; tick=all[n-1]()||null; if(calm&&tick) tick(9); if(!raf&&!calm) raf=requestAnimationFrame(frame); document.querySelectorAll('.pickscene button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-1))}
+  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse') return; const b=hero.getBoundingClientRect(); mx=e.clientX-b.left; my=e.clientY-b.top}); hero.addEventListener('pointerleave',()=>{my=0; mx=W/2});
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting; hero.classList.toggle('off',!seen); if(seen&&!raf&&!calm) raf=requestAnimationFrame(frame)}).observe(hero);
+  const bar=document.querySelector('.pickscene'); bar?.addEventListener('click',e=>{const b=e.target.closest('button'); if(b){show(+b.dataset.n); history.replaceState(null,'',location.pathname+'?lang='+(document.documentElement.lang||'bg')+'&h='+b.dataset.n)}}); addEventListener('keydown',e=>{if('123'.includes(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)) show(+e.key)});
+  let was=innerWidth; addEventListener('resize',()=>{if(innerWidth!==was||Math.abs(hero.clientHeight-H)>120){was=innerWidth; show(pick)}});
+  show(pick);
 })();
 </script>
 
@@ -977,7 +986,6 @@
   /* ---------- Bulgarian ---------- */
   const BG={
     name:'Мартин<span class="sur"> Узунов</span>', nav1:'История', nav2:'Един уикенд', nav3:'Защо с мен', cta:'Да се запознаем', h1:'Мартин Узунов', ph:'Портрет',
-    cap:'Разплитам сложни неща.',
     letter:'Аз съм изследовател, който сам създава инструментите си, и основател, който е бил на вашето място. Работя с малко хора наведнъж, за да имам време за всеки.',
     storyH:'Историята.', storyS:'С моите думи.', more:'Прочети още', less:'По-кратко',
     t0:'Още от малък', c0:'Исках да създам нещо значимо. Наука, математика, изследвания. Това не се е променило.',
